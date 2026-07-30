@@ -1,0 +1,44 @@
+schema_version: "1.0"
+format: parquet
+compression: zstd
+description: Sanitized per-run/per-step release trajectory.
+required_columns:
+  schema_version: string
+  experiment_id: string
+  run_id: string
+  family: string
+  task: string
+  modality: string
+  method: string
+  backbone: string
+  representation: string
+  seed: integer
+  batch_size: integer
+  round: integer
+  evaluation_count: integer
+  status: string
+  config_sha256: sha256
+  input_sha256: sha256
+nullable_metrics:
+  normalized_best_so_far: number
+  best_so_far: number
+  top1_count: number
+  top5_count: number
+  top10_count: number
+  n_unique: number
+  n_measured_unique: number
+  pool_source: string
+forbidden_columns:
+  - sequence
+  - prompt
+  - response
+  - candidate_id
+  - selected_id
+  - provider_request_id
+  - tracker_entity
+  - source_path
+invariants:
+  - Unique on experiment_id, task, method, representation, seed, batch_size, round.
+  - Evaluation count is monotone nondecreasing within a run.
+  - Config and input hashes are lowercase SHA-256 digests.
+  - Each shard accepts only its declared experiment identifier.

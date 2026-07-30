@@ -1,0 +1,3 @@
+"""SciOpt package root."""
+
+

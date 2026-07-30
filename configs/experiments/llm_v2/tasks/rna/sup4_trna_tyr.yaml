@@ -1,0 +1,60 @@
+# ==============================================================================
+# LLM In-Context BO (Qwen/Qwen3.6-35B-A3B-FP8) on sup4_trna_tyr
+# ==============================================================================
+# Pure in-context candidate selection — no surrogate, no acquisition function.
+# Backend: vLLM with FP8 KV cache + prefix caching; see configs/production/qwen_vllm.yaml.
+# Pool: 3136-candidate fixed subsample (datasets/subsamples/sup4_trna_tyr_3136.npy).
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/rna/sup4_trna_tyr/sup4_trna_tyr_10k.csv
+    input_column: sequence
+    target_column: DMS_score
+    maximize: true
+    exclude_above: true
+    exclude_quantile: 0.5
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: identity
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 96
+    subsample_path: datasets/subsamples/sup4_trna_tyr_3136.npy
+bo:
+  class_path: sciopt.bo.llm_optimizer.LLMOptimizer
+  init_args:
+    llm_model_name: Qwen/Qwen3.6-35B-A3B-FP8
+    llm_model_revision: 95a723d08a9490559dae23d0cff1d9466213d989
+    backend: vllm
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.90
+    enable_prefix_caching: true
+    trust_remote_code: true
+    max_model_len: 262144
+    max_tokens: 32768
+    kv_cache_dtype: fp8
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 1.5
+    batch_size: 1
+    n_iters: 100
+    round_0_top_k: 96
+    prompt_config:
+      expert_role: RNA biologist
+      sequence_type: RNA sequence
+      metric_name: Suppression Efficiency
+      seq_col_name: Sequence
+      task_description: Tyrosyl-tRNA amber suppressor variants. Fitness measures amber
+        suppression efficiency. Anticodon mutations, acceptor stem geometry, and tertiary
+        D-loop / T-loop contacts drive aminoacylation efficiency.
+      representation_guide: RNA sequences use nucleotide single-letter code (A, C,
+        G, U). Base pairing (A-U, G-C, G-U wobble) drives secondary structure. Sequence
+        context affects folding, stability, and catalytic activity.
+run:
+  n_iters: 100
+  seed: -1

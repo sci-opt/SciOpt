@@ -1,0 +1,33 @@
+schema_version: "1.0"
+id: calibration-cells-v1
+description: Sanitized per-seed/per-iteration calibration diagnostics used by the final rebuttal.
+required_columns:
+  schema_version: {type: string, constant: "1.0"}
+  record_id: {type: string, format: sha256}
+  method: {type: string, enum: [gp, vbll, mlp_ensemble]}
+  task: {type: string}
+  seed: {type: integer, minimum: 1, maximum: 5}
+  iter: {type: integer, enum: [19, 39, 59, 79, 99]}
+  source_occurrence: {type: integer, minimum: 0}
+  pool_size: {type: integer, minimum: 1}
+  n_elite: {type: integer, minimum: 0}
+  ece_pool: {type: number}
+  ece_true_top5: {type: number}
+  ece_pred_topk: {type: number}
+  ece_acq_topk: {type: number, nullable: true}
+  nlpd_pool: {type: number}
+  nlpd_true_top5: {type: number, nullable: true}
+  nlpd_pred_topk: {type: number}
+  sharp_pool: {type: number}
+  sharp_pred_topk: {type: number}
+  zbias_true_top5: {type: number, nullable: true}
+  zbias_pool: {type: number}
+sanitization:
+  excludes:
+    - per-candidate predictions or labels
+    - sequences and molecular structures
+    - candidate and provider identifiers
+    - tracker metadata and source paths
+identity:
+  key: [record_id]
+  source_cell: [method, task, seed, iter, source_occurrence]

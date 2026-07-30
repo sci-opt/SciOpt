@@ -1,0 +1,3914 @@
+schema_version: '3.0'
+generated_from: manifests/dataset_sources.yaml
+policy:
+  archive_rule: Only raw/processed assets marked verified-redistributable may enter a release archive.
+  acceptance_rule: Staging verifies identity; it never records acceptance of upstream terms.
+  legal_notice: This ledger records artifact review, not legal advice.
+  rights_separation: Paper, software, raw-data, processed-data, model-weight, and derived-result rights
+    are reviewed separately.
+task_summary:
+  total: 61
+  verified_redistributable: 61
+  review_needed_external: 0
+  external_source_groups: 0
+  external_sources: []
+  external_tasks: []
+source_reviews:
+- id: moleculeace_chembl
+  title: MoleculeACE curated activity-cliff benchmark data
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  software_license: MIT
+  raw_data_license: CC-BY-SA-3.0
+  processed_data_license: CC-BY-SA-3.0
+  license_url: https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/general-questions
+  status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database data
+    CC BY-SA 3.0.
+  caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+  tasks:
+  - d3r_dopamine
+  - delta_opioid
+  - f2_thrombin
+  - fx_factor_x
+  - hrh3_histamine
+  - kappa_opioid
+  - mor_mu_opioid
+  - pparg
+  - serotonin_5ht1a
+  task_count: 9
+- id: molpal_enamine10k
+  title: MolPAL publication-tag Enamine Discovery Diversity Set docking scores
+  source_url: https://github.com/coleygroup/molpal/releases/tag/publication
+  source_revision: fc0b913c87200e28bfc2e36028f559961f2f438b
+  software_license: MIT
+  raw_data_license: MIT
+  processed_data_license: MIT
+  license_url: https://github.com/coleygroup/molpal/blob/fc0b913c87200e28bfc2e36028f559961f2f438b/LICENSE
+  status: verified-redistributable
+  attribution: Graff, Shakhnovich, and Coley; MolPAL contributors; and Enamine.
+  source_files:
+  - path: data/Enamine10k_scores.csv.gz
+    sha256: 8c6b43d80a7cbc4f4beea4dbfee1355b3c040950a39cd58324b3a1162771619e
+  - path: libraries/Enamine10k.csv.gz
+    sha256: 0694dab8d867195e617c86cea95486b3099eae8d83d14dd6873af12fc4cda4ec
+  - path: LICENSE
+    sha256: 8f074f99ed973fb8422ae42f57d28d6d56d440eaa9792399249209c09d97285e
+  reason: The exact paper release co-distributes both Enamine files and a repository-level MIT grant permitting
+    use, modification, publication, and distribution. The two data files and LICENSE are byte-identical
+    at the later audited commit.
+  caveat: This release decision relies on the MIT grant attached to the immutable MolPAL publication snapshot;
+    current vendor website terms are not used to narrow that already-published repository grant.
+  tasks:
+  - enamine10k
+  task_count: 1
+- id: laser_zenodo_10909257
+  title: Delocalized, Asynchronous, Closed-Loop Discovery of Organic Laser Emitters
+  source_url: https://zenodo.org/records/10909257
+  source_revision: doi:10.5281/zenodo.10909257
+  software_license: not-applicable
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  status: verified-redistributable
+  attribution: Strieth-Kalthoff et al.
+  source_files:
+  - path: full_dataset_comp.csv
+    bytes: 414342692
+    checksum: md5:1a16d7b4611bdc47cc201d9c05c0225f
+  reason: The authoritative Zenodo dataset record declares CC BY 4.0; all 10,000 processed rows and targets
+    were matched to this file.
+  tasks:
+  - laser_multi10k
+  task_count: 1
+- id: cep_figshare_9640427
+  title: Harvard Clean Energy Project molecular database
+  source_url: https://figshare.com/articles/dataset/Harvard_Clean_Energy_Project/9640427
+  source_revision: doi:10.6084/m9.figshare.9640427.v1
+  software_license: not-applicable
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  status: verified-redistributable
+  attribution: Harvard Clean Energy Project contributors.
+  source_files:
+  - path: moldata.csv
+    figshare_file_id: 17294444
+    bytes: 591198196
+    checksum: md5:ee06dc7f87aa821a362f040b81a9cf83
+  reason: The exact Figshare v1 deposit declares CC BY 4.0; all 10,000 processed rows and PCE targets
+    were matched to moldata.csv.
+  tasks:
+  - photovoltaics_pce10k
+  task_count: 1
+- id: parm_geo_gse301246
+  title: PARM Training Library v2_MH4 normalized folds
+  source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+  source_revision: GEO:GSE301246
+  software_license: LicenseRef-PARM-academic-research
+  raw_data_license: LicenseRef-NCBI-GEO-No-Restrictions
+  processed_data_license: LicenseRef-NCBI-GEO-No-Restrictions
+  license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+  status: verified-redistributable
+  attribution: "Barbadilla-Mart\xEDnez et al. and the GSE301246 submitters."
+  source_files:
+  - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold0.bed.gz
+    bytes: 103144961
+    sha256: 1bbe5db71a5f4a92a281d19567b28ca3751f93d62959e6d61bd41188dd550d96
+  - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold1.bed.gz
+    bytes: 106832095
+    sha256: 44b158a89d6b64617cef8b55b922119d8140b6730ee27b584019f026e789b44d
+  - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold2.bed.gz
+    bytes: 105359240
+    sha256: daeb458d75a48443b92207198f31953db598f1fcb34d8451270d8cd61c3576a7
+  - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold3.bed.gz
+    bytes: 105554820
+    sha256: b4e50fea253cf581a2f9f0ba9dff3378a6352ffce10abaf82549f012a038e17a
+  - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold4.bed.gz
+    bytes: 105009213
+    sha256: cc017f82638b460000192c70cf05271430784fda5dba71f6bf4126faab03b6fe
+  intermediate_receipt:
+    path: parm_training_v2_MH4_consolidated.tsv.gz
+    sha256: b969bfdf0812e499fe65adc7f47f38a0727a36baf1bf956807d685ea4896b072
+    transformation: Concatenate folds, restore the hg38 genomic DNA for each interval with strand orientation,
+      and label source fold.
+  reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246 declares
+    these exact five normalized folds as public processed data, and no accession-specific contrary terms
+    are asserted.
+  caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim on GSE301246
+    and preserves submitter attribution.
+  tasks:
+  - barbadilla_hepg2
+  - barbadilla_hepg2_nutlin3a_lfc
+  - barbadilla_k562
+  - barbadilla_k562_heatshock_lfc
+  - barbadilla_k562_pma_lfc
+  task_count: 5
+- id: deepstarr_zenodo_5502060
+  title: DeepSTARR manuscript data
+  source_url: https://zenodo.org/records/5502060
+  source_revision: doi:10.5281/zenodo.5502060
+  software_license: not-applicable
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  status: verified-redistributable
+  attribution: de Almeida et al.
+  source_files:
+  - path: Sequences_Train.fa
+    checksum: md5:fe474a31c23db2daf7dc4d1fc49a8e5a
+  - path: Sequences_activity_Train.txt
+    checksum: md5:4e65afa021fd426c74dbf24c31b8bbf9
+  reason: The authoritative Zenodo record declares CC BY 4.0 and publishes immutable file receipts.
+  tasks:
+  - deepstarr_dev
+  - deepstarr_hk
+  task_count: 2
+- id: dream_zenodo_10633252
+  title: 'Random Promoter DREAM Challenge 2022: Predicting gene expression using millions of random promoter
+    sequences'
+  source_url: https://zenodo.org/records/10633252
+  source_revision: doi:10.5281/zenodo.10633252
+  software_license: not-applicable
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  status: verified-redistributable
+  attribution: Rafi and the Random Promoter DREAM Challenge contributors.
+  source_files:
+  - path: train.txt
+    checksum: md5:b387d6e053f797d80abc8b972d16c355
+  - path: train_sequences.txt
+    checksum: md5:dc3cee8766bd157a000ea501edc0a5e1
+  - path: filtered_test_data_with_MAUDE_expression.txt
+    checksum: md5:d0880059150ddebc900450a9d2a6418d
+  reason: The standalone Zenodo dataset is open under CC BY 4.0; historical challenge access mechanics
+    do not override this later authoritative distribution.
+  tasks:
+  - dream
+  task_count: 1
+- id: gosai_zenodo_14757152
+  title: Gosai et al. evaluator data for genomic model evaluation
+  source_url: https://zenodo.org/records/14757152
+  source_revision: doi:10.5281/zenodo.14757152
+  software_license: not-applicable
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  status: verified-redistributable
+  attribution: Gosai et al.
+  source_files:
+  - path: evaluator_data.zip
+    bytes: 83627672
+    checksum: md5:073a2cbd1e059ceb184fb9fea6229e1c
+  reason: The authoritative Zenodo record declares CC BY 4.0 and publishes an immutable file receipt.
+  tasks:
+  - gosai_hepg2
+  - gosai_k562
+  - gosai_sknsh
+  task_count: 3
+- id: flip2_zenodo_18433203
+  title: FLIP2 protein fitness landscape benchmark distribution
+  source_url: https://zenodo.org/records/18433203
+  source_revision: doi:10.5281/zenodo.18433203
+  software_license: not-applicable
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream terms.
+    Task-specific source terms are retained below rather than collapsed into a code license.
+  task_terms:
+    aav:
+      license: MIT
+      receipt: aav/sampled.csv.gz md5:a36205855c349efbd817dfdf7cfe381c
+    alpha_amylase:
+      license: MIT
+      receipt: amylase/random_split.csv.gz md5:7d76f918afa788bb0562f6f3e721a9f5
+    gb1:
+      license: CC-BY-4.0
+      receipt: gb1 source and FLIP2 deposit
+    hydro:
+      license: CC-BY-4.0
+      receipt: hydro/random_split.csv.gz md5:1007879548f6f414387ef474922308d9
+    ired:
+      license: CC-BY-4.0
+      receipt: ired/random.csv.gz md5:9f26de3ed0cc925d77604c07784debb1
+    meltome_human:
+      license: CC-BY-4.0
+      receipt: meltome source and FLIP2 deposit
+    meltome_mixed:
+      license: CC-BY-4.0
+      receipt: meltome/mixed_split.csv.gz md5:d12bd0896dd37eae72de788f6eabf1f5
+    trpb_4site:
+      license: CC0-1.0
+      receipt: trpb/one_to_many.csv.gz md5:09f03ae0f5a9c33cc7be2ef508ba03af
+  caveat: Some frozen task pools were constructed from upstream full tables rather than copied from one
+    named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+  tasks:
+  - aav
+  - alpha_amylase
+  - gb1
+  - hydro
+  - ired
+  - meltome_human
+  - meltome_mixed
+  - trpb_4site
+  task_count: 8
+- id: proteingym_zenodo_15293562
+  title: ProteinGym substitutions distribution
+  source_url: https://zenodo.org/records/15293562
+  source_revision: doi:10.5281/zenodo.15293562
+  software_license: MIT
+  raw_data_license: MIT
+  processed_data_license: MIT
+  license_url: https://opensource.org/license/mit
+  status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  source_files:
+  - path: DMS_ProteinGym_substitutions.zip
+    bytes: 43021128
+    checksum: md5:ca1a4d46941ef33cc972245347118c7d
+  reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code repository\u2014\
+    is published under MIT. Each task remains linked to its assay paper."
+  tasks:
+  - brenan
+  - doud
+  - giacomelli
+  - haddox
+  - jones
+  - lee
+  - stiffler
+  - zikv_E
+  task_count: 8
+- id: ascas12f_hf
+  title: SaProtHub AsCas12f deep-mutational-scanning dataset
+  source_url: https://huggingface.co/datasets/SaProtHub/Dataset-AsCas12f
+  source_revision: a0c4dc7603b29ca2aa9cc462d01dc231ff5684a6
+  software_license: separate-from-data
+  raw_data_license: MIT
+  processed_data_license: MIT
+  license_url: https://huggingface.co/datasets/SaProtHub/Dataset-AsCas12f
+  status: verified-redistributable
+  attribution: Hino et al. and SaProtHub.
+  source_files:
+  - path: dataset.csv
+    sha256: 987e888ff0112c2b5276418853c9df1599da665a2e55387f1dfbf5b98bb32806
+  - path: README.md
+    sha256: e3da74cf604b93d7da046414e8186d5cb3ad60feb8c89cf2fc72bc18e71dbe47
+  reason: The pinned independent processed dataset declares MIT. All 7,941 single mutants match the task
+    pool; the task adds the wild-type sequence with the documented score of 1.
+  tasks:
+  - cas12f
+  task_count: 1
+- id: phoq_zenodo_5585394
+  title: CLADE v1.0.0 archived PhoQ fitness landscape workbook
+  source_url: https://zenodo.org/records/5585394
+  source_revision: doi:10.5281/zenodo.5585394
+  software_license: LicenseRef-Zenodo-Other-Open
+  raw_data_license: LicenseRef-Zenodo-Other-Open
+  processed_data_license: LicenseRef-Zenodo-Other-Open
+  license_url: https://zenodo.org/records/5585394
+  status: verified-redistributable
+  attribution: Podgornaia and Laub; CLADE contributors.
+  source_files:
+  - path: YuchiQiu/CLADE-v1.0.0.zip
+    bytes: 13864084
+    checksum: md5:860224c588f5e12f7cdd0f8990c8c1f0
+    sha256: 50366bb3fe85a7ebf671f6709e7cf28e81b5f8e85e4829ea0491ba0befbcf1e5
+  - path: YuchiQiu-CLADE-8090019/Input/PhoQ.xlsx
+    bytes: 2029029
+    sha256: a64a085629412166e8dbfa5e67ec414103c0f757dedec7d04e0973c761cf48f6
+  first_public_deposit:
+    repository: https://github.com/YuchiQiu/CLADE
+    commit: e59291458211f053f7a18abc7be729ddec5c2dde
+    date: '2021-05-26'
+    workbook_sha256: a64a085629412166e8dbfa5e67ec414103c0f757dedec7d04e0973c761cf48f6
+  intermediate_receipt:
+    path: phoq.parquet
+    sha256: 836e2a2e8cc3a2824639643bbc4ce2403a0c210175b026b190e2814a12b89265
+    transformation: Insert each four-residue combination into UniProt P23837 positions 284, 285, 288,
+      and 289 and retain the 100-residue 235-334 window.
+  reason: The CLADE authors placed the exact Laub-lab 140,517-variant workbook in an immutable Zenodo
+    v1.0.0 deposit whose rights metadata is Other (Open). The archived workbook is byte-identical to its
+    first public GitHub deposit and the later CLADE snapshot.
+  caveat: Zenodo records a non-SPDX Other (Open) rights statement rather than a named standard license;
+    attribution to both the assay authors and the CLADE distributor is retained.
+  tasks:
+  - phoq
+  task_count: 1
+- id: rnagym_hf
+  title: RNAGym fitness benchmark distribution
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  software_license: separate-from-data
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://huggingface.co/datasets/Marks-lab/RNAgym/blob/main/README.md
+  status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness benchmark.
+    The separate preprint license does not control this dataset distribution.
+  tasks:
+  - andreasson_ribozyme
+  - cpeb3_ribozyme
+  - domingo_trna
+  - hairpin_ribozyme
+  - hammerhead_ribozyme
+  - hdv_ribozyme
+  - ke_mrna
+  - mcrae_5tu_ribozyme
+  - mcrae_t1_ribozyme
+  - nelfe_aptamer
+  - osa_twister_ribozyme
+  - peri_ribozyme
+  - pistol_aptazyme
+  - soo_ribozyme
+  - sup4_trna_tyr
+  - trna_arg
+  - twister_ribozyme
+  - zhang_line1_full_ribozyme
+  - zhang_line1_mini_ribozyme
+  - zhang_or4k15_ribozyme
+  task_count: 20
+paper_reviews:
+- id: moleculeace_2022
+  title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+  year: 2022
+  doi: 10.1021/acs.jcim.2c01073
+  url: https://doi.org/10.1021/acs.jcim.2c01073
+  tasks:
+  - d3r_dopamine
+  - delta_opioid
+  - f2_thrombin
+  - fx_factor_x
+  - hrh3_histamine
+  - kappa_opioid
+  - mor_mu_opioid
+  - pparg
+  - serotonin_5ht1a
+  task_count: 9
+- id: molpal_2021
+  title: Accelerating high-throughput virtual screening through molecular pool-based active learning
+  year: 2021
+  doi: 10.1039/D0SC06805E
+  url: https://doi.org/10.1039/D0SC06805E
+  tasks:
+  - enamine10k
+  task_count: 1
+- id: laser_emitters_2024
+  title: Delocalized, asynchronous, closed-loop discovery of organic laser emitters
+  year: 2024
+  doi: 10.1126/science.adk9227
+  url: https://doi.org/10.1126/science.adk9227
+  tasks:
+  - laser_multi10k
+  task_count: 1
+- id: cep_2014
+  title: "Lead candidates for high-performance organic photovoltaics from high-throughput quantum chemistry\u2014\
+    the Harvard Clean Energy Project"
+  year: 2014
+  doi: 10.1039/C3EE42756K
+  url: https://doi.org/10.1039/C3EE42756K
+  related_paper:
+    title: 'The Harvard Clean Energy Project: Large-Scale Computational Screening and Design of Organic
+      Photovoltaics on the World Community Grid'
+    doi: 10.1021/jz200866s
+  tasks:
+  - photovoltaics_pce10k
+  task_count: 1
+- id: barbadilla_parm_2026
+  title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+  year: 2026
+  doi: 10.1038/s41586-025-10093-z
+  url: https://doi.org/10.1038/s41586-025-10093-z
+  tasks:
+  - barbadilla_hepg2
+  - barbadilla_hepg2_nutlin3a_lfc
+  - barbadilla_k562
+  - barbadilla_k562_heatshock_lfc
+  - barbadilla_k562_pma_lfc
+  task_count: 5
+- id: deepstarr_2022
+  title: DeepSTARR predicts enhancer activity from DNA sequence and enables the de novo design of synthetic
+    enhancers
+  year: 2022
+  doi: 10.1038/s41588-022-01048-5
+  url: https://doi.org/10.1038/s41588-022-01048-5
+  tasks:
+  - deepstarr_dev
+  - deepstarr_hk
+  task_count: 2
+- id: dream_2025
+  title: A community effort to optimize sequence-based deep learning models of gene regulation
+  year: 2025
+  doi: 10.1038/s41587-024-02414-w
+  url: https://doi.org/10.1038/s41587-024-02414-w
+  tasks:
+  - dream
+  task_count: 1
+- id: gosai_cre_2024
+  title: Machine-guided design of cell-type-targeting cis-regulatory elements
+  year: 2024
+  doi: 10.1038/s41586-024-08070-z
+  url: https://doi.org/10.1038/s41586-024-08070-z
+  tasks:
+  - gosai_hepg2
+  - gosai_k562
+  - gosai_sknsh
+  task_count: 3
+- id: aav_2021
+  title: Deep diversification of an AAV capsid protein by machine learning
+  year: 2021
+  doi: 10.1038/s41587-020-00793-4
+  url: https://doi.org/10.1038/s41587-020-00793-4
+  tasks:
+  - aav
+  task_count: 1
+- id: amylase_2024
+  title: Enzyme structure correlates with variant effect predictability
+  year: 2024
+  doi: 10.1016/j.csbj.2024.09.007
+  url: https://doi.org/10.1016/j.csbj.2024.09.007
+  tasks:
+  - alpha_amylase
+  task_count: 1
+- id: brenan_2016
+  title: Phenotypic Characterization of a Comprehensive Set of MAPK1/ERK2 Missense Mutants
+  year: 2016
+  doi: 10.1016/j.celrep.2016.09.061
+  url: https://doi.org/10.1016/j.celrep.2016.09.061
+  tasks:
+  - brenan
+  task_count: 1
+- id: ascas12f_2023
+  title: An AsCas12f-based compact genome-editing tool derived by deep mutational scanning and structural
+    analysis
+  year: 2023
+  doi: 10.1016/j.cell.2023.08.031
+  url: https://doi.org/10.1016/j.cell.2023.08.031
+  tasks:
+  - cas12f
+  task_count: 1
+- id: doud_2016
+  title: Accurate Measurement of the Effects of All Amino-Acid Mutations on Influenza Hemagglutinin
+  year: 2016
+  doi: 10.3390/v8060155
+  url: https://doi.org/10.3390/v8060155
+  tasks:
+  - doud
+  task_count: 1
+- id: gb1_2016
+  title: Adaptation in protein fitness landscapes is facilitated by indirect paths
+  year: 2016
+  doi: 10.7554/eLife.16965
+  url: https://doi.org/10.7554/eLife.16965
+  tasks:
+  - gb1
+  task_count: 1
+- id: giacomelli_2018
+  title: Mutational processes shape the landscape of TP53 mutations in human cancer
+  year: 2018
+  doi: 10.1038/s41588-018-0204-y
+  url: https://doi.org/10.1038/s41588-018-0204-y
+  tasks:
+  - giacomelli
+  task_count: 1
+- id: haddox_2018
+  title: Mapping mutational effects along the evolutionary landscape of HIV envelope
+  year: 2018
+  doi: 10.7554/eLife.34420
+  url: https://doi.org/10.7554/eLife.34420
+  tasks:
+  - haddox
+  task_count: 1
+- id: hydrophobic_core_2024
+  title: Genetics, energetics and allostery during a billion years of hydrophobic protein core evolution
+  year: 2024
+  doi: 10.1101/2024.05.11.593672
+  url: https://doi.org/10.1101/2024.05.11.593672
+  tasks:
+  - hydro
+  task_count: 1
+- id: ired_2024
+  title: Microdroplet screening rapidly profiles a biocatalyst to enable its AI-assisted engineering
+  year: 2024
+  doi: 10.1101/2024.04.08.588565
+  url: https://doi.org/10.1101/2024.04.08.588565
+  tasks:
+  - ired
+  task_count: 1
+- id: jones_2020
+  title: Structural and functional characterization of G protein-coupled receptors with deep mutational
+    scanning
+  year: 2020
+  doi: 10.7554/eLife.54895
+  url: https://doi.org/10.7554/eLife.54895
+  tasks:
+  - jones
+  task_count: 1
+- id: lee_2018
+  title: Deep mutational scanning of hemagglutinin helps predict evolutionary fates of human H3N2 influenza
+    variants
+  year: 2018
+  doi: 10.1073/pnas.1806133115
+  url: https://doi.org/10.1073/pnas.1806133115
+  tasks:
+  - lee
+  task_count: 1
+- id: meltome_2020
+  title: "Meltome atlas\u2014thermal proteome stability across the tree of life"
+  year: 2020
+  doi: 10.1038/s41592-020-0801-4
+  url: https://doi.org/10.1038/s41592-020-0801-4
+  tasks:
+  - meltome_human
+  - meltome_mixed
+  task_count: 2
+- id: phoq_2015
+  title: Pervasive degeneracy and epistasis in a protein-protein interface
+  year: 2015
+  doi: 10.1126/science.1257360
+  url: https://doi.org/10.1126/science.1257360
+  tasks:
+  - phoq
+  task_count: 1
+- id: stiffler_2015
+  title: "Evolvability as a Function of Purifying Selection in TEM-1 \u03B2-Lactamase"
+  year: 2015
+  doi: 10.1016/j.cell.2015.01.035
+  url: https://doi.org/10.1016/j.cell.2015.01.035
+  tasks:
+  - stiffler
+  task_count: 1
+- id: trpb_2024
+  title: A combinatorially complete epistatic fitness landscape in an enzyme active site
+  year: 2024
+  doi: 10.1073/pnas.2400439121
+  url: https://doi.org/10.1073/pnas.2400439121
+  tasks:
+  - trpb_4site
+  task_count: 1
+- id: zikv_2019
+  title: Deep Mutational Scanning Comprehensively Maps How Zika Envelope Protein Mutations Affect Viral
+    Growth and Antibody Escape
+  year: 2019
+  doi: 10.1128/JVI.01291-19
+  url: https://doi.org/10.1128/JVI.01291-19
+  tasks:
+  - zikv_E
+  task_count: 1
+- id: andreasson_2020
+  title: Comprehensive sequence-to-function mapping of cofactor-dependent RNA catalysis in the glmS ribozyme
+  year: 2020
+  doi: 10.1038/s41467-020-15540-1
+  url: https://doi.org/10.1038/s41467-020-15540-1
+  tasks:
+  - andreasson_ribozyme
+  task_count: 1
+- id: cpeb3_2020
+  title: Accurate inference of the full base-pairing structure of RNA by deep mutational scanning and
+    covariation-induced deviation of activity
+  year: 2020
+  doi: 10.1093/nar/gkz1192
+  url: https://doi.org/10.1093/nar/gkz1192
+  tasks:
+  - cpeb3_ribozyme
+  task_count: 1
+- id: domingo_2018
+  title: Pairwise and higher-order genetic interactions during the evolution of a tRNA
+  year: 2018
+  doi: 10.1038/s41586-018-0170-7
+  url: https://doi.org/10.1038/s41586-018-0170-7
+  tasks:
+  - domingo_trna
+  task_count: 1
+- id: roberts_ribozymes_2023
+  title: RNA sequence to structure analysis from comprehensive pairwise mutagenesis of multiple self-cleaving
+    ribozymes
+  year: 2023
+  doi: 10.7554/eLife.80360
+  url: https://doi.org/10.7554/eLife.80360
+  tasks:
+  - hairpin_ribozyme
+  - hammerhead_ribozyme
+  - hdv_ribozyme
+  - twister_ribozyme
+  task_count: 4
+- id: ke_2018
+  title: Saturation mutagenesis reveals manifold determinants of exon definition
+  year: 2018
+  doi: 10.1101/gr.219683.116
+  url: https://doi.org/10.1101/gr.219683.116
+  tasks:
+  - ke_mrna
+  task_count: 1
+- id: mcrae_2024
+  title: Cryo-EM structure and functional landscape of an RNA polymerase ribozyme
+  year: 2024
+  doi: 10.1073/pnas.2313332121
+  url: https://doi.org/10.1073/pnas.2313332121
+  tasks:
+  - mcrae_5tu_ribozyme
+  - mcrae_t1_ribozyme
+  task_count: 2
+- id: tome_2014
+  title: Comprehensive analysis of RNA-protein interactions by high-throughput sequencing-RNA affinity
+    profiling
+  year: 2014
+  doi: 10.1038/nmeth.2970
+  url: https://doi.org/10.1038/nmeth.2970
+  tasks:
+  - nelfe_aptamer
+  task_count: 1
+- id: osa_twister_2016
+  title: High-Throughput Mutational Analysis of a Twister Ribozyme
+  year: 2016
+  doi: 10.1002/anie.201605470
+  url: https://doi.org/10.1002/anie.201605470
+  tasks:
+  - osa_twister_ribozyme
+  task_count: 1
+- id: peri_2022
+  title: Dynamic RNA Fitness Landscapes of a Group I Ribozyme during Changes to the Experimental Environment
+  year: 2022
+  doi: 10.1093/molbev/msab373
+  url: https://doi.org/10.1093/molbev/msab373
+  tasks:
+  - peri_ribozyme
+  task_count: 1
+- id: pistol_2017
+  title: Deep Sequencing Analysis of Aptazyme Variants Based on a Pistol Ribozyme
+  year: 2017
+  doi: 10.1021/acssynbio.7b00057
+  url: https://doi.org/10.1021/acssynbio.7b00057
+  tasks:
+  - pistol_aptazyme
+  task_count: 1
+- id: soo_2021
+  title: Fitness landscape of a dynamic RNA structure
+  year: 2021
+  doi: 10.1371/journal.pgen.1009353
+  url: https://doi.org/10.1371/journal.pgen.1009353
+  tasks:
+  - soo_ribozyme
+  task_count: 1
+- id: guy_2014
+  title: Identification of the determinants of tRNA function and susceptibility to rapid tRNA decay by
+    high-throughput in vivo analysis
+  year: 2014
+  doi: 10.1101/gad.245936.114
+  url: https://doi.org/10.1101/gad.245936.114
+  tasks:
+  - sup4_trna_tyr
+  task_count: 1
+- id: li_2016
+  title: The fitness landscape of a tRNA gene
+  year: 2016
+  doi: 10.1126/science.aae0568
+  url: https://doi.org/10.1126/science.aae0568
+  tasks:
+  - trna_arg
+  task_count: 1
+- id: zhang_2024
+  title: Minimal twister sister-like self-cleaving ribozymes in the human genome revealed by deep mutational
+    scanning
+  year: 2024
+  doi: 10.7554/eLife.90254.3
+  url: https://doi.org/10.7554/eLife.90254.3
+  tasks:
+  - zhang_line1_full_ribozyme
+  - zhang_line1_mini_ribozyme
+  - zhang_or4k15_ribozyme
+  task_count: 3
+task_pool_receipts:
+- id: task-pool:d3r_dopamine
+  task: d3r_dopamine
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/d3r_dopamine/d3r_dopamine_10k.csv
+  processed_sha256: 67bc387ab51d9ccecdf6f01084dcc11a2829241d21f915c069c44627f3530ea4
+  processed_rows: 3651
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:delta_opioid
+  task: delta_opioid
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/delta_opioid/delta_opioid_10k.csv
+  processed_sha256: cd4127843ec5cec0b855c16538aff7d8e939b6498888ded40f0ce45883455071
+  processed_rows: 2598
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:enamine10k
+  task: enamine10k
+  modality: chemistry
+  benchmark_import_family: GOLLuM
+  source_id: molpal_enamine10k
+  source_url: https://github.com/coleygroup/molpal/releases/tag/publication
+  source_revision_or_doi: fc0b913c87200e28bfc2e36028f559961f2f438b
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: molpal_2021
+    title: Accelerating high-throughput virtual screening through molecular pool-based active learning
+    year: 2021
+    doi: 10.1039/D0SC06805E
+    url: https://doi.org/10.1039/D0SC06805E
+  processed_path: datasets/benchmarks/chemistry/molecules/enamine10k/enamine10k_10k.csv
+  processed_sha256: 1fdd721518977cb0075e72e77eb47dd421ad6fd48f9142d1897451d942e3f963
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Graff, Shakhnovich, and Coley; MolPAL contributors; and Enamine.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The exact paper release co-distributes both Enamine files and a repository-level MIT
+    grant permitting use, modification, publication, and distribution. The two data files and LICENSE
+    are byte-identical at the later audited commit.
+  review_caveat: This release decision relies on the MIT grant attached to the immutable MolPAL publication
+    snapshot; current vendor website terms are not used to narrow that already-published repository grant.
+- id: task-pool:f2_thrombin
+  task: f2_thrombin
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/f2_thrombin/f2_thrombin_10k.csv
+  processed_sha256: 0a5f52bc998a2d4481b5e76618947c6602b6a2b007938a31dfb230638809d1f0
+  processed_rows: 2750
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:fx_factor_x
+  task: fx_factor_x
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/fx_factor_x/fx_factor_x_10k.csv
+  processed_sha256: b79edfe015c65db0f37e677f3e09263b5b70faba1fc6a1774e4e59f813952b79
+  processed_rows: 3093
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:hrh3_histamine
+  task: hrh3_histamine
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/hrh3_histamine/hrh3_histamine_10k.csv
+  processed_sha256: f177f554dde10c935c45eb7ef8a7859ed11e90142f98a48818a105f25f757bbd
+  processed_rows: 2862
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:kappa_opioid
+  task: kappa_opioid
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/kappa_opioid/kappa_opioid_10k.csv
+  processed_sha256: fbfc3cdcc61a5ab10f0ffc7b574cecc850515f7c02cf5db22c97961981882b0b
+  processed_rows: 2603
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:laser_multi10k
+  task: laser_multi10k
+  modality: chemistry
+  benchmark_import_family: GOLLuM
+  source_id: laser_zenodo_10909257
+  source_url: https://zenodo.org/records/10909257
+  source_revision_or_doi: doi:10.5281/zenodo.10909257
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: laser_emitters_2024
+    title: Delocalized, asynchronous, closed-loop discovery of organic laser emitters
+    year: 2024
+    doi: 10.1126/science.adk9227
+    url: https://doi.org/10.1126/science.adk9227
+  processed_path: datasets/benchmarks/chemistry/molecules/laser_multi10k/laser_multi10k_10k.csv
+  processed_sha256: 09b55e79949c8e003e168fbaacf18235284d61dcdee4a2ee27003c469644d2f2
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Strieth-Kalthoff et al.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The authoritative Zenodo dataset record declares CC BY 4.0; all 10,000 processed rows
+    and targets were matched to this file.
+- id: task-pool:mor_mu_opioid
+  task: mor_mu_opioid
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/mor_mu_opioid/mor_mu_opioid_10k.csv
+  processed_sha256: fa297c79af1ff6bafdf14c22a63f045f773d803d67753074a830756e95c06bd8
+  processed_rows: 3142
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:photovoltaics_pce10k
+  task: photovoltaics_pce10k
+  modality: chemistry
+  benchmark_import_family: GOLLuM
+  source_id: cep_figshare_9640427
+  source_url: https://figshare.com/articles/dataset/Harvard_Clean_Energy_Project/9640427
+  source_revision_or_doi: doi:10.6084/m9.figshare.9640427.v1
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: cep_2014
+    title: "Lead candidates for high-performance organic photovoltaics from high-throughput quantum chemistry\u2014\
+      the Harvard Clean Energy Project"
+    year: 2014
+    doi: 10.1039/C3EE42756K
+    url: https://doi.org/10.1039/C3EE42756K
+  processed_path: datasets/benchmarks/chemistry/molecules/photovoltaics_pce/photovoltaics_pce10k_10k.csv
+  processed_sha256: 8c5be5dde7cf9e649a92afd728893f17e15bb9d05d8886f035eb6f95b4c190ed
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Harvard Clean Energy Project contributors.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The exact Figshare v1 deposit declares CC BY 4.0; all 10,000 processed rows and PCE targets
+    were matched to moldata.csv.
+- id: task-pool:pparg
+  task: pparg
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/pparg/pparg_10k.csv
+  processed_sha256: f626d6b7a433982d886c53c8bdc6232480b0faadd8283f76786da33e9a5ab322
+  processed_rows: 2349
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:serotonin_5ht1a
+  task: serotonin_5ht1a
+  modality: chemistry
+  benchmark_import_family: MoleculeACE
+  source_id: moleculeace_chembl
+  source_url: https://github.com/molML/MoleculeACE
+  source_revision_or_doi: 7e6de0bd2968c56589c580f2a397f01c531ede26
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: moleculeace_2022
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  processed_path: datasets/benchmarks/chemistry/molecules/serotonin_5ht1a/serotonin_5ht1a_10k.csv
+  processed_sha256: 56a2cc7a7baa5e2a201c59083f9dda8d765023e17928cdedb673f2dd10b3438e
+  processed_rows: 3317
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-SA-3.0
+      license_url: https://creativecommons.org/licenses/by-sa/3.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-SA-3.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database
+    data CC BY-SA 3.0.
+  review_caveat: "The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository\
+    \ snapshot\u2014not an inferred ChEMBL release number\u2014is the reproducibility anchor."
+- id: task-pool:barbadilla_hepg2
+  task: barbadilla_hepg2
+  modality: dna
+  benchmark_import_family: MPRA
+  source_id: parm_geo_gse301246
+  source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+  source_revision_or_doi: GEO:GSE301246
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: barbadilla_parm_2026
+    title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+    year: 2026
+    doi: 10.1038/s41586-025-10093-z
+    url: https://doi.org/10.1038/s41586-025-10093-z
+  processed_path: datasets/benchmarks/dna/barbadilla_hepg2/barbadilla_hepg2_10k.csv
+  processed_sha256: 139486d832327d43fc367760bf4417862debaed38874b8fd015d020093da1926
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: LicenseRef-PARM-academic-research
+      status: separate-from-data
+    raw_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+      status: verified-redistributable
+    processed_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: "Barbadilla-Mart\xEDnez et al. and the GSE301246 submitters."
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246
+    declares these exact five normalized folds as public processed data, and no accession-specific contrary
+    terms are asserted.
+  review_caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim
+    on GSE301246 and preserves submitter attribution.
+- id: task-pool:barbadilla_hepg2_nutlin3a_lfc
+  task: barbadilla_hepg2_nutlin3a_lfc
+  modality: dna
+  benchmark_import_family: MPRA
+  source_id: parm_geo_gse301246
+  source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+  source_revision_or_doi: GEO:GSE301246
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: barbadilla_parm_2026
+    title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+    year: 2026
+    doi: 10.1038/s41586-025-10093-z
+    url: https://doi.org/10.1038/s41586-025-10093-z
+  processed_path: datasets/benchmarks/dna/barbadilla_hepg2_nutlin3a_lfc/barbadilla_hepg2_nutlin3a_lfc_10k.csv
+  processed_sha256: 52a7add1b0b1e8b669e71758d1d38ec91a06ae7d7f7a10af87de8f863753f7c1
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: LicenseRef-PARM-academic-research
+      status: separate-from-data
+    raw_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+      status: verified-redistributable
+    processed_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: "Barbadilla-Mart\xEDnez et al. and the GSE301246 submitters."
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246
+    declares these exact five normalized folds as public processed data, and no accession-specific contrary
+    terms are asserted.
+  review_caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim
+    on GSE301246 and preserves submitter attribution.
+- id: task-pool:barbadilla_k562
+  task: barbadilla_k562
+  modality: dna
+  benchmark_import_family: MPRA
+  source_id: parm_geo_gse301246
+  source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+  source_revision_or_doi: GEO:GSE301246
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: barbadilla_parm_2026
+    title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+    year: 2026
+    doi: 10.1038/s41586-025-10093-z
+    url: https://doi.org/10.1038/s41586-025-10093-z
+  processed_path: datasets/benchmarks/dna/barbadilla_k562/barbadilla_k562_10k.csv
+  processed_sha256: 55b5c4ee345883192ef2df013489a1be981344d5099f6854934b40c863a91625
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: LicenseRef-PARM-academic-research
+      status: separate-from-data
+    raw_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+      status: verified-redistributable
+    processed_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: "Barbadilla-Mart\xEDnez et al. and the GSE301246 submitters."
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246
+    declares these exact five normalized folds as public processed data, and no accession-specific contrary
+    terms are asserted.
+  review_caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim
+    on GSE301246 and preserves submitter attribution.
+- id: task-pool:barbadilla_k562_heatshock_lfc
+  task: barbadilla_k562_heatshock_lfc
+  modality: dna
+  benchmark_import_family: MPRA
+  source_id: parm_geo_gse301246
+  source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+  source_revision_or_doi: GEO:GSE301246
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: barbadilla_parm_2026
+    title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+    year: 2026
+    doi: 10.1038/s41586-025-10093-z
+    url: https://doi.org/10.1038/s41586-025-10093-z
+  processed_path: datasets/benchmarks/dna/barbadilla_k562_heatshock_lfc/barbadilla_k562_heatshock_lfc_10k.csv
+  processed_sha256: 43e198149c467332d14cda3bdecae544d4ff98bedbaa32cca71cbb39e313e7ad
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: LicenseRef-PARM-academic-research
+      status: separate-from-data
+    raw_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+      status: verified-redistributable
+    processed_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: "Barbadilla-Mart\xEDnez et al. and the GSE301246 submitters."
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246
+    declares these exact five normalized folds as public processed data, and no accession-specific contrary
+    terms are asserted.
+  review_caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim
+    on GSE301246 and preserves submitter attribution.
+- id: task-pool:barbadilla_k562_pma_lfc
+  task: barbadilla_k562_pma_lfc
+  modality: dna
+  benchmark_import_family: MPRA
+  source_id: parm_geo_gse301246
+  source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+  source_revision_or_doi: GEO:GSE301246
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: barbadilla_parm_2026
+    title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+    year: 2026
+    doi: 10.1038/s41586-025-10093-z
+    url: https://doi.org/10.1038/s41586-025-10093-z
+  processed_path: datasets/benchmarks/dna/barbadilla_k562_pma_lfc/barbadilla_k562_pma_lfc_10k.csv
+  processed_sha256: c8525dcf6cc0f4a1c6298c9fa3107da06bcd4cb6eaaecd7ebe06f0b4498616e2
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: LicenseRef-PARM-academic-research
+      status: separate-from-data
+    raw_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+      status: verified-redistributable
+    processed_data:
+      license: LicenseRef-NCBI-GEO-No-Restrictions
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: "Barbadilla-Mart\xEDnez et al. and the GSE301246 submitters."
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246
+    declares these exact five normalized folds as public processed data, and no accession-specific contrary
+    terms are asserted.
+  review_caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim
+    on GSE301246 and preserves submitter attribution.
+- id: task-pool:deepstarr_dev
+  task: deepstarr_dev
+  modality: dna
+  benchmark_import_family: DeepSTARR
+  source_id: deepstarr_zenodo_5502060
+  source_url: https://zenodo.org/records/5502060
+  source_revision_or_doi: doi:10.5281/zenodo.5502060
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: deepstarr_2022
+    title: DeepSTARR predicts enhancer activity from DNA sequence and enables the de novo design of synthetic
+      enhancers
+    year: 2022
+    doi: 10.1038/s41588-022-01048-5
+    url: https://doi.org/10.1038/s41588-022-01048-5
+  processed_path: datasets/benchmarks/dna/deepstarr_dev/deepstarr_dev_10k.csv
+  processed_sha256: e64ab0989cec48101e49c7f44ba2a618c51d743828c96d8bc58d2695a8538f08
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: de Almeida et al.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The authoritative Zenodo record declares CC BY 4.0 and publishes immutable file receipts.
+- id: task-pool:deepstarr_hk
+  task: deepstarr_hk
+  modality: dna
+  benchmark_import_family: DeepSTARR
+  source_id: deepstarr_zenodo_5502060
+  source_url: https://zenodo.org/records/5502060
+  source_revision_or_doi: doi:10.5281/zenodo.5502060
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: deepstarr_2022
+    title: DeepSTARR predicts enhancer activity from DNA sequence and enables the de novo design of synthetic
+      enhancers
+    year: 2022
+    doi: 10.1038/s41588-022-01048-5
+    url: https://doi.org/10.1038/s41588-022-01048-5
+  processed_path: datasets/benchmarks/dna/deepstarr_hk/deepstarr_hk_10k.csv
+  processed_sha256: 1365424ba599af9cd86834742f01fe28499bae3f209f2cac36d77519efc4b2ef
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: de Almeida et al.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The authoritative Zenodo record declares CC BY 4.0 and publishes immutable file receipts.
+- id: task-pool:dream
+  task: dream
+  modality: dna
+  benchmark_import_family: DREAM
+  source_id: dream_zenodo_10633252
+  source_url: https://zenodo.org/records/10633252
+  source_revision_or_doi: doi:10.5281/zenodo.10633252
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: dream_2025
+    title: A community effort to optimize sequence-based deep learning models of gene regulation
+    year: 2025
+    doi: 10.1038/s41587-024-02414-w
+    url: https://doi.org/10.1038/s41587-024-02414-w
+  processed_path: datasets/benchmarks/dna/dream/dream_10k.csv
+  processed_sha256: 26802874e5c86873835243b4b70e7e2646a5266b252e70e5d55c26b9c547fbb4
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Rafi and the Random Promoter DREAM Challenge contributors.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The standalone Zenodo dataset is open under CC BY 4.0; historical challenge access mechanics
+    do not override this later authoritative distribution.
+- id: task-pool:gosai_hepg2
+  task: gosai_hepg2
+  modality: dna
+  benchmark_import_family: Gosai-CRE
+  source_id: gosai_zenodo_14757152
+  source_url: https://zenodo.org/records/14757152
+  source_revision_or_doi: doi:10.5281/zenodo.14757152
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: gosai_cre_2024
+    title: Machine-guided design of cell-type-targeting cis-regulatory elements
+    year: 2024
+    doi: 10.1038/s41586-024-08070-z
+    url: https://doi.org/10.1038/s41586-024-08070-z
+  processed_path: datasets/benchmarks/dna/gosai_hepg2/gosai_hepg2_10k.csv
+  processed_sha256: d12f4d6a157e3efe58a633f2000a3b71a1a696500d6b8e90ec7270804d31f0d2
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Gosai et al.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The authoritative Zenodo record declares CC BY 4.0 and publishes an immutable file receipt.
+- id: task-pool:gosai_k562
+  task: gosai_k562
+  modality: dna
+  benchmark_import_family: Gosai-CRE
+  source_id: gosai_zenodo_14757152
+  source_url: https://zenodo.org/records/14757152
+  source_revision_or_doi: doi:10.5281/zenodo.14757152
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: gosai_cre_2024
+    title: Machine-guided design of cell-type-targeting cis-regulatory elements
+    year: 2024
+    doi: 10.1038/s41586-024-08070-z
+    url: https://doi.org/10.1038/s41586-024-08070-z
+  processed_path: datasets/benchmarks/dna/gosai_k562/gosai_k562_10k.csv
+  processed_sha256: 5d82fab82a76da839b327378dc297b47624d79b1efbfdea27964839e9c248f85
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Gosai et al.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The authoritative Zenodo record declares CC BY 4.0 and publishes an immutable file receipt.
+- id: task-pool:gosai_sknsh
+  task: gosai_sknsh
+  modality: dna
+  benchmark_import_family: Gosai-CRE
+  source_id: gosai_zenodo_14757152
+  source_url: https://zenodo.org/records/14757152
+  source_revision_or_doi: doi:10.5281/zenodo.14757152
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: gosai_cre_2024
+    title: Machine-guided design of cell-type-targeting cis-regulatory elements
+    year: 2024
+    doi: 10.1038/s41586-024-08070-z
+    url: https://doi.org/10.1038/s41586-024-08070-z
+  processed_path: datasets/benchmarks/dna/gosai_sknsh/gosai_sknsh_10k.csv
+  processed_sha256: e169fa95b60c9a7585dcbd0c379d9efdbf7e1a2afb0294409e49a1a00f7a62eb
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Gosai et al.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The authoritative Zenodo record declares CC BY 4.0 and publishes an immutable file receipt.
+- id: task-pool:aav
+  task: aav
+  modality: protein
+  benchmark_import_family: FLIP
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: aav_2021
+    title: Deep diversification of an AAV capsid protein by machine learning
+    year: 2021
+    doi: 10.1038/s41587-020-00793-4
+    url: https://doi.org/10.1038/s41587-020-00793-4
+  processed_path: datasets/benchmarks/protein/aav/aav_10k.csv
+  processed_sha256: b319891cdc8d27f9b6525701abf3e3a63839b6578facb3957febe4d6db106f71
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: aav/sampled.csv.gz md5:a36205855c349efbd817dfdf7cfe381c
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:alpha_amylase
+  task: alpha_amylase
+  modality: protein
+  benchmark_import_family: FLIP2
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: amylase_2024
+    title: Enzyme structure correlates with variant effect predictability
+    year: 2024
+    doi: 10.1016/j.csbj.2024.09.007
+    url: https://doi.org/10.1016/j.csbj.2024.09.007
+  processed_path: datasets/benchmarks/protein/alpha_amylase/alpha_amylase_10k.csv
+  processed_sha256: 85eb057abfff22b8d0363a15a9841dd00cadfe135bc5fd7a797108c6075b632f
+  processed_rows: 7467
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: amylase/random_split.csv.gz md5:7d76f918afa788bb0562f6f3e721a9f5
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:brenan
+  task: brenan
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: brenan_2016
+    title: Phenotypic Characterization of a Comprehensive Set of MAPK1/ERK2 Missense Mutants
+    year: 2016
+    doi: 10.1016/j.celrep.2016.09.061
+    url: https://doi.org/10.1016/j.celrep.2016.09.061
+  processed_path: datasets/benchmarks/protein/brenan/brenan_10k.csv
+  processed_sha256: a1fb7d0e79a9c77d1724675551e6958a0d729c64d5b600788c43ed4fba3288db
+  processed_rows: 6810
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:cas12f
+  task: cas12f
+  modality: protein
+  benchmark_import_family: EvolvePro
+  source_id: ascas12f_hf
+  source_url: https://huggingface.co/datasets/SaProtHub/Dataset-AsCas12f
+  source_revision_or_doi: a0c4dc7603b29ca2aa9cc462d01dc231ff5684a6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: ascas12f_2023
+    title: An AsCas12f-based compact genome-editing tool derived by deep mutational scanning and structural
+      analysis
+    year: 2023
+    doi: 10.1016/j.cell.2023.08.031
+    url: https://doi.org/10.1016/j.cell.2023.08.031
+  processed_path: datasets/benchmarks/protein/cas12f/cas12f_10k.csv
+  processed_sha256: c6b88786f0a42b0c8d7977def5bdab79bcc9bb79e7746b59db85fbaf3b74c3e3
+  processed_rows: 7942
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Hino et al. and SaProtHub.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned independent processed dataset declares MIT. All 7,941 single mutants match
+    the task pool; the task adds the wild-type sequence with the documented score of 1.
+- id: task-pool:doud
+  task: doud
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: doud_2016
+    title: Accurate Measurement of the Effects of All Amino-Acid Mutations on Influenza Hemagglutinin
+    year: 2016
+    doi: 10.3390/v8060155
+    url: https://doi.org/10.3390/v8060155
+  processed_path: datasets/benchmarks/protein/doud/doud_10k.csv
+  processed_sha256: 0d2c64f2d8322480a7a766237d875880d5b48dbccac5079cd7ce858a1f8b0ab6
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:gb1
+  task: gb1
+  modality: protein
+  benchmark_import_family: FLIP
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: gb1_2016
+    title: Adaptation in protein fitness landscapes is facilitated by indirect paths
+    year: 2016
+    doi: 10.7554/eLife.16965
+    url: https://doi.org/10.7554/eLife.16965
+  processed_path: datasets/benchmarks/protein/gb1/gb1_10k.csv
+  processed_sha256: 8736c7fe8a2094b83e3308c3eb52172fa34d4f5b687c079027ded2fb1b71cd5e
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: gb1 source and FLIP2 deposit
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:giacomelli
+  task: giacomelli
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: giacomelli_2018
+    title: Mutational processes shape the landscape of TP53 mutations in human cancer
+    year: 2018
+    doi: 10.1038/s41588-018-0204-y
+    url: https://doi.org/10.1038/s41588-018-0204-y
+  processed_path: datasets/benchmarks/protein/giacomelli/giacomelli_10k.csv
+  processed_sha256: 8f61281a30312434282796d1c6d5c581896f9dde32b6cf904f87ece751c97d0d
+  processed_rows: 7448
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:haddox
+  task: haddox
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: haddox_2018
+    title: Mapping mutational effects along the evolutionary landscape of HIV envelope
+    year: 2018
+    doi: 10.7554/eLife.34420
+    url: https://doi.org/10.7554/eLife.34420
+  processed_path: datasets/benchmarks/protein/haddox/haddox_10k.csv
+  processed_sha256: 728fcee34e8d7d7bb2d533f70475091ae4b990b8ff28d1bdfb6d292e496e65c3
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:hydro
+  task: hydro
+  modality: protein
+  benchmark_import_family: FLIP2
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: hydrophobic_core_2024
+    title: Genetics, energetics and allostery during a billion years of hydrophobic protein core evolution
+    year: 2024
+    doi: 10.1101/2024.05.11.593672
+    url: https://doi.org/10.1101/2024.05.11.593672
+  processed_path: datasets/benchmarks/protein/hydro/hydro_10k.csv
+  processed_sha256: 4452e826f9aaa546baad08541552f972c1be61f59f000ee2469ae34a200218d1
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: hydro/random_split.csv.gz md5:1007879548f6f414387ef474922308d9
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:ired
+  task: ired
+  modality: protein
+  benchmark_import_family: FLIP2
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: ired_2024
+    title: Microdroplet screening rapidly profiles a biocatalyst to enable its AI-assisted engineering
+    year: 2024
+    doi: 10.1101/2024.04.08.588565
+    url: https://doi.org/10.1101/2024.04.08.588565
+  processed_path: datasets/benchmarks/protein/ired/ired_10k.csv
+  processed_sha256: baefc29280776ab2402e18cff3827db28b91c36a3bfc04e36f091bf6ebf7d431
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: ired/random.csv.gz md5:9f26de3ed0cc925d77604c07784debb1
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:jones
+  task: jones
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: jones_2020
+    title: Structural and functional characterization of G protein-coupled receptors with deep mutational
+      scanning
+    year: 2020
+    doi: 10.7554/eLife.54895
+    url: https://doi.org/10.7554/eLife.54895
+  processed_path: datasets/benchmarks/protein/jones/jones_10k.csv
+  processed_sha256: 6a7cdbb8b8d8f832de9dc78f2428f60075fa1ddb0dd7fbbbbb09e615d2a4c4eb
+  processed_rows: 7800
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:lee
+  task: lee
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: lee_2018
+    title: Deep mutational scanning of hemagglutinin helps predict evolutionary fates of human H3N2 influenza
+      variants
+    year: 2018
+    doi: 10.1073/pnas.1806133115
+    url: https://doi.org/10.1073/pnas.1806133115
+  processed_path: datasets/benchmarks/protein/lee/lee_10k.csv
+  processed_sha256: adc32f618f18fb410e4755fd4878c79b430f22a3eb1bed7e9689b7da32a2974c
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:meltome_human
+  task: meltome_human
+  modality: protein
+  benchmark_import_family: FLIP
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: meltome_2020
+    title: "Meltome atlas\u2014thermal proteome stability across the tree of life"
+    year: 2020
+    doi: 10.1038/s41592-020-0801-4
+    url: https://doi.org/10.1038/s41592-020-0801-4
+  processed_path: datasets/benchmarks/protein/meltome_human/meltome_human_10k.csv
+  processed_sha256: ba841c38d86ee6bd87e8d54961e28b8aaa277db93ad8dc89cee367522ef5882b
+  processed_rows: 9792
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: meltome source and FLIP2 deposit
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:meltome_mixed
+  task: meltome_mixed
+  modality: protein
+  benchmark_import_family: FLIP
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: meltome_2020
+    title: "Meltome atlas\u2014thermal proteome stability across the tree of life"
+    year: 2020
+    doi: 10.1038/s41592-020-0801-4
+    url: https://doi.org/10.1038/s41592-020-0801-4
+  processed_path: datasets/benchmarks/protein/meltome_mixed/meltome_mixed_10k.csv
+  processed_sha256: 1c4eaa6f9c0a80ba1ea8d88e53798111d3eff31f1eb2607e1b030dbb80d10722
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: meltome/mixed_split.csv.gz md5:d12bd0896dd37eae72de788f6eabf1f5
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:phoq
+  task: phoq
+  modality: protein
+  benchmark_import_family: CLADE
+  source_id: phoq_zenodo_5585394
+  source_url: https://zenodo.org/records/5585394
+  source_revision_or_doi: doi:10.5281/zenodo.5585394
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: phoq_2015
+    title: Pervasive degeneracy and epistasis in a protein-protein interface
+    year: 2015
+    doi: 10.1126/science.1257360
+    url: https://doi.org/10.1126/science.1257360
+  processed_path: datasets/benchmarks/protein/phoq/phoq_10k.csv
+  processed_sha256: 3369f5f72b686f791e67316f8156674789a96f4d3d81f2bffcf8cd73b09af98d
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: LicenseRef-Zenodo-Other-Open
+      status: separate-from-data
+    raw_data:
+      license: LicenseRef-Zenodo-Other-Open
+      license_url: https://zenodo.org/records/5585394
+      status: verified-redistributable
+    processed_data:
+      license: LicenseRef-Zenodo-Other-Open
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: Podgornaia and Laub; CLADE contributors.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The CLADE authors placed the exact Laub-lab 140,517-variant workbook in an immutable
+    Zenodo v1.0.0 deposit whose rights metadata is Other (Open). The archived workbook is byte-identical
+    to its first public GitHub deposit and the later CLADE snapshot.
+  review_caveat: Zenodo records a non-SPDX Other (Open) rights statement rather than a named standard
+    license; attribution to both the assay authors and the CLADE distributor is retained.
+- id: task-pool:stiffler
+  task: stiffler
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: stiffler_2015
+    title: "Evolvability as a Function of Purifying Selection in TEM-1 \u03B2-Lactamase"
+    year: 2015
+    doi: 10.1016/j.cell.2015.01.035
+    url: https://doi.org/10.1016/j.cell.2015.01.035
+  processed_path: datasets/benchmarks/protein/stiffler/stiffler_10k.csv
+  processed_sha256: 37e5719c1c676af02212bdcae28aa6279752c1f46625d07bb5975d9fb5757625
+  processed_rows: 4978
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:trpb_4site
+  task: trpb_4site
+  modality: protein
+  benchmark_import_family: FLIP2
+  source_id: flip2_zenodo_18433203
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: trpb_2024
+    title: A combinatorially complete epistatic fitness landscape in an enzyme active site
+    year: 2024
+    doi: 10.1073/pnas.2400439121
+    url: https://doi.org/10.1073/pnas.2400439121
+  processed_path: datasets/benchmarks/protein/trpb_4site/trpb_4site_10k.csv
+  processed_sha256: d0e09c89226a03c7652dd0e2fc3d5514fcfa614ed7e2efbe980b58e80b963f56
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: not-applicable
+      status: separate-from-data
+    raw_data:
+      license: CC0-1.0
+      license_url: https://creativecommons.org/publicdomain/zero/1.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC0-1.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+  task_source_receipt: trpb/one_to_many.csv.gz md5:09f03ae0f5a9c33cc7be2ef508ba03af
+  review_caveat: Some frozen task pools were constructed from upstream full tables rather than copied
+    from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+- id: task-pool:zikv_E
+  task: zikv_E
+  modality: protein
+  benchmark_import_family: ProteinGym
+  source_id: proteingym_zenodo_15293562
+  source_url: https://zenodo.org/records/15293562
+  source_revision_or_doi: doi:10.5281/zenodo.15293562
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: zikv_2019
+    title: Deep Mutational Scanning Comprehensively Maps How Zika Envelope Protein Mutations Affect Viral
+      Growth and Antibody Escape
+    year: 2019
+    doi: 10.1128/JVI.01291-19
+    url: https://doi.org/10.1128/JVI.01291-19
+  processed_path: datasets/benchmarks/protein/zikv_E/zikv_E_10k.csv
+  processed_sha256: f3e47a22633a9850cbee8c84f9c4db337f9bf6d6379932d16246b453ad3ec7bb
+  processed_rows: 9577
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: MIT
+      status: separate-from-data
+    raw_data:
+      license: MIT
+      license_url: https://opensource.org/license/mit
+      status: verified-redistributable
+    processed_data:
+      license: MIT
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: ProteinGym contributors and each original DMS assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: "The authoritative processed ProteinGym distribution itself\u2014not merely its code\
+    \ repository\u2014is published under MIT. Each task remains linked to its assay paper."
+- id: task-pool:andreasson_ribozyme
+  task: andreasson_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: andreasson_2020
+    title: Comprehensive sequence-to-function mapping of cofactor-dependent RNA catalysis in the glmS
+      ribozyme
+    year: 2020
+    doi: 10.1038/s41467-020-15540-1
+    url: https://doi.org/10.1038/s41467-020-15540-1
+  processed_path: datasets/benchmarks/rna/andreasson_ribozyme/andreasson_ribozyme_10k.csv
+  processed_sha256: 71ad2b2f8c89bf0c16ed6632ff0f96ed424add8a6455af6f805f9108e168ccdf
+  processed_rows: 7343
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:cpeb3_ribozyme
+  task: cpeb3_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: cpeb3_2020
+    title: Accurate inference of the full base-pairing structure of RNA by deep mutational scanning and
+      covariation-induced deviation of activity
+    year: 2020
+    doi: 10.1093/nar/gkz1192
+    url: https://doi.org/10.1093/nar/gkz1192
+  processed_path: datasets/benchmarks/rna/cpeb3_ribozyme/cpeb3_ribozyme_10k.csv
+  processed_sha256: 9aa0657b3c1bb8638df3ceae961b7f60029cd8b963d63c1abaf7358769ea73bc
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:domingo_trna
+  task: domingo_trna
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: domingo_2018
+    title: Pairwise and higher-order genetic interactions during the evolution of a tRNA
+    year: 2018
+    doi: 10.1038/s41586-018-0170-7
+    url: https://doi.org/10.1038/s41586-018-0170-7
+  processed_path: datasets/benchmarks/rna/domingo_trna/domingo_trna_10k.csv
+  processed_sha256: 77737ebc636a3dca924983de2945c64057131517394eed2f641bee98a1cf06ce
+  processed_rows: 4175
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:hairpin_ribozyme
+  task: hairpin_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: roberts_ribozymes_2023
+    title: RNA sequence to structure analysis from comprehensive pairwise mutagenesis of multiple self-cleaving
+      ribozymes
+    year: 2023
+    doi: 10.7554/eLife.80360
+    url: https://doi.org/10.7554/eLife.80360
+  processed_path: datasets/benchmarks/rna/hairpin_ribozyme/hairpin_ribozyme_10k.csv
+  processed_sha256: de55a8b3e88cd1d88c016d75c18af9c84a73d35536cc4009b9bf00028c282940
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:hammerhead_ribozyme
+  task: hammerhead_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: roberts_ribozymes_2023
+    title: RNA sequence to structure analysis from comprehensive pairwise mutagenesis of multiple self-cleaving
+      ribozymes
+    year: 2023
+    doi: 10.7554/eLife.80360
+    url: https://doi.org/10.7554/eLife.80360
+  processed_path: datasets/benchmarks/rna/hammerhead_ribozyme/hammerhead_ribozyme_10k.csv
+  processed_sha256: dd2ff69f49882dcfe91dbe92d7f4a9f1bc07bc6cbfa25a344d00d5d9397406bc
+  processed_rows: 9046
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:hdv_ribozyme
+  task: hdv_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: roberts_ribozymes_2023
+    title: RNA sequence to structure analysis from comprehensive pairwise mutagenesis of multiple self-cleaving
+      ribozymes
+    year: 2023
+    doi: 10.7554/eLife.80360
+    url: https://doi.org/10.7554/eLife.80360
+  processed_path: datasets/benchmarks/rna/hdv_ribozyme/hdv_ribozyme_10k.csv
+  processed_sha256: 57dac980c2dc902023ac83fd7c70d485734009f66211d0d09d389d4837b19af4
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:ke_mrna
+  task: ke_mrna
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: ke_2018
+    title: Saturation mutagenesis reveals manifold determinants of exon definition
+    year: 2018
+    doi: 10.1101/gr.219683.116
+    url: https://doi.org/10.1101/gr.219683.116
+  processed_path: datasets/benchmarks/rna/ke_mrna/ke_mrna_10k.csv
+  processed_sha256: c3807ad01acfbd42466224ba818765ab6d086a0f764b6fdc8cd7b0c4d50d1c0f
+  processed_rows: 5559
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:mcrae_5tu_ribozyme
+  task: mcrae_5tu_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: mcrae_2024
+    title: Cryo-EM structure and functional landscape of an RNA polymerase ribozyme
+    year: 2024
+    doi: 10.1073/pnas.2313332121
+    url: https://doi.org/10.1073/pnas.2313332121
+  processed_path: datasets/benchmarks/rna/mcrae_5tu_ribozyme/mcrae_5tu_ribozyme_10k.csv
+  processed_sha256: 4df71e48a03fe84ce6883c30f2382a4746b5b5c16311fddc9120d414e16f2b96
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:mcrae_t1_ribozyme
+  task: mcrae_t1_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: mcrae_2024
+    title: Cryo-EM structure and functional landscape of an RNA polymerase ribozyme
+    year: 2024
+    doi: 10.1073/pnas.2313332121
+    url: https://doi.org/10.1073/pnas.2313332121
+  processed_path: datasets/benchmarks/rna/mcrae_t1_ribozyme/mcrae_t1_ribozyme_10k.csv
+  processed_sha256: 787f04a3390fe37810569e4aeb1e89c16c73ca55db194f58eb8b4a380f8e204c
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:nelfe_aptamer
+  task: nelfe_aptamer
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: tome_2014
+    title: Comprehensive analysis of RNA-protein interactions by high-throughput sequencing-RNA affinity
+      profiling
+    year: 2014
+    doi: 10.1038/nmeth.2970
+    url: https://doi.org/10.1038/nmeth.2970
+  processed_path: datasets/benchmarks/rna/nelfe_aptamer/nelfe_aptamer_10k.csv
+  processed_sha256: b1f85af367998f3880737292ed04d740f0b92bcb77e2e0843b7de800ad7cfb60
+  processed_rows: 2652
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:osa_twister_ribozyme
+  task: osa_twister_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: osa_twister_2016
+    title: High-Throughput Mutational Analysis of a Twister Ribozyme
+    year: 2016
+    doi: 10.1002/anie.201605470
+    url: https://doi.org/10.1002/anie.201605470
+  processed_path: datasets/benchmarks/rna/osa_twister_ribozyme/osa_twister_ribozyme_10k.csv
+  processed_sha256: d0ea9305a14b6a93ee39e568604389624acda89ea3f0fdb0ae714cb26f35317b
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:peri_ribozyme
+  task: peri_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: peri_2022
+    title: Dynamic RNA Fitness Landscapes of a Group I Ribozyme during Changes to the Experimental Environment
+    year: 2022
+    doi: 10.1093/molbev/msab373
+    url: https://doi.org/10.1093/molbev/msab373
+  processed_path: datasets/benchmarks/rna/peri_ribozyme/peri_ribozyme_10k.csv
+  processed_sha256: 9a83492c46ac72af1b1831e27e104b34bbb262d2e1b8bc05ba4bb298578c0458
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:pistol_aptazyme
+  task: pistol_aptazyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: pistol_2017
+    title: Deep Sequencing Analysis of Aptazyme Variants Based on a Pistol Ribozyme
+    year: 2017
+    doi: 10.1021/acssynbio.7b00057
+    url: https://doi.org/10.1021/acssynbio.7b00057
+  processed_path: datasets/benchmarks/rna/pistol_aptazyme/pistol_aptazyme_10k.csv
+  processed_sha256: cacce52bff105a883e5efeb041b72c11ccf1385a1ad77745b71305adfb7b722b
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:soo_ribozyme
+  task: soo_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: soo_2021
+    title: Fitness landscape of a dynamic RNA structure
+    year: 2021
+    doi: 10.1371/journal.pgen.1009353
+    url: https://doi.org/10.1371/journal.pgen.1009353
+  processed_path: datasets/benchmarks/rna/soo_ribozyme/soo_ribozyme_10k.csv
+  processed_sha256: 7e108fc7ba3cd11d04e1132c3c3bd4f1fdc76a3310d8e590db0729e7132a8a75
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:sup4_trna_tyr
+  task: sup4_trna_tyr
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: guy_2014
+    title: Identification of the determinants of tRNA function and susceptibility to rapid tRNA decay
+      by high-throughput in vivo analysis
+    year: 2014
+    doi: 10.1101/gad.245936.114
+    url: https://doi.org/10.1101/gad.245936.114
+  processed_path: datasets/benchmarks/rna/sup4_trna_tyr/sup4_trna_tyr_10k.csv
+  processed_sha256: 743a6037c5186f670947321d8aedb686455dade1fb44bb547ed5408fe6bedd56
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:trna_arg
+  task: trna_arg
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: li_2016
+    title: The fitness landscape of a tRNA gene
+    year: 2016
+    doi: 10.1126/science.aae0568
+    url: https://doi.org/10.1126/science.aae0568
+  processed_path: datasets/benchmarks/rna/trna_arg/trna_arg_10k.csv
+  processed_sha256: eb2240f3e758e0feb2366105db9788e8889b1d9205f201ff161deefc38ebe9d7
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:twister_ribozyme
+  task: twister_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: roberts_ribozymes_2023
+    title: RNA sequence to structure analysis from comprehensive pairwise mutagenesis of multiple self-cleaving
+      ribozymes
+    year: 2023
+    doi: 10.7554/eLife.80360
+    url: https://doi.org/10.7554/eLife.80360
+  processed_path: datasets/benchmarks/rna/twister_ribozyme/twister_ribozyme_10k.csv
+  processed_sha256: 125e92db4d289d94bf639a4f5bb6e12cee820bb7e155df9c4f7912992c734e24
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:zhang_line1_full_ribozyme
+  task: zhang_line1_full_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: zhang_2024
+    title: Minimal twister sister-like self-cleaving ribozymes in the human genome revealed by deep mutational
+      scanning
+    year: 2024
+    doi: 10.7554/eLife.90254.3
+    url: https://doi.org/10.7554/eLife.90254.3
+  processed_path: datasets/benchmarks/rna/zhang_line1_full_ribozyme/zhang_line1_full_ribozyme_10k.csv
+  processed_sha256: b106de458b14fb2581c1a81d02bccd4e7662ae80f84edaa86b4bb50144273bd6
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:zhang_line1_mini_ribozyme
+  task: zhang_line1_mini_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: zhang_2024
+    title: Minimal twister sister-like self-cleaving ribozymes in the human genome revealed by deep mutational
+      scanning
+    year: 2024
+    doi: 10.7554/eLife.90254.3
+    url: https://doi.org/10.7554/eLife.90254.3
+  processed_path: datasets/benchmarks/rna/zhang_line1_mini_ribozyme/zhang_line1_mini_ribozyme_10k.csv
+  processed_sha256: 8aa55078f0b77fc2f4ddf4fb7af9ca695ebc48dcb78b2d6b1060148d2f543aa8
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+- id: task-pool:zhang_or4k15_ribozyme
+  task: zhang_or4k15_ribozyme
+  modality: rna
+  benchmark_import_family: RNAgym
+  source_id: rnagym_hf
+  source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+  source_revision_or_doi: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+  retrieved: '2026-07-29'
+  primary_paper:
+    id: zhang_2024
+    title: Minimal twister sister-like self-cleaving ribozymes in the human genome revealed by deep mutational
+      scanning
+    year: 2024
+    doi: 10.7554/eLife.90254.3
+    url: https://doi.org/10.7554/eLife.90254.3
+  processed_path: datasets/benchmarks/rna/zhang_or4k15_ribozyme/zhang_or4k15_ribozyme_10k.csv
+  processed_sha256: 5e3ddf6b8f26575870c157d581a1daca12f2efd7276528b19d0c673f411a9456
+  processed_rows: 10000
+  present_in_source_checkout: true
+  rights:
+    software:
+      license: separate-from-data
+      status: separate-from-data
+    raw_data:
+      license: CC-BY-4.0
+      license_url: https://creativecommons.org/licenses/by/4.0/
+      status: verified-redistributable
+    processed_data:
+      license: CC-BY-4.0
+      status: verified-redistributable
+    model_weights:
+      license: not-applicable
+      status: external
+    derived_results:
+      license: MIT
+      status: verified-redistributable
+  attribution: RNAGym contributors and each original RNA assay study.
+  redistribution_decision: include-in-release-archive
+  review_status: verified-redistributable
+  review_reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness
+    benchmark. The separate preprint license does not control this dataset distribution.
+model_assets:
+- id: foundation-model:esmc_600m
+  kind: model-weights
+  track: primary
+  modality: protein
+  model_id: biohub/esmc-600m-2024-12
+  revision: e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:chemfm_1b
+  kind: model-weights
+  track: primary
+  modality: chemistry
+  model_id: ChemFM/ChemFM-1B
+  revision: f99dc2e89726539bb9cf31b2e2b4360650bac6a8
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:rnafm
+  kind: model-weights
+  track: primary
+  modality: rna
+  model_id: multimolecule/rnafm
+  revision: 7d6e73ad3b48e042b378f9a788a56ccb4d573a27
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:ntv3_650m
+  kind: model-weights
+  track: primary
+  modality: dna
+  model_id: InstaDeepAI/NTv3_650M_pre
+  revision: 5e6050bed864a5a8fb32481096bf555495316b31
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:saprot_650m
+  kind: model-weights
+  track: alternative
+  modality: protein
+  model_id: westlake-repl/SaProt_650M_AF2
+  revision: d9b9ad00ef61c0990e611b2b43f2231c7de24b38
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:smited_289m
+  kind: model-weights
+  track: alternative
+  modality: chemistry
+  model_id: ibm-research/materials.smi-ted
+  revision: 414c3ea0a8603ef49d1c5bb3db336e09877c01ce
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:rinalmo_giga
+  kind: model-weights
+  track: alternative
+  modality: rna
+  model_id: multimolecule/rinalmo-giga
+  revision: 2a71f6f98fb41dd2e6542a5e131d3778111d1468
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:evo2_1b_base
+  kind: model-weights
+  track: alternative
+  modality: dna
+  model_id: arcinstitute/evo2_1b_base
+  revision: 2279e1df422c991037470302360edd40d0d2ea1e
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:qwen36-35b-a3b-fp8
+  kind: model-weights
+  model_id: Qwen/Qwen3.6-35B-A3B-FP8
+  revision: 95a723d08a9490559dae23d0cff1d9466213d989
+  distribution: external-download
+  status: user-staged-license-gated
+- id: foundation-model:t5-base
+  kind: model-weights
+  use: representation-control
+  model_id: t5-base
+  revision: a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1
+  distribution: external-download
+  status: user-staged-license-gated
+llm_pool_index_assets:
+- id: llm-pool-index:enamine10k
+  kind: pool-index
+  task: enamine10k
+  path: datasets/subsamples/enamine10k_5825.npy
+  sha256: ee9438540830435119bd6ec3d78f312ac128a7dff6e25ac87235f9ec002d1834
+  bytes: 46728
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:laser_multi10k
+  kind: pool-index
+  task: laser_multi10k
+  path: datasets/subsamples/laser_multi10k_2537.npy
+  sha256: 048a2d6dfe6fac4c7e411a24237680f56cbbcc146a56b9645e6779fac858fc6c
+  bytes: 20424
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:mor_mu_opioid
+  kind: pool-index
+  task: mor_mu_opioid
+  path: datasets/subsamples/mor_mu_opioid_2892.npy
+  sha256: cd1e2ae0c9011a58e03cdb20b78bf18bc72afec6b7a993c23fa951cefa58ca95
+  bytes: 23264
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:photovoltaics_pce10k
+  kind: pool-index
+  task: photovoltaics_pce10k
+  path: datasets/subsamples/photovoltaics_pce10k_4692.npy
+  sha256: 870613028ae11b3eaaac806ef7a21ba57b2f4bfb72bd54868c36645d6c10fd15
+  bytes: 37664
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:dream
+  kind: pool-index
+  task: dream
+  path: datasets/subsamples/dream_3111.npy
+  sha256: 801dc28ca4c342c6df5fe59588de0efaa9239aae9c8143f4e2318768a9c8b0e0
+  bytes: 25016
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:gosai_hepg2
+  kind: pool-index
+  task: gosai_hepg2
+  path: datasets/subsamples/gosai_hepg2_1815.npy
+  sha256: b8e5ebe2858b7cb649a59d954bc89d19fdc3a3ea2f39eea3b30d4c441dfb68f8
+  bytes: 14648
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:gosai_k562
+  kind: pool-index
+  task: gosai_k562
+  path: datasets/subsamples/gosai_k562_1815.npy
+  sha256: 20de3494aee5503b2710cd744600d78d2f4825d869c27d07da8d3cb24619c16a
+  bytes: 14648
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:gosai_sknsh
+  kind: pool-index
+  task: gosai_sknsh
+  path: datasets/subsamples/gosai_sknsh_1815.npy
+  sha256: 926eca116e3cbf150b3fd78d211034f395f647ea10711313bfc01e769a41dcc3
+  bytes: 14648
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:hydro
+  kind: pool-index
+  task: hydro
+  path: datasets/subsamples/hydro_4925.npy
+  sha256: b503f1e96cba10d661a57479f000ac21b5683d8b315ea7e3f43b919560f699eb
+  bytes: 39528
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:trpb_4site
+  kind: pool-index
+  task: trpb_4site
+  path: datasets/subsamples/trpb_4site_8000.npy
+  sha256: c8befd61cc7ee23edd239e7454b0b7bb96f34742fb03107d4e13541947eb3298
+  bytes: 64128
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:andreasson_ribozyme
+  kind: pool-index
+  task: andreasson_ribozyme
+  path: datasets/subsamples/andreasson_ribozyme_4433.npy
+  sha256: 6d2aa843aee6b5fefcc316da14378c576cd1c8ca5c7ce740427360e603344dd4
+  bytes: 35592
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:cpeb3_ribozyme
+  kind: pool-index
+  task: cpeb3_ribozyme
+  path: datasets/subsamples/cpeb3_ribozyme_4296.npy
+  sha256: 3bae35a6f3460c841b6d811fb4538465edab0eedf941f3411c5405e8370bf81d
+  bytes: 34496
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:hairpin_ribozyme
+  kind: pool-index
+  task: hairpin_ribozyme
+  path: datasets/subsamples/hairpin_ribozyme_4863.npy
+  sha256: a08c31862e18245c3e4e2ec48a90390072916d9fdca4f25e49a1ceb9f9d1c046
+  bytes: 39032
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:hammerhead_ribozyme
+  kind: pool-index
+  task: hammerhead_ribozyme
+  path: datasets/subsamples/hammerhead_ribozyme_6845.npy
+  sha256: 74462147aa7a06a51cea36f769f736aa79993c7fd5cfb7d379a60b4c6001afcd
+  bytes: 54888
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:hdv_ribozyme
+  kind: pool-index
+  task: hdv_ribozyme
+  path: datasets/subsamples/hdv_ribozyme_3873.npy
+  sha256: e9fc1e1753d0a3965dcb5b74fc6011a22dbaa2166578c43ca916b219abf2d76f
+  bytes: 31112
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:mcrae_5tu_ribozyme
+  kind: pool-index
+  task: mcrae_5tu_ribozyme
+  path: datasets/subsamples/mcrae_5tu_ribozyme_2274.npy
+  sha256: 67eff123e0bdf2885aa82b14f319ccbe3f807e28bc0a5278c9a428c4eec09897
+  bytes: 18320
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:mcrae_t1_ribozyme
+  kind: pool-index
+  task: mcrae_t1_ribozyme
+  path: datasets/subsamples/mcrae_t1_ribozyme_2579.npy
+  sha256: 58b61bbe6468b94d5df9802b02128894f45e2599aa0c4c5b2813e48da64a54db
+  bytes: 20760
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:osa_twister_ribozyme
+  kind: pool-index
+  task: osa_twister_ribozyme
+  path: datasets/subsamples/osa_twister_ribozyme_5969.npy
+  sha256: 5b383027de12b97d604f35a6e49028862d49b0cc5a320257677a593ac1330ae9
+  bytes: 47880
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:peri_ribozyme
+  kind: pool-index
+  task: peri_ribozyme
+  path: datasets/subsamples/peri_ribozyme_1637.npy
+  sha256: 0768d785c3d72d8249e4fe4afb957241b9cde4cb61a61a89c50d3123abb9a9a2
+  bytes: 13224
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:pistol_aptazyme
+  kind: pool-index
+  task: pistol_aptazyme
+  path: datasets/subsamples/pistol_aptazyme_2120.npy
+  sha256: 07ad9bce878181a4a648db827ee49b6baba9400c7af096f5f832f562bf55e269
+  bytes: 17088
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:soo_ribozyme
+  kind: pool-index
+  task: soo_ribozyme
+  path: datasets/subsamples/soo_ribozyme_9827.npy
+  sha256: 0d4101e6e1c24005edac062f5cc4586a1b490f785fa804046b185a24a4a10635
+  bytes: 78744
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:sup4_trna_tyr
+  kind: pool-index
+  task: sup4_trna_tyr
+  path: datasets/subsamples/sup4_trna_tyr_3136.npy
+  sha256: 55b8634c626163aca881619cc5abb45ea7ec68c9f2b1e840ed922de49caa173f
+  bytes: 25216
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:trna_arg
+  kind: pool-index
+  task: trna_arg
+  path: datasets/subsamples/trna_arg_4260.npy
+  sha256: 5f080528e2e227aed366c7ae687050a1608a341b3cc4d555933f4993bdf2edc5
+  bytes: 34208
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:twister_ribozyme
+  kind: pool-index
+  task: twister_ribozyme
+  path: datasets/subsamples/twister_ribozyme_6832.npy
+  sha256: a5f0973563431eca6b3661cd99057c3afd5b57e96bc6666e8d6a387f19a7ef5c
+  bytes: 54784
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:zhang_line1_full_ribozyme
+  kind: pool-index
+  task: zhang_line1_full_ribozyme
+  path: datasets/subsamples/zhang_line1_full_ribozyme_2339.npy
+  sha256: 521ca888d20998bb9fbb2c2c0e749327580029ca2adca0fc39d7b7979294f4f5
+  bytes: 18840
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:zhang_line1_mini_ribozyme
+  kind: pool-index
+  task: zhang_line1_mini_ribozyme
+  path: datasets/subsamples/zhang_line1_mini_ribozyme_7054.npy
+  sha256: 9d41fd38acccac2273c033a8f2ffc072499e1c8927aa1f9ab00bf0b695b6710d
+  bytes: 56560
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+- id: llm-pool-index:zhang_or4k15_ribozyme
+  kind: pool-index
+  task: zhang_or4k15_ribozyme
+  path: datasets/subsamples/zhang_or4k15_ribozyme_2538.npy
+  sha256: d82fdc942f9f2dc4d7c5b765b52b7b03c5dde45871533df46ed30b1d5fa565e3
+  bytes: 20432
+  distribution: bundled
+  status: verified-redistributable
+  content_boundary: Integer row indices only; no sequences or labels.
+sgpo_assets:
+- id: sgpo-pool-gb1-4site
+  kind: measured-pool
+  distribution: bundled
+  path: datasets/benchmarks/protein/gb1_4site/gb1_4site.parquet
+  sha256: 178ac9b5b14b66aa4c3e924749dbcd621929296d23a9e2a818ff1adc8b2cd0e8
+  size: 2526563
+  rows: 149361
+  source_id: flip2_zenodo_18433203
+  source_task: gb1
+  license_status: verified-redistributable
+  redistribution_decision: include-in-release-archive
+  staging: bundled
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  raw_data_license: CC-BY-4.0
+  processed_data_license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+- id: sgpo-pool-phoq
+  kind: measured-pool
+  distribution: bundled
+  path: datasets/benchmarks/protein/phoq/phoq_sgpo_comparison.parquet
+  sha256: 836e2a2e8cc3a2824639643bbc4ce2403a0c210175b026b190e2814a12b89265
+  size: 2638932
+  rows: 140517
+  source_id: phoq_zenodo_5585394
+  source_task: phoq
+  license_status: verified-redistributable
+  redistribution_decision: include-in-release-archive
+  staging: bundled
+  source_url: https://zenodo.org/records/5585394
+  source_revision_or_doi: doi:10.5281/zenodo.5585394
+  retrieved: '2026-07-29'
+  raw_data_license: LicenseRef-Zenodo-Other-Open
+  processed_data_license: LicenseRef-Zenodo-Other-Open
+  license_url: https://zenodo.org/records/5585394
+  attribution: Podgornaia and Laub; CLADE contributors.
+  review_reason: The CLADE authors placed the exact Laub-lab 140,517-variant workbook in an immutable
+    Zenodo v1.0.0 deposit whose rights metadata is Other (Open). The archived workbook is byte-identical
+    to its first public GitHub deposit and the later CLADE snapshot.
+- id: sgpo-pool-trpb-4site
+  kind: measured-pool
+  distribution: bundled
+  path: datasets/benchmarks/protein/trpb_4site/trpb_4site_sgpo_comparison.parquet
+  sha256: 2750a08f7ebd55548282fd4581e12509abf0b818c977ccb3c9178a8a7b391791
+  size: 3828007
+  rows: 159129
+  source_id: flip2_zenodo_18433203
+  source_task: trpb_4site
+  license_status: verified-redistributable
+  redistribution_decision: include-in-release-archive
+  staging: bundled
+  source_url: https://zenodo.org/records/18433203
+  source_revision_or_doi: doi:10.5281/zenodo.18433203
+  retrieved: '2026-07-29'
+  raw_data_license: CC0-1.0
+  processed_data_license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  attribution: FLIP/FLIP2 contributors and each original assay study.
+  review_reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream
+    terms. Task-specific source terms are retained below rather than collapsed into a code license.
+- id: mdlm-gb1
+  kind: model-checkpoint
+  distribution: external
+  path: checkpoints/mdlm/GB1/best_model.ckpt
+  sha256: 9a43e505385647a5466655a0a7c146373d38b07f5d6bdd2ca389d5dd8e81e416
+  size: 457406314
+  url: null
+  license_status: review-needed
+  staging: user-supplied
+- id: mdlm-phoq
+  kind: model-checkpoint
+  distribution: external
+  path: checkpoints/mdlm/PhoQ/best_model.ckpt
+  sha256: be003a2292a38a0fa60130e269e2f8f872fc218f17a36b65a42d5e629e4e15dd
+  size: 457406775
+  url: null
+  license_status: review-needed
+  staging: user-supplied
+- id: mdlm-trpb
+  kind: model-checkpoint
+  distribution: external
+  path: checkpoints/mdlm/TrpB/best_model.ckpt
+  sha256: 5276c55403cab7263ecceb3e99c28f11ab40092079b11992b32c0e99053b6cb3
+  size: 457406378
+  url: null
+  license_status: review-needed
+  staging: user-supplied
+- id: esmc-gb1-4site
+  kind: derived-embedding
+  distribution: external
+  path: embeddings/esmc_600m__gb1_4site.parquet
+  sha256: e69b6a5b91cbad8491aa44598e72511e9c0ae2d4babaabdc9433ad1d70d0c20b
+  size: 325381592
+  url: null
+  model_id: biohub/esmc-600m-2024-12
+  model_revision: e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c
+  source_pool: sgpo-pool-gb1-4site
+  rows: 149361
+  license_status: hash-verified-user-generated
+  staging: user-supplied-or-regenerated
+- id: esmc-phoq
+  kind: derived-embedding
+  distribution: external
+  path: embeddings/esmc_600m__phoq.parquet
+  sha256: 8bd4eb77475e54956cf171f8855389ed7939e39078662002e22bf424f1bf2a15
+  size: 306508599
+  url: null
+  model_id: biohub/esmc-600m-2024-12
+  model_revision: e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c
+  source_pool: sgpo-pool-phoq
+  rows: 140517
+  license_status: hash-verified-user-generated
+  staging: user-supplied-or-regenerated
+- id: esmc-trpb-4site
+  kind: derived-embedding
+  distribution: external
+  path: embeddings/esmc_600m__trpb_4site.parquet
+  sha256: 932b7d8d4d1f9fc04650f7f74fe1d85362f2778c54da01ebdd62b29198e5353d
+  size: 347298941
+  url: null
+  model_id: biohub/esmc-600m-2024-12
+  model_revision: e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c
+  source_pool: sgpo-pool-trpb-4site
+  rows: 159129
+  license_status: hash-verified-user-generated
+  staging: user-supplied-or-regenerated
+initialization_assets:
+- id: llm-subsample:enamine10k_5825
+  kind: candidate-index-initialization
+  path: datasets/subsamples/enamine10k_5825.npy
+  sha256: ee9438540830435119bd6ec3d78f312ac128a7dff6e25ac87235f9ec002d1834
+  size: 46728
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:laser_multi10k_2537
+  kind: candidate-index-initialization
+  path: datasets/subsamples/laser_multi10k_2537.npy
+  sha256: 048a2d6dfe6fac4c7e411a24237680f56cbbcc146a56b9645e6779fac858fc6c
+  size: 20424
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:mor_mu_opioid_2892
+  kind: candidate-index-initialization
+  path: datasets/subsamples/mor_mu_opioid_2892.npy
+  sha256: cd1e2ae0c9011a58e03cdb20b78bf18bc72afec6b7a993c23fa951cefa58ca95
+  size: 23264
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:photovoltaics_pce10k_4692
+  kind: candidate-index-initialization
+  path: datasets/subsamples/photovoltaics_pce10k_4692.npy
+  sha256: 870613028ae11b3eaaac806ef7a21ba57b2f4bfb72bd54868c36645d6c10fd15
+  size: 37664
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:dream_3111
+  kind: candidate-index-initialization
+  path: datasets/subsamples/dream_3111.npy
+  sha256: 801dc28ca4c342c6df5fe59588de0efaa9239aae9c8143f4e2318768a9c8b0e0
+  size: 25016
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:gosai_hepg2_1815
+  kind: candidate-index-initialization
+  path: datasets/subsamples/gosai_hepg2_1815.npy
+  sha256: b8e5ebe2858b7cb649a59d954bc89d19fdc3a3ea2f39eea3b30d4c441dfb68f8
+  size: 14648
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:gosai_k562_1815
+  kind: candidate-index-initialization
+  path: datasets/subsamples/gosai_k562_1815.npy
+  sha256: 20de3494aee5503b2710cd744600d78d2f4825d869c27d07da8d3cb24619c16a
+  size: 14648
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:gosai_sknsh_1815
+  kind: candidate-index-initialization
+  path: datasets/subsamples/gosai_sknsh_1815.npy
+  sha256: 926eca116e3cbf150b3fd78d211034f395f647ea10711313bfc01e769a41dcc3
+  size: 14648
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:hydro_4925
+  kind: candidate-index-initialization
+  path: datasets/subsamples/hydro_4925.npy
+  sha256: b503f1e96cba10d661a57479f000ac21b5683d8b315ea7e3f43b919560f699eb
+  size: 39528
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:trpb_4site_8000
+  kind: candidate-index-initialization
+  path: datasets/subsamples/trpb_4site_8000.npy
+  sha256: c8befd61cc7ee23edd239e7454b0b7bb96f34742fb03107d4e13541947eb3298
+  size: 64128
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:andreasson_ribozyme_4433
+  kind: candidate-index-initialization
+  path: datasets/subsamples/andreasson_ribozyme_4433.npy
+  sha256: 6d2aa843aee6b5fefcc316da14378c576cd1c8ca5c7ce740427360e603344dd4
+  size: 35592
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:cpeb3_ribozyme_4296
+  kind: candidate-index-initialization
+  path: datasets/subsamples/cpeb3_ribozyme_4296.npy
+  sha256: 3bae35a6f3460c841b6d811fb4538465edab0eedf941f3411c5405e8370bf81d
+  size: 34496
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:hairpin_ribozyme_4863
+  kind: candidate-index-initialization
+  path: datasets/subsamples/hairpin_ribozyme_4863.npy
+  sha256: a08c31862e18245c3e4e2ec48a90390072916d9fdca4f25e49a1ceb9f9d1c046
+  size: 39032
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:hammerhead_ribozyme_6845
+  kind: candidate-index-initialization
+  path: datasets/subsamples/hammerhead_ribozyme_6845.npy
+  sha256: 74462147aa7a06a51cea36f769f736aa79993c7fd5cfb7d379a60b4c6001afcd
+  size: 54888
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:hdv_ribozyme_3873
+  kind: candidate-index-initialization
+  path: datasets/subsamples/hdv_ribozyme_3873.npy
+  sha256: e9fc1e1753d0a3965dcb5b74fc6011a22dbaa2166578c43ca916b219abf2d76f
+  size: 31112
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:mcrae_5tu_ribozyme_2274
+  kind: candidate-index-initialization
+  path: datasets/subsamples/mcrae_5tu_ribozyme_2274.npy
+  sha256: 67eff123e0bdf2885aa82b14f319ccbe3f807e28bc0a5278c9a428c4eec09897
+  size: 18320
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:mcrae_t1_ribozyme_2579
+  kind: candidate-index-initialization
+  path: datasets/subsamples/mcrae_t1_ribozyme_2579.npy
+  sha256: 58b61bbe6468b94d5df9802b02128894f45e2599aa0c4c5b2813e48da64a54db
+  size: 20760
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:osa_twister_ribozyme_5969
+  kind: candidate-index-initialization
+  path: datasets/subsamples/osa_twister_ribozyme_5969.npy
+  sha256: 5b383027de12b97d604f35a6e49028862d49b0cc5a320257677a593ac1330ae9
+  size: 47880
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:peri_ribozyme_1637
+  kind: candidate-index-initialization
+  path: datasets/subsamples/peri_ribozyme_1637.npy
+  sha256: 0768d785c3d72d8249e4fe4afb957241b9cde4cb61a61a89c50d3123abb9a9a2
+  size: 13224
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:pistol_aptazyme_2120
+  kind: candidate-index-initialization
+  path: datasets/subsamples/pistol_aptazyme_2120.npy
+  sha256: 07ad9bce878181a4a648db827ee49b6baba9400c7af096f5f832f562bf55e269
+  size: 17088
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:soo_ribozyme_9827
+  kind: candidate-index-initialization
+  path: datasets/subsamples/soo_ribozyme_9827.npy
+  sha256: 0d4101e6e1c24005edac062f5cc4586a1b490f785fa804046b185a24a4a10635
+  size: 78744
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:sup4_trna_tyr_3136
+  kind: candidate-index-initialization
+  path: datasets/subsamples/sup4_trna_tyr_3136.npy
+  sha256: 55b8634c626163aca881619cc5abb45ea7ec68c9f2b1e840ed922de49caa173f
+  size: 25216
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:trna_arg_4260
+  kind: candidate-index-initialization
+  path: datasets/subsamples/trna_arg_4260.npy
+  sha256: 5f080528e2e227aed366c7ae687050a1608a341b3cc4d555933f4993bdf2edc5
+  size: 34208
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:twister_ribozyme_6832
+  kind: candidate-index-initialization
+  path: datasets/subsamples/twister_ribozyme_6832.npy
+  sha256: a5f0973563431eca6b3661cd99057c3afd5b57e96bc6666e8d6a387f19a7ef5c
+  size: 54784
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:zhang_line1_full_ribozyme_2339
+  kind: candidate-index-initialization
+  path: datasets/subsamples/zhang_line1_full_ribozyme_2339.npy
+  sha256: 521ca888d20998bb9fbb2c2c0e749327580029ca2adca0fc39d7b7979294f4f5
+  size: 18840
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:zhang_line1_mini_ribozyme_7054
+  kind: candidate-index-initialization
+  path: datasets/subsamples/zhang_line1_mini_ribozyme_7054.npy
+  sha256: 9d41fd38acccac2273c033a8f2ffc072499e1c8927aa1f9ab00bf0b695b6710d
+  size: 56560
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+- id: llm-subsample:zhang_or4k15_ribozyme_2538
+  kind: candidate-index-initialization
+  path: datasets/subsamples/zhang_or4k15_ribozyme_2538.npy
+  sha256: d82fdc942f9f2dc4d7c5b765b52b7b03c5dde45871533df46ed30b1d5fa565e3
+  size: 20432
+  distribution: bundled
+  status: verified-redistributable
+  content_policy: Indices only; no sequences or labels.
+external_evidence_assets: []

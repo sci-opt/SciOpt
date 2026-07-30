@@ -1,0 +1,90 @@
+schema_version: "1.0"
+command: sciopt-reproduce figures --all
+figures:
+  - id: paper_figure_1
+    locator: "Paper Figure 1, label fig:pipeline"
+    title: SciOpt workflow schematic
+    claim_ids: []
+    primary_inputs: []
+    generator: sciopt.reproduce.figures:build_schematic
+    derived_tables: []
+    expected_outputs:
+      - figures/paper/figure1_schematic.png
+      - figures/paper/figure1_schematic.pdf
+    provenance: Code-native schematic; no numerical evidence.
+  - id: paper_figure_2
+    locator: "Paper Figure 2, label fig:pareto_sequential"
+    title: Sequential method tradeoffs by modality
+    claim_ids:
+      - headline_joint_gp
+      - aggregate_coverage
+      - modality_sensitivity
+      - within_neural_joint
+      - normalized_recovery
+    primary_inputs:
+      - results/primary/fmbo_sequential.parquet
+    generator: sciopt.reproduce.figures:build_sequential
+    derived_tables:
+      - results/derived/fmbo_sequential_by_modality.csv
+    expected_outputs:
+      - figures/paper/figure2_sequential_pareto.png
+      - figures/paper/figure2_sequential_pareto.pdf
+  - id: paper_figure_3
+    locator: "Paper Figure 3, label fig:batch_scaling"
+    title: Batch-size scaling
+    claim_ids: [batch_feedback]
+    primary_inputs:
+      - results/primary/fmbo_batch.parquet
+    generator: sciopt.reproduce.figures:build_batch
+    derived_tables:
+      - results/derived/fmbo_batch_scaling.csv
+    expected_outputs:
+      - figures/paper/figure3_batch_scaling.png
+      - figures/paper/figure3_batch_scaling.pdf
+    caveat: The frozen export contains 13,545 of 13,725 specified cells.
+  - id: paper_figure_4
+    locator: "Paper Figure 4, label fig:llm_icl; Reviewer gwxJ Q2"
+    title: 49-task LLM-v2 comparison
+    claim_ids: [corrected_llm]
+    primary_inputs:
+      - results/primary/llm_v2.parquet
+      - results/primary/llm_v2_matched_fmbo.parquet
+    generator: sciopt.reproduce.figures:build_llm
+    derived_tables:
+      - results/derived/llm_v2_matched_summary.csv
+    expected_outputs:
+      - figures/paper/figure4_llm_v2.png
+      - figures/paper/figure4_llm_v2.pdf
+  - id: paper_figure_5
+    locator: "Paper Figure 5, label fig:sgpo_baseline"
+    title: SciOpt versus SGPO
+    claim_ids: [sgpo_scope]
+    primary_inputs:
+      - results/primary/sgpo.parquet
+    generator: sciopt.reproduce.figures:build_sgpo
+    derived_tables:
+      - results/derived/sgpo_figure_data.csv
+    expected_outputs:
+      - figures/paper/figure5_sgpo.png
+      - figures/paper/figure5_sgpo.pdf
+tables:
+  - id: rebuttal_claim_tables
+    locator: Clean rebuttal numerical tables
+    claim_ids:
+      - headline_joint_gp
+      - aggregate_coverage
+      - modality_sensitivity
+      - within_neural_joint
+      - corrected_llm
+      - normalized_recovery
+      - batch_feedback
+      - alternative_backbone
+      - representation_bo
+      - elite_calibration
+      - sgpo_scope
+      - objective_provenance
+    expected_outputs:
+      glob: evidence/tables/*.csv
+      count: 24
+    transform_registry: manifests/experiments/rebuttal_analyses.yaml
+receipt: figures/rebuild_receipt.json

@@ -1,0 +1,500 @@
+schema_version: "1.0"
+reviewed: "2026-07-29"
+scope: Exact source, paper, and data-rights mapping for the 61-task paper cohort.
+policy:
+  legal_notice: This is an evidence-backed release decision, not legal advice.
+  separation: Paper, software, raw-data, processed-data, model-weight, and derived-result rights are reviewed separately.
+  verified_rule: A processed task pool is bundled only when an authoritative distribution or rights holder supplies redistribution terms that cover the data.
+  unresolved_rule: Public downloadability and a permissive code license do not, by themselves, establish data redistribution rights.
+  repository_scope_rule: A repository-level license is applied to data files when the exact files and license are co-distributed in the same immutable release and no narrower file-level terms are declared.
+  public_repository_rule: GEO data are handled under NCBI's explicit no-restrictions use-and-distribution statement; accession-specific contrary terms must still be recorded if present.
+  cohort_source_note: The source field in configs/paper/cohort.yaml records the benchmark import family; this manifest records the actual primary paper and data distribution.
+
+papers:
+  moleculeace_2022:
+    title: Exposing the Limitations of Molecular Machine Learning with Activity Cliffs
+    year: 2022
+    doi: 10.1021/acs.jcim.2c01073
+    url: https://doi.org/10.1021/acs.jcim.2c01073
+  molpal_2021:
+    title: Accelerating high-throughput virtual screening through molecular pool-based active learning
+    year: 2021
+    doi: 10.1039/D0SC06805E
+    url: https://doi.org/10.1039/D0SC06805E
+  laser_emitters_2024:
+    title: Delocalized, asynchronous, closed-loop discovery of organic laser emitters
+    year: 2024
+    doi: 10.1126/science.adk9227
+    url: https://doi.org/10.1126/science.adk9227
+  cep_2014:
+    title: Lead candidates for high-performance organic photovoltaics from high-throughput quantum chemistry—the Harvard Clean Energy Project
+    year: 2014
+    doi: 10.1039/C3EE42756K
+    url: https://doi.org/10.1039/C3EE42756K
+    related_paper:
+      title: "The Harvard Clean Energy Project: Large-Scale Computational Screening and Design of Organic Photovoltaics on the World Community Grid"
+      doi: 10.1021/jz200866s
+  barbadilla_parm_2026:
+    title: Regulatory grammar in human promoters uncovered by MPRA-based deep learning
+    year: 2026
+    doi: 10.1038/s41586-025-10093-z
+    url: https://doi.org/10.1038/s41586-025-10093-z
+  deepstarr_2022:
+    title: DeepSTARR predicts enhancer activity from DNA sequence and enables the de novo design of synthetic enhancers
+    year: 2022
+    doi: 10.1038/s41588-022-01048-5
+    url: https://doi.org/10.1038/s41588-022-01048-5
+  dream_2025:
+    title: A community effort to optimize sequence-based deep learning models of gene regulation
+    year: 2025
+    doi: 10.1038/s41587-024-02414-w
+    url: https://doi.org/10.1038/s41587-024-02414-w
+  gosai_cre_2024:
+    title: Machine-guided design of cell-type-targeting cis-regulatory elements
+    year: 2024
+    doi: 10.1038/s41586-024-08070-z
+    url: https://doi.org/10.1038/s41586-024-08070-z
+  aav_2021:
+    title: Deep diversification of an AAV capsid protein by machine learning
+    year: 2021
+    doi: 10.1038/s41587-020-00793-4
+    url: https://doi.org/10.1038/s41587-020-00793-4
+  amylase_2024:
+    title: Enzyme structure correlates with variant effect predictability
+    year: 2024
+    doi: 10.1016/j.csbj.2024.09.007
+    url: https://doi.org/10.1016/j.csbj.2024.09.007
+  brenan_2016:
+    title: Phenotypic Characterization of a Comprehensive Set of MAPK1/ERK2 Missense Mutants
+    year: 2016
+    doi: 10.1016/j.celrep.2016.09.061
+    url: https://doi.org/10.1016/j.celrep.2016.09.061
+  ascas12f_2023:
+    title: An AsCas12f-based compact genome-editing tool derived by deep mutational scanning and structural analysis
+    year: 2023
+    doi: 10.1016/j.cell.2023.08.031
+    url: https://doi.org/10.1016/j.cell.2023.08.031
+  doud_2016:
+    title: Accurate Measurement of the Effects of All Amino-Acid Mutations on Influenza Hemagglutinin
+    year: 2016
+    doi: 10.3390/v8060155
+    url: https://doi.org/10.3390/v8060155
+  gb1_2016:
+    title: Adaptation in protein fitness landscapes is facilitated by indirect paths
+    year: 2016
+    doi: 10.7554/eLife.16965
+    url: https://doi.org/10.7554/eLife.16965
+  giacomelli_2018:
+    title: Mutational processes shape the landscape of TP53 mutations in human cancer
+    year: 2018
+    doi: 10.1038/s41588-018-0204-y
+    url: https://doi.org/10.1038/s41588-018-0204-y
+  haddox_2018:
+    title: Mapping mutational effects along the evolutionary landscape of HIV envelope
+    year: 2018
+    doi: 10.7554/eLife.34420
+    url: https://doi.org/10.7554/eLife.34420
+  hydrophobic_core_2024:
+    title: Genetics, energetics and allostery during a billion years of hydrophobic protein core evolution
+    year: 2024
+    doi: 10.1101/2024.05.11.593672
+    url: https://doi.org/10.1101/2024.05.11.593672
+  ired_2024:
+    title: Microdroplet screening rapidly profiles a biocatalyst to enable its AI-assisted engineering
+    year: 2024
+    doi: 10.1101/2024.04.08.588565
+    url: https://doi.org/10.1101/2024.04.08.588565
+  jones_2020:
+    title: Structural and functional characterization of G protein-coupled receptors with deep mutational scanning
+    year: 2020
+    doi: 10.7554/eLife.54895
+    url: https://doi.org/10.7554/eLife.54895
+  lee_2018:
+    title: Deep mutational scanning of hemagglutinin helps predict evolutionary fates of human H3N2 influenza variants
+    year: 2018
+    doi: 10.1073/pnas.1806133115
+    url: https://doi.org/10.1073/pnas.1806133115
+  meltome_2020:
+    title: Meltome atlas—thermal proteome stability across the tree of life
+    year: 2020
+    doi: 10.1038/s41592-020-0801-4
+    url: https://doi.org/10.1038/s41592-020-0801-4
+  phoq_2015:
+    title: Pervasive degeneracy and epistasis in a protein-protein interface
+    year: 2015
+    doi: 10.1126/science.1257360
+    url: https://doi.org/10.1126/science.1257360
+  stiffler_2015:
+    title: Evolvability as a Function of Purifying Selection in TEM-1 β-Lactamase
+    year: 2015
+    doi: 10.1016/j.cell.2015.01.035
+    url: https://doi.org/10.1016/j.cell.2015.01.035
+  trpb_2024:
+    title: A combinatorially complete epistatic fitness landscape in an enzyme active site
+    year: 2024
+    doi: 10.1073/pnas.2400439121
+    url: https://doi.org/10.1073/pnas.2400439121
+  zikv_2019:
+    title: Deep Mutational Scanning Comprehensively Maps How Zika Envelope Protein Mutations Affect Viral Growth and Antibody Escape
+    year: 2019
+    doi: 10.1128/JVI.01291-19
+    url: https://doi.org/10.1128/JVI.01291-19
+  andreasson_2020:
+    title: Comprehensive sequence-to-function mapping of cofactor-dependent RNA catalysis in the glmS ribozyme
+    year: 2020
+    doi: 10.1038/s41467-020-15540-1
+    url: https://doi.org/10.1038/s41467-020-15540-1
+  cpeb3_2020:
+    title: Accurate inference of the full base-pairing structure of RNA by deep mutational scanning and covariation-induced deviation of activity
+    year: 2020
+    doi: 10.1093/nar/gkz1192
+    url: https://doi.org/10.1093/nar/gkz1192
+  domingo_2018:
+    title: Pairwise and higher-order genetic interactions during the evolution of a tRNA
+    year: 2018
+    doi: 10.1038/s41586-018-0170-7
+    url: https://doi.org/10.1038/s41586-018-0170-7
+  roberts_ribozymes_2023:
+    title: RNA sequence to structure analysis from comprehensive pairwise mutagenesis of multiple self-cleaving ribozymes
+    year: 2023
+    doi: 10.7554/eLife.80360
+    url: https://doi.org/10.7554/eLife.80360
+  ke_2018:
+    title: Saturation mutagenesis reveals manifold determinants of exon definition
+    year: 2018
+    doi: 10.1101/gr.219683.116
+    url: https://doi.org/10.1101/gr.219683.116
+  mcrae_2024:
+    title: Cryo-EM structure and functional landscape of an RNA polymerase ribozyme
+    year: 2024
+    doi: 10.1073/pnas.2313332121
+    url: https://doi.org/10.1073/pnas.2313332121
+  tome_2014:
+    title: Comprehensive analysis of RNA-protein interactions by high-throughput sequencing-RNA affinity profiling
+    year: 2014
+    doi: 10.1038/nmeth.2970
+    url: https://doi.org/10.1038/nmeth.2970
+  osa_twister_2016:
+    title: High-Throughput Mutational Analysis of a Twister Ribozyme
+    year: 2016
+    doi: 10.1002/anie.201605470
+    url: https://doi.org/10.1002/anie.201605470
+  peri_2022:
+    title: Dynamic RNA Fitness Landscapes of a Group I Ribozyme during Changes to the Experimental Environment
+    year: 2022
+    doi: 10.1093/molbev/msab373
+    url: https://doi.org/10.1093/molbev/msab373
+  pistol_2017:
+    title: Deep Sequencing Analysis of Aptazyme Variants Based on a Pistol Ribozyme
+    year: 2017
+    doi: 10.1021/acssynbio.7b00057
+    url: https://doi.org/10.1021/acssynbio.7b00057
+  soo_2021:
+    title: Fitness landscape of a dynamic RNA structure
+    year: 2021
+    doi: 10.1371/journal.pgen.1009353
+    url: https://doi.org/10.1371/journal.pgen.1009353
+  guy_2014:
+    title: Identification of the determinants of tRNA function and susceptibility to rapid tRNA decay by high-throughput in vivo analysis
+    year: 2014
+    doi: 10.1101/gad.245936.114
+    url: https://doi.org/10.1101/gad.245936.114
+  li_2016:
+    title: The fitness landscape of a tRNA gene
+    year: 2016
+    doi: 10.1126/science.aae0568
+    url: https://doi.org/10.1126/science.aae0568
+  zhang_2024:
+    title: Minimal twister sister-like self-cleaving ribozymes in the human genome revealed by deep mutational scanning
+    year: 2024
+    doi: 10.7554/eLife.90254.3
+    url: https://doi.org/10.7554/eLife.90254.3
+
+distributions:
+  moleculeace_chembl:
+    title: MoleculeACE curated activity-cliff benchmark data
+    source_url: https://github.com/molML/MoleculeACE
+    source_revision: 7e6de0bd2968c56589c580f2a397f01c531ede26
+    software_license: MIT
+    raw_data_license: CC-BY-SA-3.0
+    processed_data_license: CC-BY-SA-3.0
+    license_url: https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/general-questions
+    status: verified-redistributable
+    attribution: MoleculeACE contributors and ChEMBL, EMBL-EBI.
+    reason: MoleculeACE ships the curated files at the pinned revision; ChEMBL declares its database data CC BY-SA 3.0.
+    caveat: The paper does not identify an exact ChEMBL release, so the immutable MoleculeACE repository snapshot—not an inferred ChEMBL release number—is the reproducibility anchor.
+  molpal_enamine10k:
+    title: MolPAL publication-tag Enamine Discovery Diversity Set docking scores
+    source_url: https://github.com/coleygroup/molpal/releases/tag/publication
+    source_revision: fc0b913c87200e28bfc2e36028f559961f2f438b
+    software_license: MIT
+    raw_data_license: MIT
+    processed_data_license: MIT
+    license_url: https://github.com/coleygroup/molpal/blob/fc0b913c87200e28bfc2e36028f559961f2f438b/LICENSE
+    status: verified-redistributable
+    attribution: Graff, Shakhnovich, and Coley; MolPAL contributors; and Enamine.
+    source_files:
+      - path: data/Enamine10k_scores.csv.gz
+        sha256: 8c6b43d80a7cbc4f4beea4dbfee1355b3c040950a39cd58324b3a1162771619e
+      - path: libraries/Enamine10k.csv.gz
+        sha256: 0694dab8d867195e617c86cea95486b3099eae8d83d14dd6873af12fc4cda4ec
+      - path: LICENSE
+        sha256: 8f074f99ed973fb8422ae42f57d28d6d56d440eaa9792399249209c09d97285e
+    reason: The exact paper release co-distributes both Enamine files and a repository-level MIT grant permitting use, modification, publication, and distribution. The two data files and LICENSE are byte-identical at the later audited commit.
+    caveat: This release decision relies on the MIT grant attached to the immutable MolPAL publication snapshot; current vendor website terms are not used to narrow that already-published repository grant.
+  laser_zenodo_10909257:
+    title: Delocalized, Asynchronous, Closed-Loop Discovery of Organic Laser Emitters
+    source_url: https://zenodo.org/records/10909257
+    source_revision: doi:10.5281/zenodo.10909257
+    software_license: not-applicable
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    status: verified-redistributable
+    attribution: Strieth-Kalthoff et al.
+    source_files:
+      - path: full_dataset_comp.csv
+        bytes: 414342692
+        checksum: md5:1a16d7b4611bdc47cc201d9c05c0225f
+    reason: The authoritative Zenodo dataset record declares CC BY 4.0; all 10,000 processed rows and targets were matched to this file.
+  cep_figshare_9640427:
+    title: Harvard Clean Energy Project molecular database
+    source_url: https://figshare.com/articles/dataset/Harvard_Clean_Energy_Project/9640427
+    source_revision: doi:10.6084/m9.figshare.9640427.v1
+    software_license: not-applicable
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    status: verified-redistributable
+    attribution: Harvard Clean Energy Project contributors.
+    source_files:
+      - path: moldata.csv
+        figshare_file_id: 17294444
+        bytes: 591198196
+        checksum: md5:ee06dc7f87aa821a362f040b81a9cf83
+    reason: The exact Figshare v1 deposit declares CC BY 4.0; all 10,000 processed rows and PCE targets were matched to moldata.csv.
+  parm_geo_gse301246:
+    title: PARM Training Library v2_MH4 normalized folds
+    source_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246
+    source_revision: GEO:GSE301246
+    software_license: LicenseRef-PARM-academic-research
+    raw_data_license: LicenseRef-NCBI-GEO-No-Restrictions
+    processed_data_license: LicenseRef-NCBI-GEO-No-Restrictions
+    license_url: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html
+    status: verified-redistributable
+    attribution: Barbadilla-Martínez et al. and the GSE301246 submitters.
+    source_files:
+      - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold0.bed.gz
+        bytes: 103144961
+        sha256: 1bbe5db71a5f4a92a281d19567b28ca3751f93d62959e6d61bd41188dd550d96
+      - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold1.bed.gz
+        bytes: 106832095
+        sha256: 44b158a89d6b64617cef8b55b922119d8140b6730ee27b584019f026e789b44d
+      - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold2.bed.gz
+        bytes: 105359240
+        sha256: daeb458d75a48443b92207198f31953db598f1fcb34d8451270d8cd61c3576a7
+      - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold3.bed.gz
+        bytes: 105554820
+        sha256: b4e50fea253cf581a2f9f0ba9dff3378a6352ffce10abaf82549f012a038e17a
+      - path: GSE301246_PARM_Training_Library_v2_MH4_normalized_fold4.bed.gz
+        bytes: 105009213
+        sha256: cc017f82638b460000192c70cf05271430784fda5dba71f6bf4126faab03b6fe
+    intermediate_receipt:
+      path: parm_training_v2_MH4_consolidated.tsv.gz
+      sha256: b969bfdf0812e499fe65adc7f47f38a0727a36baf1bf956807d685ea4896b072
+      transformation: Concatenate folds, restore the hg38 genomic DNA for each interval with strand orientation, and label source fold.
+    reason: NCBI states that it places no restrictions on use or distribution of GEO data. GSE301246 declares these exact five normalized folds as public processed data, and no accession-specific contrary terms are asserted.
+    caveat: NCBI notes generally that submitters may claim rights; this audit found no such claim on GSE301246 and preserves submitter attribution.
+  deepstarr_zenodo_5502060:
+    title: DeepSTARR manuscript data
+    source_url: https://zenodo.org/records/5502060
+    source_revision: doi:10.5281/zenodo.5502060
+    software_license: not-applicable
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    status: verified-redistributable
+    attribution: de Almeida et al.
+    source_files:
+      - {path: Sequences_Train.fa, checksum: "md5:fe474a31c23db2daf7dc4d1fc49a8e5a"}
+      - {path: Sequences_activity_Train.txt, checksum: "md5:4e65afa021fd426c74dbf24c31b8bbf9"}
+    reason: The authoritative Zenodo record declares CC BY 4.0 and publishes immutable file receipts.
+  dream_zenodo_10633252:
+    title: "Random Promoter DREAM Challenge 2022: Predicting gene expression using millions of random promoter sequences"
+    source_url: https://zenodo.org/records/10633252
+    source_revision: doi:10.5281/zenodo.10633252
+    software_license: not-applicable
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    status: verified-redistributable
+    attribution: Rafi and the Random Promoter DREAM Challenge contributors.
+    source_files:
+      - {path: train.txt, checksum: "md5:b387d6e053f797d80abc8b972d16c355"}
+      - {path: train_sequences.txt, checksum: "md5:dc3cee8766bd157a000ea501edc0a5e1"}
+      - {path: filtered_test_data_with_MAUDE_expression.txt, checksum: "md5:d0880059150ddebc900450a9d2a6418d"}
+    reason: The standalone Zenodo dataset is open under CC BY 4.0; historical challenge access mechanics do not override this later authoritative distribution.
+  gosai_zenodo_14757152:
+    title: Gosai et al. evaluator data for genomic model evaluation
+    source_url: https://zenodo.org/records/14757152
+    source_revision: doi:10.5281/zenodo.14757152
+    software_license: not-applicable
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    status: verified-redistributable
+    attribution: Gosai et al.
+    source_files:
+      - {path: evaluator_data.zip, bytes: 83627672, checksum: "md5:073a2cbd1e059ceb184fb9fea6229e1c"}
+    reason: The authoritative Zenodo record declares CC BY 4.0 and publishes an immutable file receipt.
+  flip2_zenodo_18433203:
+    title: FLIP2 protein fitness landscape benchmark distribution
+    source_url: https://zenodo.org/records/18433203
+    source_revision: doi:10.5281/zenodo.18433203
+    software_license: not-applicable
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    status: verified-redistributable
+    attribution: FLIP/FLIP2 contributors and each original assay study.
+    reason: The versioned FLIP2 deposit declares CC BY 4.0 and its task READMEs identify upstream terms. Task-specific source terms are retained below rather than collapsed into a code license.
+    task_terms:
+      aav: {license: MIT, receipt: "aav/sampled.csv.gz md5:a36205855c349efbd817dfdf7cfe381c"}
+      alpha_amylase: {license: MIT, receipt: "amylase/random_split.csv.gz md5:7d76f918afa788bb0562f6f3e721a9f5"}
+      gb1: {license: CC-BY-4.0, receipt: "gb1 source and FLIP2 deposit"}
+      hydro: {license: CC-BY-4.0, receipt: "hydro/random_split.csv.gz md5:1007879548f6f414387ef474922308d9"}
+      ired: {license: CC-BY-4.0, receipt: "ired/random.csv.gz md5:9f26de3ed0cc925d77604c07784debb1"}
+      meltome_human: {license: CC-BY-4.0, receipt: "meltome source and FLIP2 deposit"}
+      meltome_mixed: {license: CC-BY-4.0, receipt: "meltome/mixed_split.csv.gz md5:d12bd0896dd37eae72de788f6eabf1f5"}
+      trpb_4site: {license: CC0-1.0, receipt: "trpb/one_to_many.csv.gz md5:09f03ae0f5a9c33cc7be2ef508ba03af"}
+    caveat: Some frozen task pools were constructed from upstream full tables rather than copied from one named FLIP2 train/test split; cohort hashes freeze the processed transformations.
+  proteingym_zenodo_15293562:
+    title: ProteinGym substitutions distribution
+    source_url: https://zenodo.org/records/15293562
+    source_revision: doi:10.5281/zenodo.15293562
+    software_license: MIT
+    raw_data_license: MIT
+    processed_data_license: MIT
+    license_url: https://opensource.org/license/mit
+    status: verified-redistributable
+    attribution: ProteinGym contributors and each original DMS assay study.
+    source_files:
+      - {path: DMS_ProteinGym_substitutions.zip, bytes: 43021128, checksum: "md5:ca1a4d46941ef33cc972245347118c7d"}
+    reason: The authoritative processed ProteinGym distribution itself—not merely its code repository—is published under MIT. Each task remains linked to its assay paper.
+  ascas12f_hf:
+    title: SaProtHub AsCas12f deep-mutational-scanning dataset
+    source_url: https://huggingface.co/datasets/SaProtHub/Dataset-AsCas12f
+    source_revision: a0c4dc7603b29ca2aa9cc462d01dc231ff5684a6
+    software_license: separate-from-data
+    raw_data_license: MIT
+    processed_data_license: MIT
+    license_url: https://huggingface.co/datasets/SaProtHub/Dataset-AsCas12f
+    status: verified-redistributable
+    attribution: Hino et al. and SaProtHub.
+    source_files:
+      - {path: dataset.csv, sha256: 987e888ff0112c2b5276418853c9df1599da665a2e55387f1dfbf5b98bb32806}
+      - {path: README.md, sha256: e3da74cf604b93d7da046414e8186d5cb3ad60feb8c89cf2fc72bc18e71dbe47}
+    reason: The pinned independent processed dataset declares MIT. All 7,941 single mutants match the task pool; the task adds the wild-type sequence with the documented score of 1.
+  phoq_zenodo_5585394:
+    title: CLADE v1.0.0 archived PhoQ fitness landscape workbook
+    source_url: https://zenodo.org/records/5585394
+    source_revision: doi:10.5281/zenodo.5585394
+    software_license: LicenseRef-Zenodo-Other-Open
+    raw_data_license: LicenseRef-Zenodo-Other-Open
+    processed_data_license: LicenseRef-Zenodo-Other-Open
+    license_url: https://zenodo.org/records/5585394
+    status: verified-redistributable
+    attribution: Podgornaia and Laub; CLADE contributors.
+    source_files:
+      - path: YuchiQiu/CLADE-v1.0.0.zip
+        bytes: 13864084
+        checksum: md5:860224c588f5e12f7cdd0f8990c8c1f0
+        sha256: 50366bb3fe85a7ebf671f6709e7cf28e81b5f8e85e4829ea0491ba0befbcf1e5
+      - path: YuchiQiu-CLADE-8090019/Input/PhoQ.xlsx
+        bytes: 2029029
+        sha256: a64a085629412166e8dbfa5e67ec414103c0f757dedec7d04e0973c761cf48f6
+    first_public_deposit:
+      repository: https://github.com/YuchiQiu/CLADE
+      commit: e59291458211f053f7a18abc7be729ddec5c2dde
+      date: "2021-05-26"
+      workbook_sha256: a64a085629412166e8dbfa5e67ec414103c0f757dedec7d04e0973c761cf48f6
+    intermediate_receipt:
+      path: phoq.parquet
+      sha256: 836e2a2e8cc3a2824639643bbc4ce2403a0c210175b026b190e2814a12b89265
+      transformation: Insert each four-residue combination into UniProt P23837 positions 284, 285, 288, and 289 and retain the 100-residue 235-334 window.
+    reason: The CLADE authors placed the exact Laub-lab 140,517-variant workbook in an immutable Zenodo v1.0.0 deposit whose rights metadata is Other (Open). The archived workbook is byte-identical to its first public GitHub deposit and the later CLADE snapshot.
+    caveat: Zenodo records a non-SPDX Other (Open) rights statement rather than a named standard license; attribution to both the assay authors and the CLADE distributor is retained.
+  rnagym_hf:
+    title: RNAGym fitness benchmark distribution
+    source_url: https://huggingface.co/datasets/Marks-lab/RNAgym
+    source_revision: bc6ccf4c5bf445ca25991f2a74448ae7e153b9f6
+    software_license: separate-from-data
+    raw_data_license: CC-BY-4.0
+    processed_data_license: CC-BY-4.0
+    license_url: https://huggingface.co/datasets/Marks-lab/RNAgym/blob/main/README.md
+    status: verified-redistributable
+    attribution: RNAGym contributors and each original RNA assay study.
+    reason: The pinned dataset revision explicitly declares CC BY 4.0 for the distributed fitness benchmark. The separate preprint license does not control this dataset distribution.
+
+tasks:
+  d3r_dopamine: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  delta_opioid: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  enamine10k: {distribution: molpal_enamine10k, primary_paper: molpal_2021}
+  f2_thrombin: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  fx_factor_x: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  hrh3_histamine: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  kappa_opioid: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  laser_multi10k: {distribution: laser_zenodo_10909257, primary_paper: laser_emitters_2024}
+  mor_mu_opioid: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  photovoltaics_pce10k: {distribution: cep_figshare_9640427, primary_paper: cep_2014}
+  pparg: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  serotonin_5ht1a: {distribution: moleculeace_chembl, primary_paper: moleculeace_2022}
+  barbadilla_hepg2: {distribution: parm_geo_gse301246, primary_paper: barbadilla_parm_2026}
+  barbadilla_hepg2_nutlin3a_lfc: {distribution: parm_geo_gse301246, primary_paper: barbadilla_parm_2026}
+  barbadilla_k562: {distribution: parm_geo_gse301246, primary_paper: barbadilla_parm_2026}
+  barbadilla_k562_heatshock_lfc: {distribution: parm_geo_gse301246, primary_paper: barbadilla_parm_2026}
+  barbadilla_k562_pma_lfc: {distribution: parm_geo_gse301246, primary_paper: barbadilla_parm_2026}
+  deepstarr_dev: {distribution: deepstarr_zenodo_5502060, primary_paper: deepstarr_2022}
+  deepstarr_hk: {distribution: deepstarr_zenodo_5502060, primary_paper: deepstarr_2022}
+  dream: {distribution: dream_zenodo_10633252, primary_paper: dream_2025}
+  gosai_hepg2: {distribution: gosai_zenodo_14757152, primary_paper: gosai_cre_2024}
+  gosai_k562: {distribution: gosai_zenodo_14757152, primary_paper: gosai_cre_2024}
+  gosai_sknsh: {distribution: gosai_zenodo_14757152, primary_paper: gosai_cre_2024}
+  aav: {distribution: flip2_zenodo_18433203, primary_paper: aav_2021}
+  alpha_amylase: {distribution: flip2_zenodo_18433203, primary_paper: amylase_2024}
+  brenan: {distribution: proteingym_zenodo_15293562, primary_paper: brenan_2016}
+  cas12f: {distribution: ascas12f_hf, primary_paper: ascas12f_2023}
+  doud: {distribution: proteingym_zenodo_15293562, primary_paper: doud_2016}
+  gb1: {distribution: flip2_zenodo_18433203, primary_paper: gb1_2016}
+  giacomelli: {distribution: proteingym_zenodo_15293562, primary_paper: giacomelli_2018}
+  haddox: {distribution: proteingym_zenodo_15293562, primary_paper: haddox_2018}
+  hydro: {distribution: flip2_zenodo_18433203, primary_paper: hydrophobic_core_2024}
+  ired: {distribution: flip2_zenodo_18433203, primary_paper: ired_2024}
+  jones: {distribution: proteingym_zenodo_15293562, primary_paper: jones_2020}
+  lee: {distribution: proteingym_zenodo_15293562, primary_paper: lee_2018}
+  meltome_human: {distribution: flip2_zenodo_18433203, primary_paper: meltome_2020}
+  meltome_mixed: {distribution: flip2_zenodo_18433203, primary_paper: meltome_2020}
+  phoq: {distribution: phoq_zenodo_5585394, primary_paper: phoq_2015}
+  stiffler: {distribution: proteingym_zenodo_15293562, primary_paper: stiffler_2015}
+  trpb_4site: {distribution: flip2_zenodo_18433203, primary_paper: trpb_2024}
+  zikv_E: {distribution: proteingym_zenodo_15293562, primary_paper: zikv_2019}
+  andreasson_ribozyme: {distribution: rnagym_hf, primary_paper: andreasson_2020}
+  cpeb3_ribozyme: {distribution: rnagym_hf, primary_paper: cpeb3_2020}
+  domingo_trna: {distribution: rnagym_hf, primary_paper: domingo_2018}
+  hairpin_ribozyme: {distribution: rnagym_hf, primary_paper: roberts_ribozymes_2023}
+  hammerhead_ribozyme: {distribution: rnagym_hf, primary_paper: roberts_ribozymes_2023}
+  hdv_ribozyme: {distribution: rnagym_hf, primary_paper: roberts_ribozymes_2023}
+  ke_mrna: {distribution: rnagym_hf, primary_paper: ke_2018}
+  mcrae_5tu_ribozyme: {distribution: rnagym_hf, primary_paper: mcrae_2024}
+  mcrae_t1_ribozyme: {distribution: rnagym_hf, primary_paper: mcrae_2024}
+  nelfe_aptamer: {distribution: rnagym_hf, primary_paper: tome_2014}
+  osa_twister_ribozyme: {distribution: rnagym_hf, primary_paper: osa_twister_2016}
+  peri_ribozyme: {distribution: rnagym_hf, primary_paper: peri_2022}
+  pistol_aptazyme: {distribution: rnagym_hf, primary_paper: pistol_2017}
+  soo_ribozyme: {distribution: rnagym_hf, primary_paper: soo_2021}
+  sup4_trna_tyr: {distribution: rnagym_hf, primary_paper: guy_2014}
+  trna_arg: {distribution: rnagym_hf, primary_paper: li_2016}
+  twister_ribozyme: {distribution: rnagym_hf, primary_paper: roberts_ribozymes_2023}
+  zhang_line1_full_ribozyme: {distribution: rnagym_hf, primary_paper: zhang_2024}
+  zhang_line1_mini_ribozyme: {distribution: rnagym_hf, primary_paper: zhang_2024}
+  zhang_or4k15_ribozyme: {distribution: rnagym_hf, primary_paper: zhang_2024}

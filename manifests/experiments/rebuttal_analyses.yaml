@@ -1,0 +1,37 @@
+schema_version: "1.0"
+id: rebuttal_analyses
+kind: analysis
+family: rebuttal
+description: Claim-bearing analyses reported in the paper and submitted responses.
+command: sciopt-reproduce figures --all
+configuration:
+  receipt: manifests/configuration_hashes.yaml#experiments.rebuttal_analyses
+  active_transforms:
+    - analysis/rebuild_evidence.py
+    - src/sciopt/reproduce/figures.py
+    - src/sciopt/reproduce/verify.py
+  overrides: []
+inputs:
+  primary:
+    - results/primary/fmbo_sequential.parquet
+    - results/primary/fmbo_alternative_backbone.parquet
+    - results/primary/llm_v2.parquet
+    - results/primary/llm_v2_matched_fmbo.parquet
+    - results/primary/representation_bo.parquet
+    - results/primary/rebuttal_calibration_cells.parquet
+    - results/primary/sgpo.parquet
+analyses:
+  - {id: neural_family, claim_ids: [headline_joint_gp, aggregate_coverage, within_neural_joint]}
+  - {id: modality_sensitivity, claim_ids: [modality_sensitivity]}
+  - {id: clean_llm, claim_ids: [corrected_llm]}
+  - {id: ranking_recovery, claim_ids: [normalized_recovery]}
+  - {id: batch_feedback, claim_ids: [batch_feedback]}
+  - {id: alternative_backbone, claim_ids: [alternative_backbone]}
+  - {id: representations, claim_ids: [representation_bo]}
+  - {id: elite_calibration, claim_ids: [elite_calibration]}
+  - {id: sgpo, claim_ids: [sgpo_scope]}
+  - {id: objective_provenance, claim_ids: [objective_provenance]}
+expected_outputs:
+  glob: evidence/tables/*.csv
+  count: 24
+status: offline_verified

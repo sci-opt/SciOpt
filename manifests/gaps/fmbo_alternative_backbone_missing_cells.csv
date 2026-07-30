@@ -1,0 +1,3 @@
+task,method,seed
+cpeb3_ribozyme,mlp_ensemble,5
+zhang_line1_full_ribozyme,mlp_ensemble,5

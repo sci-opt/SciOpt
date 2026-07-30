@@ -1,0 +1,7 @@
+scope,method,method_display,comparator,outcome,n_tasks,difference_mean,p_raw,p_holm_6_marginals
+aggregate,vbll,VBLL,gp,nbsf,61,0.00147617407190345,0.895500522497388,1
+aggregate,vbll,VBLL,gp,top5_count,61,3.42950819672131,0.0126349368253159,0.0758096209518953
+aggregate,mlp_ensemble,MLP Ensemble,gp,nbsf,61,-0.00271146680064356,0.804025979870101,1
+aggregate,mlp_ensemble,MLP Ensemble,gp,top5_count,61,4.16393442622951,0.019319903400483,0.0893245533772331
+aggregate,mlp_argmax,MLP Greedy,gp,nbsf,61,-0.00592819457663938,0.729836350818246,1
+aggregate,mlp_argmax,MLP Greedy,gp,top5_count,61,3.85573770491803,0.0178649106754466,0.0893245533772331

@@ -1,0 +1,121 @@
+schema_version: "2.0"
+id: sciopt_reproduction
+description: Source and evidence release.
+manifest_roles:
+  release: manifests/release.yaml
+  assets_and_licenses:
+    reviewed_sources_and_papers: manifests/dataset_sources.yaml
+    generated_asset_receipts:
+      - manifests/assets.yaml
+      - manifests/feature_assets.csv
+      - manifests/representation_assets.csv
+      - manifests/saprot_structure_assets.csv
+  experiments: manifests/experiments
+  results: manifests/results.yaml
+  figures_claims_and_evidence:
+    - manifests/figures.yaml
+    - manifests/claims.yaml
+    - manifests/evidence.yaml
+production_runtimes:
+  qwen_vllm: configs/production/qwen_vllm.yaml
+archive:
+  command: python scripts/build_release_archive.py
+  output: dist/sciopt-reproduction.tar.gz
+  root_name: sciopt-reproduction
+  excludes:
+    - .venv
+    - .cache
+    - .uv-cache
+    - .sciopt_assets
+    - .sciopt_artifacts
+    - runs
+    - logs
+    - dist
+    - raw LLM traces
+    - large upstream source distributions
+  raw_asset_rule: Only task receipts marked verified-redistributable and include-in-release-archive.
+required:
+  - README.md
+  - LICENSE
+  - THIRD_PARTY_NOTICES
+  - DATA_LICENSES.yaml
+  - pyproject.toml
+  - uv.lock
+  - src/sciopt/reproduce/cli.py
+  - src/sciopt/reproduce/verify.py
+  - manifests/dataset_sources.yaml
+  - manifests/assets.yaml
+  - manifests/feature_assets.csv
+  - manifests/representation_assets.csv
+  - manifests/saprot_structure_assets.csv
+  - manifests/results.yaml
+  - manifests/figures.yaml
+  - manifests/claims.yaml
+  - manifests/evidence.yaml
+  - configs/paper/method_contract.yaml
+  - configs/production/representation_controls.yaml
+  - configs/production/saprot_structures.yaml
+  - configs/production/qwen_vllm.yaml
+  - scripts/build_qwen_vllm_env.sh
+  - scripts/run_llm_multi_seed.py
+  - examples/synthetic_pool.csv
+  - datasets/benchmarks/protein/gb1_4site/gb1_4site.parquet
+  - datasets/benchmarks/protein/phoq/phoq_sgpo_comparison.parquet
+  - datasets/benchmarks/protein/trpb_4site/trpb_4site_sgpo_comparison.parquet
+  - results/primary/fmbo_sequential.parquet
+  - results/primary/fmbo_batch.parquet
+  - results/primary/fmbo_alternative_backbone.parquet
+  - results/primary/llm_v2.parquet
+  - results/primary/llm_v2_matched_fmbo.parquet
+  - results/primary/representation_bo.parquet
+  - results/primary/rebuttal_calibration_cells.parquet
+  - results/primary/sgpo.parquet
+  - figures/rebuild_receipt.json
+include_globs:
+  - "*.md"
+  - "*.toml"
+  - "*.lock"
+  - "*.yaml"
+  - LICENSE
+  - THIRD_PARTY_NOTICES
+  - MANIFEST.in
+  - src/**/*.py
+  - src/**/*.yaml
+  - src/**/LICENSE
+  - src/**/UPSTREAM_COMMIT
+  - src/**/NOTICE.md
+  - configs/**/*.yaml
+  - configs/**/*.csv
+  - configs/**/*.fasta
+  - examples/*.csv
+  - manifests/**/*.yaml
+  - manifests/**/*.json
+  - manifests/**/*.csv
+  - manifests/**/*.md
+  - scripts/**/*.py
+  - scripts/**/*.sh
+  - analysis/**/*.py
+  - docs/**/*.md
+  - tests/**/*.py
+  - containers/*.Dockerfile
+  - evidence/**/*.csv
+  - evidence/**/*.json
+  - evidence/**/*.md
+  - results/primary/*.parquet
+  - results/primary/*.csv
+  - results/derived/*.csv
+  - figures/paper/*.png
+  - figures/paper/*.pdf
+  - figures/*.json
+  - artifacts/**/*.json
+  - artifacts/**/*.md
+  - artifacts/**/LICENSE
+  - datasets/subsamples/*.npy
+release_checks:
+  - offline verification
+  - task-level rights filter
+  - primary-result schema and hashes
+  - exact nine-method configuration and acquisition contract
+  - figure and table registry
+  - source, result, figure, metadata, and archive safety validation
+  - zero-orphan claim and visual audit

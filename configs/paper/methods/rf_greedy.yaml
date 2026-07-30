@@ -1,0 +1,17 @@
+feature_column: emb
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_size: 1
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+acquisition:
+  class_path: sciopt.bo.acquisition.ArgMax
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.rf.RFSurrogate
+  init_args:
+    n_estimators: 100
+    standardize: true
+    random_state: 42

@@ -1,0 +1,78 @@
+schema_version: "1.0"
+id: representation_controls
+description: Exact producers for the 20-task representation-control BO study.
+tasks:
+  protein: [brenan, gb1, giacomelli, haddox, stiffler]
+  chemistry: [d3r_dopamine, delta_opioid, fx_factor_x, pparg, serotonin_5ht1a]
+  rna: [domingo_trna, hairpin_ribozyme, ke_mrna, sup4_trna_tyr, twister_ribozyme]
+  dna: [deepstarr_dev, deepstarr_hk, dream, gosai_k562, gosai_sknsh]
+task_config_template: configs/experiments/representation_bo/{representation}/{task}__vbll.yaml
+output_manifest: manifests/representation_assets.csv
+output_schema:
+  sequence: string
+  emb: list<float32>
+  row_order: exact_task_pool_order
+  compression: parquet_default
+
+representations:
+  ae_pool:
+    producer: one_hot_pool_autoencoder
+    training_data: complete task candidate pool
+    labels_used: false
+    seed: 0
+    alphabet: sorted candidate-pool characters plus padding character "-"
+    sequence_length: maximum candidate length
+    input: flattened position-by-character one-hot tensor
+    encoder: [linear_input_to_512, relu, linear_512_to_128]
+    decoder: [linear_128_to_512, relu, linear_512_to_input]
+    latent_dimension: 128
+    optimizer: Adam
+    learning_rate: 0.001
+    epochs: 300
+    batch: full_pool
+    maximum_training_rows: 10000
+    loss: positionwise_cross_entropy
+    output_dtype: float32
+
+  dae_pool:
+    producer: character_transformer_masked_autoencoder
+    training_data: complete task candidate pool
+    labels_used: false
+    seed: 0
+    vocabulary: ["<pad>", "<mask>", sorted_candidate_pool_characters]
+    maximum_sequence_length: 512
+    hidden_and_output_dimension: 128
+    attention_heads: 4
+    transformer_encoder_layers: 3
+    feedforward_dimension: 256
+    activation: gelu
+    learned_position_initialization_std: 0.02
+    mask_probability: 0.15
+    optimizer: AdamW
+    learning_rate: 0.0003
+    weight_decay: 0.01
+    epochs: 50
+    batch_size: 256
+    loss: masked_character_cross_entropy
+    frozen_embedding: nonpadding_mean_of_final_encoder_state
+    output_dtype: float32
+
+  llm_t5base:
+    producer: frozen_generic_text_encoder
+    labels_used: false
+    model_id: t5-base
+    model_revision: a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1
+    tokenizer_revision: a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1
+    maximum_sequence_length: 512
+    batch_size: 32
+    hidden_and_output_dimension: 768
+    frozen_embedding: attention_mask_mean_of_encoder_final_hidden_state
+    output_dtype: float32
+
+command: >-
+  python scripts/produce_representation_controls.py --all
+  --representation all --device auto
+dependency_extra: llm
+resume:
+  existing_output_must_match_manifest_hash: true
+  replacement_requires_force: true

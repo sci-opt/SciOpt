@@ -1,0 +1,1321 @@
+schema_version: '1.0'
+hash_algorithm: SHA-256 over sorted path/hash JSON
+experiments:
+  fmbo_sequential:
+    sha256: cec8755c00a50ad8729290e76585e62b4308f9342754e0813b5fe98a3994d879
+    file_count: 80
+    files:
+    - path: configs/paper/cohort.yaml
+      sha256: e12fadf834387afb082d0207e50a802c4455cff66594fd060b18d83a55cad689
+    - path: configs/paper/method_contract.yaml
+      sha256: 65eeb5f67c9a76d8de02bd6add23a2a3e775c1333861ed2b47df80ba836ee815
+    - path: configs/paper/methods/gp_logei.yaml
+      sha256: 3c1754715040d85dc76291de2f2a0e810db5a54547f775552ace961895a3e8a6
+    - path: configs/paper/methods/linear_greedy.yaml
+      sha256: 6f7d57080516c8a0d51460661d90da8cb268786a1e600fd7bb8c0d8587994dad
+    - path: configs/paper/methods/mlp_ensemble.yaml
+      sha256: ba8dfc33f70e123c21107790bce1facb78c2f4433deac095f22983cfe82c2c51
+    - path: configs/paper/methods/mlp_greedy.yaml
+      sha256: 60c66d216aa15337f5fdfb7a71b95e72a8c0f02148d0b6861334ceb00e9c1640
+    - path: configs/paper/methods/random.yaml
+      sha256: 0eb7f010de40e60adaec6ad2ab0218884e69cd4ad8e78800b401a68ff09639f9
+    - path: configs/paper/methods/rf_greedy.yaml
+      sha256: 739fa9894bcf6d011e1157ed9283e0245412202108088da3be70a36871b0e0f5
+    - path: configs/paper/methods/rf_logei.yaml
+      sha256: 2803f7c379df22eac30fc0ec4a5571a1205a119ede90b79dd051945ce32ac279
+    - path: configs/paper/methods/vbll.yaml
+      sha256: 24a2a92584a209de5a467afd674e4c14a64bf5f58fe73f64e1ea6eb399e19bbe
+    - path: configs/paper/methods/zero_shot.yaml
+      sha256: 640d2e7ac3a25626dc0ccc31864523f6a248ddf570682949ab934ac08133c160
+    - path: configs/paper/parquet_production.yaml
+      sha256: a7895cd0efdeb614d92320c223c4e6ff535e45bccf25cc5387da363e16cd757a
+    - path: configs/paper/tasks/chemistry/d3r_dopamine.yaml
+      sha256: 54a38503741d200ddcd11333281229ff7041d2b073a24f1f08db13751bbb9b81
+    - path: configs/paper/tasks/chemistry/delta_opioid.yaml
+      sha256: 259cca1b6669956ea01630ad462241908e5d5b8be0f1b4fe124825427f4d4a50
+    - path: configs/paper/tasks/chemistry/enamine10k.yaml
+      sha256: 5b5fb640031291a90ad0237d3ad51115faa9eaf845dd8b5a349f972443134a36
+    - path: configs/paper/tasks/chemistry/f2_thrombin.yaml
+      sha256: 0b57d057daf17c2991acd42612e897e6d8ed075d44601469b65a82bf76e2564a
+    - path: configs/paper/tasks/chemistry/fx_factor_x.yaml
+      sha256: cb1336865eaea839b0cc733adbcd36febc13d91a6f12f308cb52eb7713b01c1d
+    - path: configs/paper/tasks/chemistry/hrh3_histamine.yaml
+      sha256: 494a1c7674e8e55c9d206bf963b1c38557ce9fcec2cd8fb845243ec607355665
+    - path: configs/paper/tasks/chemistry/kappa_opioid.yaml
+      sha256: 56cff5cb7fe161377b0337db57e800de2560c0daf5906310b5c692687f4741ba
+    - path: configs/paper/tasks/chemistry/laser_multi10k.yaml
+      sha256: d86a229984dbd6a61cc05a28604ef5814fd2aae4cf5fa82488f8ce6b237dafb4
+    - path: configs/paper/tasks/chemistry/mor_mu_opioid.yaml
+      sha256: 4c5a3c3145d2732ac32e8a7d718c8db66960f347763c2ba0578be05dfab6de56
+    - path: configs/paper/tasks/chemistry/photovoltaics_pce10k.yaml
+      sha256: d39913883e2258378b4fead746e82f85cd6e05d390f7c045992cebc5a4a5b3d7
+    - path: configs/paper/tasks/chemistry/pparg.yaml
+      sha256: 4d9d0ce5d506b15a5256a14dbfaafbd673f31949951f645aaee9eee81592def1
+    - path: configs/paper/tasks/chemistry/serotonin_5ht1a.yaml
+      sha256: 16da70c5ac02649db988d1f1f6bea6d0a3b4449e67d3956162f20ead59486b67
+    - path: configs/paper/tasks/dna/barbadilla_hepg2.yaml
+      sha256: 8608206542815fe7f857311b29570ade33e06a257e96f145589515e45aa82460
+    - path: configs/paper/tasks/dna/barbadilla_hepg2_nutlin3a_lfc.yaml
+      sha256: 1c4662df99ade304f4e04ff920cd50a349d7951f10c605ab917a99799b225c17
+    - path: configs/paper/tasks/dna/barbadilla_k562.yaml
+      sha256: 4abf49006e4b0bb2ec7a7d202b70a50f1648d91b495f71eae880bf386cba84c5
+    - path: configs/paper/tasks/dna/barbadilla_k562_heatshock_lfc.yaml
+      sha256: 204a5d04fdd6fa1b8e530521f10a381a5daae8de719065a118b95da2d42d7eab
+    - path: configs/paper/tasks/dna/barbadilla_k562_pma_lfc.yaml
+      sha256: 790b912422b93682f957049683bf1d91f7cb103ff561db1167aca22f427ce82f
+    - path: configs/paper/tasks/dna/deepstarr_dev.yaml
+      sha256: f7ce8db17e0639713613bae428a6cd770cebb76cdea51b923191e97e3ab750de
+    - path: configs/paper/tasks/dna/deepstarr_hk.yaml
+      sha256: 8738b3359e668ad6b7d803b6512f326e97468576cff1040c9dfb10d19df09918
+    - path: configs/paper/tasks/dna/dream.yaml
+      sha256: fd05c7a86f8f869e6f9ffd17430d74df77b1834853cd75f3ff62232a94a490aa
+    - path: configs/paper/tasks/dna/gosai_hepg2.yaml
+      sha256: 24f063d56f0fcfbacfc33d16a233c1a483339766fd057a71f973af2909d026d8
+    - path: configs/paper/tasks/dna/gosai_k562.yaml
+      sha256: 7672d949918c4cd56fbf59fe7026e10424a6494d54161207ff67924db8f35796
+    - path: configs/paper/tasks/dna/gosai_sknsh.yaml
+      sha256: e628ea15bb0daa488c46e7134ca76a88021795c36f3c40ab1f1f86b2963de8f6
+    - path: configs/paper/tasks/protein/aav.yaml
+      sha256: 386e5f6c27080c3b085f317b33d9e041a6343fbee8cef178f7a035d99836ed4d
+    - path: configs/paper/tasks/protein/alpha_amylase.yaml
+      sha256: 2313028ed1ac1f55b57eb56c0a3bbf9eaf4e5ba7ebc9d3b0d434566375ad4d51
+    - path: configs/paper/tasks/protein/brenan.yaml
+      sha256: 1d7194370aa097bb21c9f6b4a90068a625bb225502a9b882d7e8737ae24d215b
+    - path: configs/paper/tasks/protein/cas12f.yaml
+      sha256: 83ba6ad349271cd752c5e3b1ec1a34da051fcffa558b651cc1c0748bb5b09d88
+    - path: configs/paper/tasks/protein/doud.yaml
+      sha256: 4830daf95bd0c688b5470c9c700ca9faf6229a84754e84f98edae7d8f4001f38
+    - path: configs/paper/tasks/protein/gb1.yaml
+      sha256: 550dbe43725f8bed308f1d81569779eaf61e79641532c387149d6e2558f1cc00
+    - path: configs/paper/tasks/protein/giacomelli.yaml
+      sha256: 30404f4bb4126c9bece38bd64439ee0c93135351aec6bce3d0a374a404134ccb
+    - path: configs/paper/tasks/protein/haddox.yaml
+      sha256: 7f7310926d681d83dd276a406b0b0b2b6f442cccf2197de728608959ae538668
+    - path: configs/paper/tasks/protein/hydro.yaml
+      sha256: 5ca7bde8209f87c6a519f0dd07ca5b30245a12662d76cb9cf56617ddda3afb6b
+    - path: configs/paper/tasks/protein/ired.yaml
+      sha256: 2f204241e655a6a6ccb2f20257f2c9dc24e2092650d0d96f2e4c21433f939913
+    - path: configs/paper/tasks/protein/jones.yaml
+      sha256: 5015fd44853cd9b85dcd9b7559f3f6fa0acdad84abc58468df787543e5882377
+    - path: configs/paper/tasks/protein/lee.yaml
+      sha256: 0fab230e2c943d68b8db9aabbb1aa7f18fd40b110aae987a64ef324bd0d8dce9
+    - path: configs/paper/tasks/protein/meltome_human.yaml
+      sha256: 547f3fa566c4087b5c59b4ad411c852b74f7c5165da307f5cd40176dbe68c5f9
+    - path: configs/paper/tasks/protein/meltome_mixed.yaml
+      sha256: 865149c9ac78f51afcccc3cdcb42bfeb3a6a6100b030cbbafd66fa0033478e85
+    - path: configs/paper/tasks/protein/phoq.yaml
+      sha256: 543c5fbc3f9b94f9d4d65a286559c4b11fb8d2058a9823114ebd472372ad11eb
+    - path: configs/paper/tasks/protein/stiffler.yaml
+      sha256: 4de245468eab3865e75bcf7a221de564ad0cbbcbcd625b770e0153acb59ec3a3
+    - path: configs/paper/tasks/protein/trpb_4site.yaml
+      sha256: 698af942b375b686314ccc00cd2e274a24bed209a1065e8e368670bd45871f84
+    - path: configs/paper/tasks/protein/zikv_E.yaml
+      sha256: 47981a73f83d2ff3c908f1a0e9f204e04254b372c958d1e694712af3275bd067
+    - path: configs/paper/tasks/rna/andreasson_ribozyme.yaml
+      sha256: ecacafcc87cbfcf53749b2e5550f96ce88a68072b01d885ad134a6fabbb0bdea
+    - path: configs/paper/tasks/rna/cpeb3_ribozyme.yaml
+      sha256: ea4fa30ea8eab18a4a44cf0a3f3bbc3ade42edad4bc591e3ceba8c037b2698a9
+    - path: configs/paper/tasks/rna/domingo_trna.yaml
+      sha256: d4f207286b4b40a669ad491f41c65949f6ebfd6a1746a171732077a81b923be0
+    - path: configs/paper/tasks/rna/hairpin_ribozyme.yaml
+      sha256: 0bba34fb9b0b3590e28b076891abb16390d22fb8d44747ad83764f21e37f5938
+    - path: configs/paper/tasks/rna/hammerhead_ribozyme.yaml
+      sha256: 1ff51e1675556c55cc51580e2540a70539772e322656ee930586e33fea910a24
+    - path: configs/paper/tasks/rna/hdv_ribozyme.yaml
+      sha256: ce69a0d2c7136d7cb4b0a418328bb74e45e579ac6eea4d1b88a7f50ee8d952ed
+    - path: configs/paper/tasks/rna/ke_mrna.yaml
+      sha256: c8beeca44bd8cf041a47b4a4db3a3e4de91a3a7e10cf0496bd39cb846bc4a275
+    - path: configs/paper/tasks/rna/mcrae_5tu_ribozyme.yaml
+      sha256: 0da9096758d8c8482d59bc70022de94cea12257af2e7cd8643c0182cf44b7d6a
+    - path: configs/paper/tasks/rna/mcrae_t1_ribozyme.yaml
+      sha256: d93cba41ed76ce6d16297bdb568426e6927e4c6de46214fb2249f5b5185d38c7
+    - path: configs/paper/tasks/rna/nelfe_aptamer.yaml
+      sha256: 2af68cc278de9c7e36addd8124b58f008fcb502a5202bff378dcee73ea3431e1
+    - path: configs/paper/tasks/rna/osa_twister_ribozyme.yaml
+      sha256: fc3b38f8736f135f005318ae8957f255cb50b7ea0dffab4d81bab8b9d514d973
+    - path: configs/paper/tasks/rna/peri_ribozyme.yaml
+      sha256: dd3eb674fb6ba7ae18776251de715c25b03fbe4b60ab0993cf7dde89472bd00a
+    - path: configs/paper/tasks/rna/pistol_aptazyme.yaml
+      sha256: 57c37f66e2f0b497ea00375e9b5e554e7ba80621ce3a6253fd5a200048f6e441
+    - path: configs/paper/tasks/rna/soo_ribozyme.yaml
+      sha256: d2be553fa1446e1ce1579d797275f502692c05c192591cf2bf79ec53293d7a7f
+    - path: configs/paper/tasks/rna/sup4_trna_tyr.yaml
+      sha256: 0d7c5a80f9f30bf209624fbba3fb01e2e3a15396d970d0911041449a5549badf
+    - path: configs/paper/tasks/rna/trna_arg.yaml
+      sha256: b42629179931986bd776bdd2fe226e0876e524c823f730c3d14fc19f50dfcab9
+    - path: configs/paper/tasks/rna/twister_ribozyme.yaml
+      sha256: ed2a7614c8b0df56191c3b5124b5d67f620af5769d408abbf3f285ea8bfd96ef
+    - path: configs/paper/tasks/rna/zhang_line1_full_ribozyme.yaml
+      sha256: ac1dd83bd99defc9abcf17e1b4a9a8ac5cf95226565c349f78862900f9e3fc32
+    - path: configs/paper/tasks/rna/zhang_line1_mini_ribozyme.yaml
+      sha256: 6921c19b5945d55af33a8f5b30994e57f8793f0a4eb950cffb72fa4030ccef22
+    - path: configs/paper/tasks/rna/zhang_or4k15_ribozyme.yaml
+      sha256: 7667ac3b3c0e715513b7e9fe6d3fe248dee5ffa568fc2099f0d478d5eb8b4e05
+    - path: configs/production/saprot_structures.yaml
+      sha256: ec82e9beed17390e93f1fba6f2dcd6e2e755fb980015f5d04591eba6fa21aa88
+    - path: manifests/feature_assets.csv
+      sha256: d61335747de11f2ed4e4ff7733677c51633cc4df986f5d773e0391e04f3a6631
+    - path: manifests/saprot_structure_assets.csv
+      sha256: fbeeb2a8068cc3dcc06e6f679441da781efbf164c5010571008bbf5ab7405db1
+    - path: scripts/prefetch_paper_models.py
+      sha256: 53c06c48db0f6ac0f37ce875cb67b521a79e51366cf768ca98a6904b217c4fd6
+    - path: scripts/produce_paper_parquets.py
+      sha256: be1f2d7f6060af427c2e3e73e1580ba10ba60713ce87c8f5064dce7a1f9c02bf
+    - path: src/sciopt/parquet_backends.py
+      sha256: 60270295baa4feb791dd5d706e8c5e02ff28abb5ddb06a0320e73e29ed3b303d
+    - path: src/sciopt/parquet_production.py
+      sha256: 243e59b087659819055231fde47e5f147bd556446bbf90aae683d884f5cb29c5
+  fmbo_batch:
+    sha256: cec8755c00a50ad8729290e76585e62b4308f9342754e0813b5fe98a3994d879
+    file_count: 80
+    files:
+    - path: configs/paper/cohort.yaml
+      sha256: e12fadf834387afb082d0207e50a802c4455cff66594fd060b18d83a55cad689
+    - path: configs/paper/method_contract.yaml
+      sha256: 65eeb5f67c9a76d8de02bd6add23a2a3e775c1333861ed2b47df80ba836ee815
+    - path: configs/paper/methods/gp_logei.yaml
+      sha256: 3c1754715040d85dc76291de2f2a0e810db5a54547f775552ace961895a3e8a6
+    - path: configs/paper/methods/linear_greedy.yaml
+      sha256: 6f7d57080516c8a0d51460661d90da8cb268786a1e600fd7bb8c0d8587994dad
+    - path: configs/paper/methods/mlp_ensemble.yaml
+      sha256: ba8dfc33f70e123c21107790bce1facb78c2f4433deac095f22983cfe82c2c51
+    - path: configs/paper/methods/mlp_greedy.yaml
+      sha256: 60c66d216aa15337f5fdfb7a71b95e72a8c0f02148d0b6861334ceb00e9c1640
+    - path: configs/paper/methods/random.yaml
+      sha256: 0eb7f010de40e60adaec6ad2ab0218884e69cd4ad8e78800b401a68ff09639f9
+    - path: configs/paper/methods/rf_greedy.yaml
+      sha256: 739fa9894bcf6d011e1157ed9283e0245412202108088da3be70a36871b0e0f5
+    - path: configs/paper/methods/rf_logei.yaml
+      sha256: 2803f7c379df22eac30fc0ec4a5571a1205a119ede90b79dd051945ce32ac279
+    - path: configs/paper/methods/vbll.yaml
+      sha256: 24a2a92584a209de5a467afd674e4c14a64bf5f58fe73f64e1ea6eb399e19bbe
+    - path: configs/paper/methods/zero_shot.yaml
+      sha256: 640d2e7ac3a25626dc0ccc31864523f6a248ddf570682949ab934ac08133c160
+    - path: configs/paper/parquet_production.yaml
+      sha256: a7895cd0efdeb614d92320c223c4e6ff535e45bccf25cc5387da363e16cd757a
+    - path: configs/paper/tasks/chemistry/d3r_dopamine.yaml
+      sha256: 54a38503741d200ddcd11333281229ff7041d2b073a24f1f08db13751bbb9b81
+    - path: configs/paper/tasks/chemistry/delta_opioid.yaml
+      sha256: 259cca1b6669956ea01630ad462241908e5d5b8be0f1b4fe124825427f4d4a50
+    - path: configs/paper/tasks/chemistry/enamine10k.yaml
+      sha256: 5b5fb640031291a90ad0237d3ad51115faa9eaf845dd8b5a349f972443134a36
+    - path: configs/paper/tasks/chemistry/f2_thrombin.yaml
+      sha256: 0b57d057daf17c2991acd42612e897e6d8ed075d44601469b65a82bf76e2564a
+    - path: configs/paper/tasks/chemistry/fx_factor_x.yaml
+      sha256: cb1336865eaea839b0cc733adbcd36febc13d91a6f12f308cb52eb7713b01c1d
+    - path: configs/paper/tasks/chemistry/hrh3_histamine.yaml
+      sha256: 494a1c7674e8e55c9d206bf963b1c38557ce9fcec2cd8fb845243ec607355665
+    - path: configs/paper/tasks/chemistry/kappa_opioid.yaml
+      sha256: 56cff5cb7fe161377b0337db57e800de2560c0daf5906310b5c692687f4741ba
+    - path: configs/paper/tasks/chemistry/laser_multi10k.yaml
+      sha256: d86a229984dbd6a61cc05a28604ef5814fd2aae4cf5fa82488f8ce6b237dafb4
+    - path: configs/paper/tasks/chemistry/mor_mu_opioid.yaml
+      sha256: 4c5a3c3145d2732ac32e8a7d718c8db66960f347763c2ba0578be05dfab6de56
+    - path: configs/paper/tasks/chemistry/photovoltaics_pce10k.yaml
+      sha256: d39913883e2258378b4fead746e82f85cd6e05d390f7c045992cebc5a4a5b3d7
+    - path: configs/paper/tasks/chemistry/pparg.yaml
+      sha256: 4d9d0ce5d506b15a5256a14dbfaafbd673f31949951f645aaee9eee81592def1
+    - path: configs/paper/tasks/chemistry/serotonin_5ht1a.yaml
+      sha256: 16da70c5ac02649db988d1f1f6bea6d0a3b4449e67d3956162f20ead59486b67
+    - path: configs/paper/tasks/dna/barbadilla_hepg2.yaml
+      sha256: 8608206542815fe7f857311b29570ade33e06a257e96f145589515e45aa82460
+    - path: configs/paper/tasks/dna/barbadilla_hepg2_nutlin3a_lfc.yaml
+      sha256: 1c4662df99ade304f4e04ff920cd50a349d7951f10c605ab917a99799b225c17
+    - path: configs/paper/tasks/dna/barbadilla_k562.yaml
+      sha256: 4abf49006e4b0bb2ec7a7d202b70a50f1648d91b495f71eae880bf386cba84c5
+    - path: configs/paper/tasks/dna/barbadilla_k562_heatshock_lfc.yaml
+      sha256: 204a5d04fdd6fa1b8e530521f10a381a5daae8de719065a118b95da2d42d7eab
+    - path: configs/paper/tasks/dna/barbadilla_k562_pma_lfc.yaml
+      sha256: 790b912422b93682f957049683bf1d91f7cb103ff561db1167aca22f427ce82f
+    - path: configs/paper/tasks/dna/deepstarr_dev.yaml
+      sha256: f7ce8db17e0639713613bae428a6cd770cebb76cdea51b923191e97e3ab750de
+    - path: configs/paper/tasks/dna/deepstarr_hk.yaml
+      sha256: 8738b3359e668ad6b7d803b6512f326e97468576cff1040c9dfb10d19df09918
+    - path: configs/paper/tasks/dna/dream.yaml
+      sha256: fd05c7a86f8f869e6f9ffd17430d74df77b1834853cd75f3ff62232a94a490aa
+    - path: configs/paper/tasks/dna/gosai_hepg2.yaml
+      sha256: 24f063d56f0fcfbacfc33d16a233c1a483339766fd057a71f973af2909d026d8
+    - path: configs/paper/tasks/dna/gosai_k562.yaml
+      sha256: 7672d949918c4cd56fbf59fe7026e10424a6494d54161207ff67924db8f35796
+    - path: configs/paper/tasks/dna/gosai_sknsh.yaml
+      sha256: e628ea15bb0daa488c46e7134ca76a88021795c36f3c40ab1f1f86b2963de8f6
+    - path: configs/paper/tasks/protein/aav.yaml
+      sha256: 386e5f6c27080c3b085f317b33d9e041a6343fbee8cef178f7a035d99836ed4d
+    - path: configs/paper/tasks/protein/alpha_amylase.yaml
+      sha256: 2313028ed1ac1f55b57eb56c0a3bbf9eaf4e5ba7ebc9d3b0d434566375ad4d51
+    - path: configs/paper/tasks/protein/brenan.yaml
+      sha256: 1d7194370aa097bb21c9f6b4a90068a625bb225502a9b882d7e8737ae24d215b
+    - path: configs/paper/tasks/protein/cas12f.yaml
+      sha256: 83ba6ad349271cd752c5e3b1ec1a34da051fcffa558b651cc1c0748bb5b09d88
+    - path: configs/paper/tasks/protein/doud.yaml
+      sha256: 4830daf95bd0c688b5470c9c700ca9faf6229a84754e84f98edae7d8f4001f38
+    - path: configs/paper/tasks/protein/gb1.yaml
+      sha256: 550dbe43725f8bed308f1d81569779eaf61e79641532c387149d6e2558f1cc00
+    - path: configs/paper/tasks/protein/giacomelli.yaml
+      sha256: 30404f4bb4126c9bece38bd64439ee0c93135351aec6bce3d0a374a404134ccb
+    - path: configs/paper/tasks/protein/haddox.yaml
+      sha256: 7f7310926d681d83dd276a406b0b0b2b6f442cccf2197de728608959ae538668
+    - path: configs/paper/tasks/protein/hydro.yaml
+      sha256: 5ca7bde8209f87c6a519f0dd07ca5b30245a12662d76cb9cf56617ddda3afb6b
+    - path: configs/paper/tasks/protein/ired.yaml
+      sha256: 2f204241e655a6a6ccb2f20257f2c9dc24e2092650d0d96f2e4c21433f939913
+    - path: configs/paper/tasks/protein/jones.yaml
+      sha256: 5015fd44853cd9b85dcd9b7559f3f6fa0acdad84abc58468df787543e5882377
+    - path: configs/paper/tasks/protein/lee.yaml
+      sha256: 0fab230e2c943d68b8db9aabbb1aa7f18fd40b110aae987a64ef324bd0d8dce9
+    - path: configs/paper/tasks/protein/meltome_human.yaml
+      sha256: 547f3fa566c4087b5c59b4ad411c852b74f7c5165da307f5cd40176dbe68c5f9
+    - path: configs/paper/tasks/protein/meltome_mixed.yaml
+      sha256: 865149c9ac78f51afcccc3cdcb42bfeb3a6a6100b030cbbafd66fa0033478e85
+    - path: configs/paper/tasks/protein/phoq.yaml
+      sha256: 543c5fbc3f9b94f9d4d65a286559c4b11fb8d2058a9823114ebd472372ad11eb
+    - path: configs/paper/tasks/protein/stiffler.yaml
+      sha256: 4de245468eab3865e75bcf7a221de564ad0cbbcbcd625b770e0153acb59ec3a3
+    - path: configs/paper/tasks/protein/trpb_4site.yaml
+      sha256: 698af942b375b686314ccc00cd2e274a24bed209a1065e8e368670bd45871f84
+    - path: configs/paper/tasks/protein/zikv_E.yaml
+      sha256: 47981a73f83d2ff3c908f1a0e9f204e04254b372c958d1e694712af3275bd067
+    - path: configs/paper/tasks/rna/andreasson_ribozyme.yaml
+      sha256: ecacafcc87cbfcf53749b2e5550f96ce88a68072b01d885ad134a6fabbb0bdea
+    - path: configs/paper/tasks/rna/cpeb3_ribozyme.yaml
+      sha256: ea4fa30ea8eab18a4a44cf0a3f3bbc3ade42edad4bc591e3ceba8c037b2698a9
+    - path: configs/paper/tasks/rna/domingo_trna.yaml
+      sha256: d4f207286b4b40a669ad491f41c65949f6ebfd6a1746a171732077a81b923be0
+    - path: configs/paper/tasks/rna/hairpin_ribozyme.yaml
+      sha256: 0bba34fb9b0b3590e28b076891abb16390d22fb8d44747ad83764f21e37f5938
+    - path: configs/paper/tasks/rna/hammerhead_ribozyme.yaml
+      sha256: 1ff51e1675556c55cc51580e2540a70539772e322656ee930586e33fea910a24
+    - path: configs/paper/tasks/rna/hdv_ribozyme.yaml
+      sha256: ce69a0d2c7136d7cb4b0a418328bb74e45e579ac6eea4d1b88a7f50ee8d952ed
+    - path: configs/paper/tasks/rna/ke_mrna.yaml
+      sha256: c8beeca44bd8cf041a47b4a4db3a3e4de91a3a7e10cf0496bd39cb846bc4a275
+    - path: configs/paper/tasks/rna/mcrae_5tu_ribozyme.yaml
+      sha256: 0da9096758d8c8482d59bc70022de94cea12257af2e7cd8643c0182cf44b7d6a
+    - path: configs/paper/tasks/rna/mcrae_t1_ribozyme.yaml
+      sha256: d93cba41ed76ce6d16297bdb568426e6927e4c6de46214fb2249f5b5185d38c7
+    - path: configs/paper/tasks/rna/nelfe_aptamer.yaml
+      sha256: 2af68cc278de9c7e36addd8124b58f008fcb502a5202bff378dcee73ea3431e1
+    - path: configs/paper/tasks/rna/osa_twister_ribozyme.yaml
+      sha256: fc3b38f8736f135f005318ae8957f255cb50b7ea0dffab4d81bab8b9d514d973
+    - path: configs/paper/tasks/rna/peri_ribozyme.yaml
+      sha256: dd3eb674fb6ba7ae18776251de715c25b03fbe4b60ab0993cf7dde89472bd00a
+    - path: configs/paper/tasks/rna/pistol_aptazyme.yaml
+      sha256: 57c37f66e2f0b497ea00375e9b5e554e7ba80621ce3a6253fd5a200048f6e441
+    - path: configs/paper/tasks/rna/soo_ribozyme.yaml
+      sha256: d2be553fa1446e1ce1579d797275f502692c05c192591cf2bf79ec53293d7a7f
+    - path: configs/paper/tasks/rna/sup4_trna_tyr.yaml
+      sha256: 0d7c5a80f9f30bf209624fbba3fb01e2e3a15396d970d0911041449a5549badf
+    - path: configs/paper/tasks/rna/trna_arg.yaml
+      sha256: b42629179931986bd776bdd2fe226e0876e524c823f730c3d14fc19f50dfcab9
+    - path: configs/paper/tasks/rna/twister_ribozyme.yaml
+      sha256: ed2a7614c8b0df56191c3b5124b5d67f620af5769d408abbf3f285ea8bfd96ef
+    - path: configs/paper/tasks/rna/zhang_line1_full_ribozyme.yaml
+      sha256: ac1dd83bd99defc9abcf17e1b4a9a8ac5cf95226565c349f78862900f9e3fc32
+    - path: configs/paper/tasks/rna/zhang_line1_mini_ribozyme.yaml
+      sha256: 6921c19b5945d55af33a8f5b30994e57f8793f0a4eb950cffb72fa4030ccef22
+    - path: configs/paper/tasks/rna/zhang_or4k15_ribozyme.yaml
+      sha256: 7667ac3b3c0e715513b7e9fe6d3fe248dee5ffa568fc2099f0d478d5eb8b4e05
+    - path: configs/production/saprot_structures.yaml
+      sha256: ec82e9beed17390e93f1fba6f2dcd6e2e755fb980015f5d04591eba6fa21aa88
+    - path: manifests/feature_assets.csv
+      sha256: d61335747de11f2ed4e4ff7733677c51633cc4df986f5d773e0391e04f3a6631
+    - path: manifests/saprot_structure_assets.csv
+      sha256: fbeeb2a8068cc3dcc06e6f679441da781efbf164c5010571008bbf5ab7405db1
+    - path: scripts/prefetch_paper_models.py
+      sha256: 53c06c48db0f6ac0f37ce875cb67b521a79e51366cf768ca98a6904b217c4fd6
+    - path: scripts/produce_paper_parquets.py
+      sha256: be1f2d7f6060af427c2e3e73e1580ba10ba60713ce87c8f5064dce7a1f9c02bf
+    - path: src/sciopt/parquet_backends.py
+      sha256: 60270295baa4feb791dd5d706e8c5e02ff28abb5ddb06a0320e73e29ed3b303d
+    - path: src/sciopt/parquet_production.py
+      sha256: 243e59b087659819055231fde47e5f147bd556446bbf90aae683d884f5cb29c5
+  fmbo_alternative_backbone:
+    sha256: cec8755c00a50ad8729290e76585e62b4308f9342754e0813b5fe98a3994d879
+    file_count: 80
+    files:
+    - path: configs/paper/cohort.yaml
+      sha256: e12fadf834387afb082d0207e50a802c4455cff66594fd060b18d83a55cad689
+    - path: configs/paper/method_contract.yaml
+      sha256: 65eeb5f67c9a76d8de02bd6add23a2a3e775c1333861ed2b47df80ba836ee815
+    - path: configs/paper/methods/gp_logei.yaml
+      sha256: 3c1754715040d85dc76291de2f2a0e810db5a54547f775552ace961895a3e8a6
+    - path: configs/paper/methods/linear_greedy.yaml
+      sha256: 6f7d57080516c8a0d51460661d90da8cb268786a1e600fd7bb8c0d8587994dad
+    - path: configs/paper/methods/mlp_ensemble.yaml
+      sha256: ba8dfc33f70e123c21107790bce1facb78c2f4433deac095f22983cfe82c2c51
+    - path: configs/paper/methods/mlp_greedy.yaml
+      sha256: 60c66d216aa15337f5fdfb7a71b95e72a8c0f02148d0b6861334ceb00e9c1640
+    - path: configs/paper/methods/random.yaml
+      sha256: 0eb7f010de40e60adaec6ad2ab0218884e69cd4ad8e78800b401a68ff09639f9
+    - path: configs/paper/methods/rf_greedy.yaml
+      sha256: 739fa9894bcf6d011e1157ed9283e0245412202108088da3be70a36871b0e0f5
+    - path: configs/paper/methods/rf_logei.yaml
+      sha256: 2803f7c379df22eac30fc0ec4a5571a1205a119ede90b79dd051945ce32ac279
+    - path: configs/paper/methods/vbll.yaml
+      sha256: 24a2a92584a209de5a467afd674e4c14a64bf5f58fe73f64e1ea6eb399e19bbe
+    - path: configs/paper/methods/zero_shot.yaml
+      sha256: 640d2e7ac3a25626dc0ccc31864523f6a248ddf570682949ab934ac08133c160
+    - path: configs/paper/parquet_production.yaml
+      sha256: a7895cd0efdeb614d92320c223c4e6ff535e45bccf25cc5387da363e16cd757a
+    - path: configs/paper/tasks/chemistry/d3r_dopamine.yaml
+      sha256: 54a38503741d200ddcd11333281229ff7041d2b073a24f1f08db13751bbb9b81
+    - path: configs/paper/tasks/chemistry/delta_opioid.yaml
+      sha256: 259cca1b6669956ea01630ad462241908e5d5b8be0f1b4fe124825427f4d4a50
+    - path: configs/paper/tasks/chemistry/enamine10k.yaml
+      sha256: 5b5fb640031291a90ad0237d3ad51115faa9eaf845dd8b5a349f972443134a36
+    - path: configs/paper/tasks/chemistry/f2_thrombin.yaml
+      sha256: 0b57d057daf17c2991acd42612e897e6d8ed075d44601469b65a82bf76e2564a
+    - path: configs/paper/tasks/chemistry/fx_factor_x.yaml
+      sha256: cb1336865eaea839b0cc733adbcd36febc13d91a6f12f308cb52eb7713b01c1d
+    - path: configs/paper/tasks/chemistry/hrh3_histamine.yaml
+      sha256: 494a1c7674e8e55c9d206bf963b1c38557ce9fcec2cd8fb845243ec607355665
+    - path: configs/paper/tasks/chemistry/kappa_opioid.yaml
+      sha256: 56cff5cb7fe161377b0337db57e800de2560c0daf5906310b5c692687f4741ba
+    - path: configs/paper/tasks/chemistry/laser_multi10k.yaml
+      sha256: d86a229984dbd6a61cc05a28604ef5814fd2aae4cf5fa82488f8ce6b237dafb4
+    - path: configs/paper/tasks/chemistry/mor_mu_opioid.yaml
+      sha256: 4c5a3c3145d2732ac32e8a7d718c8db66960f347763c2ba0578be05dfab6de56
+    - path: configs/paper/tasks/chemistry/photovoltaics_pce10k.yaml
+      sha256: d39913883e2258378b4fead746e82f85cd6e05d390f7c045992cebc5a4a5b3d7
+    - path: configs/paper/tasks/chemistry/pparg.yaml
+      sha256: 4d9d0ce5d506b15a5256a14dbfaafbd673f31949951f645aaee9eee81592def1
+    - path: configs/paper/tasks/chemistry/serotonin_5ht1a.yaml
+      sha256: 16da70c5ac02649db988d1f1f6bea6d0a3b4449e67d3956162f20ead59486b67
+    - path: configs/paper/tasks/dna/barbadilla_hepg2.yaml
+      sha256: 8608206542815fe7f857311b29570ade33e06a257e96f145589515e45aa82460
+    - path: configs/paper/tasks/dna/barbadilla_hepg2_nutlin3a_lfc.yaml
+      sha256: 1c4662df99ade304f4e04ff920cd50a349d7951f10c605ab917a99799b225c17
+    - path: configs/paper/tasks/dna/barbadilla_k562.yaml
+      sha256: 4abf49006e4b0bb2ec7a7d202b70a50f1648d91b495f71eae880bf386cba84c5
+    - path: configs/paper/tasks/dna/barbadilla_k562_heatshock_lfc.yaml
+      sha256: 204a5d04fdd6fa1b8e530521f10a381a5daae8de719065a118b95da2d42d7eab
+    - path: configs/paper/tasks/dna/barbadilla_k562_pma_lfc.yaml
+      sha256: 790b912422b93682f957049683bf1d91f7cb103ff561db1167aca22f427ce82f
+    - path: configs/paper/tasks/dna/deepstarr_dev.yaml
+      sha256: f7ce8db17e0639713613bae428a6cd770cebb76cdea51b923191e97e3ab750de
+    - path: configs/paper/tasks/dna/deepstarr_hk.yaml
+      sha256: 8738b3359e668ad6b7d803b6512f326e97468576cff1040c9dfb10d19df09918
+    - path: configs/paper/tasks/dna/dream.yaml
+      sha256: fd05c7a86f8f869e6f9ffd17430d74df77b1834853cd75f3ff62232a94a490aa
+    - path: configs/paper/tasks/dna/gosai_hepg2.yaml
+      sha256: 24f063d56f0fcfbacfc33d16a233c1a483339766fd057a71f973af2909d026d8
+    - path: configs/paper/tasks/dna/gosai_k562.yaml
+      sha256: 7672d949918c4cd56fbf59fe7026e10424a6494d54161207ff67924db8f35796
+    - path: configs/paper/tasks/dna/gosai_sknsh.yaml
+      sha256: e628ea15bb0daa488c46e7134ca76a88021795c36f3c40ab1f1f86b2963de8f6
+    - path: configs/paper/tasks/protein/aav.yaml
+      sha256: 386e5f6c27080c3b085f317b33d9e041a6343fbee8cef178f7a035d99836ed4d
+    - path: configs/paper/tasks/protein/alpha_amylase.yaml
+      sha256: 2313028ed1ac1f55b57eb56c0a3bbf9eaf4e5ba7ebc9d3b0d434566375ad4d51
+    - path: configs/paper/tasks/protein/brenan.yaml
+      sha256: 1d7194370aa097bb21c9f6b4a90068a625bb225502a9b882d7e8737ae24d215b
+    - path: configs/paper/tasks/protein/cas12f.yaml
+      sha256: 83ba6ad349271cd752c5e3b1ec1a34da051fcffa558b651cc1c0748bb5b09d88
+    - path: configs/paper/tasks/protein/doud.yaml
+      sha256: 4830daf95bd0c688b5470c9c700ca9faf6229a84754e84f98edae7d8f4001f38
+    - path: configs/paper/tasks/protein/gb1.yaml
+      sha256: 550dbe43725f8bed308f1d81569779eaf61e79641532c387149d6e2558f1cc00
+    - path: configs/paper/tasks/protein/giacomelli.yaml
+      sha256: 30404f4bb4126c9bece38bd64439ee0c93135351aec6bce3d0a374a404134ccb
+    - path: configs/paper/tasks/protein/haddox.yaml
+      sha256: 7f7310926d681d83dd276a406b0b0b2b6f442cccf2197de728608959ae538668
+    - path: configs/paper/tasks/protein/hydro.yaml
+      sha256: 5ca7bde8209f87c6a519f0dd07ca5b30245a12662d76cb9cf56617ddda3afb6b
+    - path: configs/paper/tasks/protein/ired.yaml
+      sha256: 2f204241e655a6a6ccb2f20257f2c9dc24e2092650d0d96f2e4c21433f939913
+    - path: configs/paper/tasks/protein/jones.yaml
+      sha256: 5015fd44853cd9b85dcd9b7559f3f6fa0acdad84abc58468df787543e5882377
+    - path: configs/paper/tasks/protein/lee.yaml
+      sha256: 0fab230e2c943d68b8db9aabbb1aa7f18fd40b110aae987a64ef324bd0d8dce9
+    - path: configs/paper/tasks/protein/meltome_human.yaml
+      sha256: 547f3fa566c4087b5c59b4ad411c852b74f7c5165da307f5cd40176dbe68c5f9
+    - path: configs/paper/tasks/protein/meltome_mixed.yaml
+      sha256: 865149c9ac78f51afcccc3cdcb42bfeb3a6a6100b030cbbafd66fa0033478e85
+    - path: configs/paper/tasks/protein/phoq.yaml
+      sha256: 543c5fbc3f9b94f9d4d65a286559c4b11fb8d2058a9823114ebd472372ad11eb
+    - path: configs/paper/tasks/protein/stiffler.yaml
+      sha256: 4de245468eab3865e75bcf7a221de564ad0cbbcbcd625b770e0153acb59ec3a3
+    - path: configs/paper/tasks/protein/trpb_4site.yaml
+      sha256: 698af942b375b686314ccc00cd2e274a24bed209a1065e8e368670bd45871f84
+    - path: configs/paper/tasks/protein/zikv_E.yaml
+      sha256: 47981a73f83d2ff3c908f1a0e9f204e04254b372c958d1e694712af3275bd067
+    - path: configs/paper/tasks/rna/andreasson_ribozyme.yaml
+      sha256: ecacafcc87cbfcf53749b2e5550f96ce88a68072b01d885ad134a6fabbb0bdea
+    - path: configs/paper/tasks/rna/cpeb3_ribozyme.yaml
+      sha256: ea4fa30ea8eab18a4a44cf0a3f3bbc3ade42edad4bc591e3ceba8c037b2698a9
+    - path: configs/paper/tasks/rna/domingo_trna.yaml
+      sha256: d4f207286b4b40a669ad491f41c65949f6ebfd6a1746a171732077a81b923be0
+    - path: configs/paper/tasks/rna/hairpin_ribozyme.yaml
+      sha256: 0bba34fb9b0b3590e28b076891abb16390d22fb8d44747ad83764f21e37f5938
+    - path: configs/paper/tasks/rna/hammerhead_ribozyme.yaml
+      sha256: 1ff51e1675556c55cc51580e2540a70539772e322656ee930586e33fea910a24
+    - path: configs/paper/tasks/rna/hdv_ribozyme.yaml
+      sha256: ce69a0d2c7136d7cb4b0a418328bb74e45e579ac6eea4d1b88a7f50ee8d952ed
+    - path: configs/paper/tasks/rna/ke_mrna.yaml
+      sha256: c8beeca44bd8cf041a47b4a4db3a3e4de91a3a7e10cf0496bd39cb846bc4a275
+    - path: configs/paper/tasks/rna/mcrae_5tu_ribozyme.yaml
+      sha256: 0da9096758d8c8482d59bc70022de94cea12257af2e7cd8643c0182cf44b7d6a
+    - path: configs/paper/tasks/rna/mcrae_t1_ribozyme.yaml
+      sha256: d93cba41ed76ce6d16297bdb568426e6927e4c6de46214fb2249f5b5185d38c7
+    - path: configs/paper/tasks/rna/nelfe_aptamer.yaml
+      sha256: 2af68cc278de9c7e36addd8124b58f008fcb502a5202bff378dcee73ea3431e1
+    - path: configs/paper/tasks/rna/osa_twister_ribozyme.yaml
+      sha256: fc3b38f8736f135f005318ae8957f255cb50b7ea0dffab4d81bab8b9d514d973
+    - path: configs/paper/tasks/rna/peri_ribozyme.yaml
+      sha256: dd3eb674fb6ba7ae18776251de715c25b03fbe4b60ab0993cf7dde89472bd00a
+    - path: configs/paper/tasks/rna/pistol_aptazyme.yaml
+      sha256: 57c37f66e2f0b497ea00375e9b5e554e7ba80621ce3a6253fd5a200048f6e441
+    - path: configs/paper/tasks/rna/soo_ribozyme.yaml
+      sha256: d2be553fa1446e1ce1579d797275f502692c05c192591cf2bf79ec53293d7a7f
+    - path: configs/paper/tasks/rna/sup4_trna_tyr.yaml
+      sha256: 0d7c5a80f9f30bf209624fbba3fb01e2e3a15396d970d0911041449a5549badf
+    - path: configs/paper/tasks/rna/trna_arg.yaml
+      sha256: b42629179931986bd776bdd2fe226e0876e524c823f730c3d14fc19f50dfcab9
+    - path: configs/paper/tasks/rna/twister_ribozyme.yaml
+      sha256: ed2a7614c8b0df56191c3b5124b5d67f620af5769d408abbf3f285ea8bfd96ef
+    - path: configs/paper/tasks/rna/zhang_line1_full_ribozyme.yaml
+      sha256: ac1dd83bd99defc9abcf17e1b4a9a8ac5cf95226565c349f78862900f9e3fc32
+    - path: configs/paper/tasks/rna/zhang_line1_mini_ribozyme.yaml
+      sha256: 6921c19b5945d55af33a8f5b30994e57f8793f0a4eb950cffb72fa4030ccef22
+    - path: configs/paper/tasks/rna/zhang_or4k15_ribozyme.yaml
+      sha256: 7667ac3b3c0e715513b7e9fe6d3fe248dee5ffa568fc2099f0d478d5eb8b4e05
+    - path: configs/production/saprot_structures.yaml
+      sha256: ec82e9beed17390e93f1fba6f2dcd6e2e755fb980015f5d04591eba6fa21aa88
+    - path: manifests/feature_assets.csv
+      sha256: d61335747de11f2ed4e4ff7733677c51633cc4df986f5d773e0391e04f3a6631
+    - path: manifests/saprot_structure_assets.csv
+      sha256: fbeeb2a8068cc3dcc06e6f679441da781efbf164c5010571008bbf5ab7405db1
+    - path: scripts/prefetch_paper_models.py
+      sha256: 53c06c48db0f6ac0f37ce875cb67b521a79e51366cf768ca98a6904b217c4fd6
+    - path: scripts/produce_paper_parquets.py
+      sha256: be1f2d7f6060af427c2e3e73e1580ba10ba60713ce87c8f5064dce7a1f9c02bf
+    - path: src/sciopt/parquet_backends.py
+      sha256: 60270295baa4feb791dd5d706e8c5e02ff28abb5ddb06a0320e73e29ed3b303d
+    - path: src/sciopt/parquet_production.py
+      sha256: 243e59b087659819055231fde47e5f147bd556446bbf90aae683d884f5cb29c5
+  llm_v2:
+    sha256: 439f168f3834854e6d0fee2343257ba7270e8f96f25fd385167159ddd18061f7
+    file_count: 83
+    files:
+    - path: configs/experiments/llm_v2/tasks/chemistry/d3r_dopamine.yaml
+      sha256: 08c87e861c422f9f95a373f844756cb24756b69b05103f899e08442fe2f11bc1
+    - path: configs/experiments/llm_v2/tasks/chemistry/delta_opioid.yaml
+      sha256: 58d819b0e8a283898d462cb15135c33154cae2a5d7f9614a9b3418cc8821b897
+    - path: configs/experiments/llm_v2/tasks/chemistry/enamine10k.yaml
+      sha256: 3e87a50b495fe0493390c2759d90608a674de269f539d3872afb0fbf19d50435
+    - path: configs/experiments/llm_v2/tasks/chemistry/f2_thrombin.yaml
+      sha256: 3cd6bec6390348df75c5be2e5bcce6dbbdc112004eb7183e323138789f81be0e
+    - path: configs/experiments/llm_v2/tasks/chemistry/fx_factor_x.yaml
+      sha256: 786b62cd09b4b78ed052ea6e915c687287d7129137995aedb8fb6507314b1efb
+    - path: configs/experiments/llm_v2/tasks/chemistry/hrh3_histamine.yaml
+      sha256: 6a439bb140815000e6e4a1b1c25104435a82c9578fdfb707edd82f8f32b46354
+    - path: configs/experiments/llm_v2/tasks/chemistry/kappa_opioid.yaml
+      sha256: 757f8ad00437220311a173f60ed7ffb1cd27e3bb01e72b3cd9a1b56aeb17b33a
+    - path: configs/experiments/llm_v2/tasks/chemistry/laser_multi10k.yaml
+      sha256: 8779d37880073bf5c5a55e7350632350e23d085acbe00c54f9900e536054b6e3
+    - path: configs/experiments/llm_v2/tasks/chemistry/mor_mu_opioid.yaml
+      sha256: bf1dc78163e355fbc97367cf430286f16b4f68de3df2e485d731d5493d345a84
+    - path: configs/experiments/llm_v2/tasks/chemistry/photovoltaics_pce10k.yaml
+      sha256: 67906572cf86aed5f768d79e5135d7b5600ddf344db9fdd353448390ed106c54
+    - path: configs/experiments/llm_v2/tasks/chemistry/pparg.yaml
+      sha256: 7e323d261d1d88e26dbc05fe70936ac645f62ae7257871965eb26ec34a6e7f3e
+    - path: configs/experiments/llm_v2/tasks/chemistry/serotonin_5ht1a.yaml
+      sha256: 2884c81c4270ca2e37a05b74b68591227cf5f724abfb2bb6dd9aebc309402d14
+    - path: configs/experiments/llm_v2/tasks/dna/dream.yaml
+      sha256: 03cb525905e81ded789d72f1c733003c599c294cc3e30c3fefb9447cf178e2bd
+    - path: configs/experiments/llm_v2/tasks/dna/gosai_hepg2.yaml
+      sha256: 33288ffda7359eb996a9ffc9b14856172e6d5f5950f1065f6bee6198e6d1e413
+    - path: configs/experiments/llm_v2/tasks/dna/gosai_k562.yaml
+      sha256: 255141dd05b6ef777ce47bf315f52daa96909b0914a0c05e8b0b1e64aee4d082
+    - path: configs/experiments/llm_v2/tasks/dna/gosai_sknsh.yaml
+      sha256: f7dbefa5b25512d5126b32fc079a5c4056fc29ee7ff75a162105d3cdaba6274b
+    - path: configs/experiments/llm_v2/tasks/protein/alpha_amylase.yaml
+      sha256: aa9c1987a63362eea9ac4381da34d20fba4b176642c8ccc78c0f9b44118ed0de
+    - path: configs/experiments/llm_v2/tasks/protein/brenan.yaml
+      sha256: c85fe913bf55928ab69c14b74c434a11f50390c908bfdd2b4fc74b19dd1e1574
+    - path: configs/experiments/llm_v2/tasks/protein/cas12f.yaml
+      sha256: d3d6ce731d26a6960ff41149fe2270b4585448264164c326e6aef952d9fb0bd0
+    - path: configs/experiments/llm_v2/tasks/protein/doud.yaml
+      sha256: 93977acd82b07f8ad6e0acf54a372e35aa9b69241e75ee78368a940c482eaec7
+    - path: configs/experiments/llm_v2/tasks/protein/gb1.yaml
+      sha256: c3543f3aba651e380df556e494154a31690a6c94fc7e81a297a5dd5fc5a9b2a4
+    - path: configs/experiments/llm_v2/tasks/protein/giacomelli.yaml
+      sha256: 807ef352273fff2e8512c443c9999e4bcad8c4c7db6110be8c17fffaf1de3f8b
+    - path: configs/experiments/llm_v2/tasks/protein/haddox.yaml
+      sha256: a00432ffd26c2c41028dd6533532ed0ad6459520fa84ac3f90b55a6fb1e52c1d
+    - path: configs/experiments/llm_v2/tasks/protein/hydro.yaml
+      sha256: ddd1f626f11f456e8d91b701535306b145d647faeaf099a1848e231b804c94c6
+    - path: configs/experiments/llm_v2/tasks/protein/jones.yaml
+      sha256: 713fdde16a10abb967cfad3915689c92caa94fbf9605c077ce674e82e056a1fe
+    - path: configs/experiments/llm_v2/tasks/protein/lee.yaml
+      sha256: afa1bf155bf1c64c9300b9f73525ac74726ff7f8ceb6cb212afee7f0394a938e
+    - path: configs/experiments/llm_v2/tasks/protein/phoq.yaml
+      sha256: 70e704f162f1c4545f37c11a3ad8887d476f47e1b3625c450109e604e66e7f0b
+    - path: configs/experiments/llm_v2/tasks/protein/trpb_4site.yaml
+      sha256: 42a06db0e7591c0b489221ca968685dad9af6743fe63988989398cb69dfe2b69
+    - path: configs/experiments/llm_v2/tasks/protein/zikv_E.yaml
+      sha256: 3f18b7ed099b3bdbfe72ced4690c2fe239ef00d7656d266b806af5b830531981
+    - path: configs/experiments/llm_v2/tasks/rna/andreasson_ribozyme.yaml
+      sha256: 629257e219cd9498a6d1cb6e087044c49d6b7bfe42ae3d2fedd0470d95f62e9c
+    - path: configs/experiments/llm_v2/tasks/rna/cpeb3_ribozyme.yaml
+      sha256: 394a1e1ea7deda2185337b8d7f5d5ef26786fb6759836ef930238dc703ccaa85
+    - path: configs/experiments/llm_v2/tasks/rna/domingo_trna.yaml
+      sha256: e928daaad217b09867ed0de4f115be2a2ddd5ed5dd46ba9718d5d42967eec5ba
+    - path: configs/experiments/llm_v2/tasks/rna/hairpin_ribozyme.yaml
+      sha256: 0244f98e99331b806ead4d689b8bf1d9161e52a072eb2c373d67153be41208ca
+    - path: configs/experiments/llm_v2/tasks/rna/hammerhead_ribozyme.yaml
+      sha256: d6b7fe200d537be81744b1aae66e0ce762dfcb551b5ae9fc23c3b9b06bf7e3b7
+    - path: configs/experiments/llm_v2/tasks/rna/hdv_ribozyme.yaml
+      sha256: 185f1063cf3424265efb17b9235d30ca217b9d86f98755a0be391980c822345d
+    - path: configs/experiments/llm_v2/tasks/rna/ke_mrna.yaml
+      sha256: 4386a1442cf89d0cf7e693fff88a0926cee96647d965fd71a4a55dd673bcd907
+    - path: configs/experiments/llm_v2/tasks/rna/mcrae_5tu_ribozyme.yaml
+      sha256: 05d0b73c1b6f6947955d686bb509d8b27eb155f9a8c03607d1a85576b5d1a331
+    - path: configs/experiments/llm_v2/tasks/rna/mcrae_t1_ribozyme.yaml
+      sha256: 9942d4351f87965384b996fb28896b975623d23721801ceec750f3f0f1a16f10
+    - path: configs/experiments/llm_v2/tasks/rna/nelfe_aptamer.yaml
+      sha256: 331957815ad8104b0a3bd8b35bbe2f6de0416c1e505fc1f216f206d69ca67747
+    - path: configs/experiments/llm_v2/tasks/rna/osa_twister_ribozyme.yaml
+      sha256: cf8ab469f05001f5807bce3e539311ccc7b405aaf6dec601f0ecf237c3ce0e31
+    - path: configs/experiments/llm_v2/tasks/rna/peri_ribozyme.yaml
+      sha256: c77fd77e450dba24921e2fd967dc113bc676c7f11b03cea4dbcd8f79c5224ba1
+    - path: configs/experiments/llm_v2/tasks/rna/pistol_aptazyme.yaml
+      sha256: 04dea5d6bcc2b8527a91be219a44cedb789e955852323169ff49ffb56d6afa74
+    - path: configs/experiments/llm_v2/tasks/rna/soo_ribozyme.yaml
+      sha256: 328d4e617e3c9b0cc7b85f119c0fd73e3bbcaf6f39c1c71c217c3140eeeec6eb
+    - path: configs/experiments/llm_v2/tasks/rna/sup4_trna_tyr.yaml
+      sha256: a80ebe18c06d079122785d40546703d5843ea610c1863f33aa5e664ec4b52617
+    - path: configs/experiments/llm_v2/tasks/rna/trna_arg.yaml
+      sha256: 94132b2a027578bb782ee521bd1348b29499389bc5a1916a5773d9b5fda5d570
+    - path: configs/experiments/llm_v2/tasks/rna/twister_ribozyme.yaml
+      sha256: 2b7a1a9644058c380fab470c751669ae66eca97b5a460047a0318eafda9490ba
+    - path: configs/experiments/llm_v2/tasks/rna/zhang_line1_full_ribozyme.yaml
+      sha256: 3f50e5dc852c0216983b3409a093cf9ff1e040f9008ad40538759913f8bd0924
+    - path: configs/experiments/llm_v2/tasks/rna/zhang_line1_mini_ribozyme.yaml
+      sha256: 4cfd1ca45b32da878bd8f95010d4aa83f94c298cd1b752243bb38d011a4734b7
+    - path: configs/experiments/llm_v2/tasks/rna/zhang_or4k15_ribozyme.yaml
+      sha256: 3564551ef70d59ba4ae54aee99ab70ab291457f75d753bd8325d8394054f7b36
+    - path: configs/production/qwen_vllm.yaml
+      sha256: cd845c2a1c2e2378873b59ec64f0e48f2aa38b0cb85404432a65e9a2920ee122
+    - path: datasets/subsamples/andreasson_ribozyme_4433.npy
+      sha256: 6d2aa843aee6b5fefcc316da14378c576cd1c8ca5c7ce740427360e603344dd4
+    - path: datasets/subsamples/cpeb3_ribozyme_4296.npy
+      sha256: 3bae35a6f3460c841b6d811fb4538465edab0eedf941f3411c5405e8370bf81d
+    - path: datasets/subsamples/dream_3111.npy
+      sha256: 801dc28ca4c342c6df5fe59588de0efaa9239aae9c8143f4e2318768a9c8b0e0
+    - path: datasets/subsamples/enamine10k_5825.npy
+      sha256: ee9438540830435119bd6ec3d78f312ac128a7dff6e25ac87235f9ec002d1834
+    - path: datasets/subsamples/gosai_hepg2_1815.npy
+      sha256: b8e5ebe2858b7cb649a59d954bc89d19fdc3a3ea2f39eea3b30d4c441dfb68f8
+    - path: datasets/subsamples/gosai_k562_1815.npy
+      sha256: 20de3494aee5503b2710cd744600d78d2f4825d869c27d07da8d3cb24619c16a
+    - path: datasets/subsamples/gosai_sknsh_1815.npy
+      sha256: 926eca116e3cbf150b3fd78d211034f395f647ea10711313bfc01e769a41dcc3
+    - path: datasets/subsamples/hairpin_ribozyme_4863.npy
+      sha256: a08c31862e18245c3e4e2ec48a90390072916d9fdca4f25e49a1ceb9f9d1c046
+    - path: datasets/subsamples/hammerhead_ribozyme_6845.npy
+      sha256: 74462147aa7a06a51cea36f769f736aa79993c7fd5cfb7d379a60b4c6001afcd
+    - path: datasets/subsamples/hdv_ribozyme_3873.npy
+      sha256: e9fc1e1753d0a3965dcb5b74fc6011a22dbaa2166578c43ca916b219abf2d76f
+    - path: datasets/subsamples/hydro_4925.npy
+      sha256: b503f1e96cba10d661a57479f000ac21b5683d8b315ea7e3f43b919560f699eb
+    - path: datasets/subsamples/laser_multi10k_2537.npy
+      sha256: 048a2d6dfe6fac4c7e411a24237680f56cbbcc146a56b9645e6779fac858fc6c
+    - path: datasets/subsamples/mcrae_5tu_ribozyme_2274.npy
+      sha256: 67eff123e0bdf2885aa82b14f319ccbe3f807e28bc0a5278c9a428c4eec09897
+    - path: datasets/subsamples/mcrae_t1_ribozyme_2579.npy
+      sha256: 58b61bbe6468b94d5df9802b02128894f45e2599aa0c4c5b2813e48da64a54db
+    - path: datasets/subsamples/mor_mu_opioid_2892.npy
+      sha256: cd1e2ae0c9011a58e03cdb20b78bf18bc72afec6b7a993c23fa951cefa58ca95
+    - path: datasets/subsamples/osa_twister_ribozyme_5969.npy
+      sha256: 5b383027de12b97d604f35a6e49028862d49b0cc5a320257677a593ac1330ae9
+    - path: datasets/subsamples/peri_ribozyme_1637.npy
+      sha256: 0768d785c3d72d8249e4fe4afb957241b9cde4cb61a61a89c50d3123abb9a9a2
+    - path: datasets/subsamples/photovoltaics_pce10k_4692.npy
+      sha256: 870613028ae11b3eaaac806ef7a21ba57b2f4bfb72bd54868c36645d6c10fd15
+    - path: datasets/subsamples/pistol_aptazyme_2120.npy
+      sha256: 07ad9bce878181a4a648db827ee49b6baba9400c7af096f5f832f562bf55e269
+    - path: datasets/subsamples/soo_ribozyme_9827.npy
+      sha256: 0d4101e6e1c24005edac062f5cc4586a1b490f785fa804046b185a24a4a10635
+    - path: datasets/subsamples/sup4_trna_tyr_3136.npy
+      sha256: 55b8634c626163aca881619cc5abb45ea7ec68c9f2b1e840ed922de49caa173f
+    - path: datasets/subsamples/trna_arg_4260.npy
+      sha256: 5f080528e2e227aed366c7ae687050a1608a341b3cc4d555933f4993bdf2edc5
+    - path: datasets/subsamples/trpb_4site_8000.npy
+      sha256: c8befd61cc7ee23edd239e7454b0b7bb96f34742fb03107d4e13541947eb3298
+    - path: datasets/subsamples/twister_ribozyme_6832.npy
+      sha256: a5f0973563431eca6b3661cd99057c3afd5b57e96bc6666e8d6a387f19a7ef5c
+    - path: datasets/subsamples/zhang_line1_full_ribozyme_2339.npy
+      sha256: 521ca888d20998bb9fbb2c2c0e749327580029ca2adca0fc39d7b7979294f4f5
+    - path: datasets/subsamples/zhang_line1_mini_ribozyme_7054.npy
+      sha256: 9d41fd38acccac2273c033a8f2ffc072499e1c8927aa1f9ab00bf0b695b6710d
+    - path: datasets/subsamples/zhang_or4k15_ribozyme_2538.npy
+      sha256: d82fdc942f9f2dc4d7c5b765b52b7b03c5dde45871533df46ed30b1d5fa565e3
+    - path: scripts/build_qwen_vllm_env.sh
+      sha256: c8380813de2912b48c41b3819bb92f2af3cbfa83986bce6ce88676cdcd30766c
+    - path: scripts/prefetch_paper_models.py
+      sha256: 53c06c48db0f6ac0f37ce875cb67b521a79e51366cf768ca98a6904b217c4fd6
+    - path: scripts/run_llm_multi_seed.py
+      sha256: 8215d4e8e01b59d8ff78c4f172d79f23042762fd51730acd45397ab7aa8b5107
+    - path: src/sciopt/bo/label_oracle.py
+      sha256: 34ad1d9aab4d41e40749ac1c6ec5bf40aaf91c3034ac7557110b5d7477f2d2e5
+    - path: src/sciopt/bo/llm_optimizer.py
+      sha256: 890a85009bb3ea0cfe43cc40b3dc1f87c3acedfcb90545215cba272b867183bb
+    - path: src/sciopt/bo/prompt_audit.py
+      sha256: 929a2a1e84773cee8198b5234fef27c17b1fade020f19595b071df813b352c21
+  llm_v2_matched_fmbo:
+    sha256: 9d16ef879506870094ec0d9b70e419d5f74b1aad06c2f927978f98b07afc05ad
+    file_count: 156
+    files:
+    - path: configs/experiments/llm_v2/tasks/chemistry/d3r_dopamine.yaml
+      sha256: 08c87e861c422f9f95a373f844756cb24756b69b05103f899e08442fe2f11bc1
+    - path: configs/experiments/llm_v2/tasks/chemistry/delta_opioid.yaml
+      sha256: 58d819b0e8a283898d462cb15135c33154cae2a5d7f9614a9b3418cc8821b897
+    - path: configs/experiments/llm_v2/tasks/chemistry/enamine10k.yaml
+      sha256: 3e87a50b495fe0493390c2759d90608a674de269f539d3872afb0fbf19d50435
+    - path: configs/experiments/llm_v2/tasks/chemistry/f2_thrombin.yaml
+      sha256: 3cd6bec6390348df75c5be2e5bcce6dbbdc112004eb7183e323138789f81be0e
+    - path: configs/experiments/llm_v2/tasks/chemistry/fx_factor_x.yaml
+      sha256: 786b62cd09b4b78ed052ea6e915c687287d7129137995aedb8fb6507314b1efb
+    - path: configs/experiments/llm_v2/tasks/chemistry/hrh3_histamine.yaml
+      sha256: 6a439bb140815000e6e4a1b1c25104435a82c9578fdfb707edd82f8f32b46354
+    - path: configs/experiments/llm_v2/tasks/chemistry/kappa_opioid.yaml
+      sha256: 757f8ad00437220311a173f60ed7ffb1cd27e3bb01e72b3cd9a1b56aeb17b33a
+    - path: configs/experiments/llm_v2/tasks/chemistry/laser_multi10k.yaml
+      sha256: 8779d37880073bf5c5a55e7350632350e23d085acbe00c54f9900e536054b6e3
+    - path: configs/experiments/llm_v2/tasks/chemistry/mor_mu_opioid.yaml
+      sha256: bf1dc78163e355fbc97367cf430286f16b4f68de3df2e485d731d5493d345a84
+    - path: configs/experiments/llm_v2/tasks/chemistry/photovoltaics_pce10k.yaml
+      sha256: 67906572cf86aed5f768d79e5135d7b5600ddf344db9fdd353448390ed106c54
+    - path: configs/experiments/llm_v2/tasks/chemistry/pparg.yaml
+      sha256: 7e323d261d1d88e26dbc05fe70936ac645f62ae7257871965eb26ec34a6e7f3e
+    - path: configs/experiments/llm_v2/tasks/chemistry/serotonin_5ht1a.yaml
+      sha256: 2884c81c4270ca2e37a05b74b68591227cf5f724abfb2bb6dd9aebc309402d14
+    - path: configs/experiments/llm_v2/tasks/dna/dream.yaml
+      sha256: 03cb525905e81ded789d72f1c733003c599c294cc3e30c3fefb9447cf178e2bd
+    - path: configs/experiments/llm_v2/tasks/dna/gosai_hepg2.yaml
+      sha256: 33288ffda7359eb996a9ffc9b14856172e6d5f5950f1065f6bee6198e6d1e413
+    - path: configs/experiments/llm_v2/tasks/dna/gosai_k562.yaml
+      sha256: 255141dd05b6ef777ce47bf315f52daa96909b0914a0c05e8b0b1e64aee4d082
+    - path: configs/experiments/llm_v2/tasks/dna/gosai_sknsh.yaml
+      sha256: f7dbefa5b25512d5126b32fc079a5c4056fc29ee7ff75a162105d3cdaba6274b
+    - path: configs/experiments/llm_v2/tasks/protein/alpha_amylase.yaml
+      sha256: aa9c1987a63362eea9ac4381da34d20fba4b176642c8ccc78c0f9b44118ed0de
+    - path: configs/experiments/llm_v2/tasks/protein/brenan.yaml
+      sha256: c85fe913bf55928ab69c14b74c434a11f50390c908bfdd2b4fc74b19dd1e1574
+    - path: configs/experiments/llm_v2/tasks/protein/cas12f.yaml
+      sha256: d3d6ce731d26a6960ff41149fe2270b4585448264164c326e6aef952d9fb0bd0
+    - path: configs/experiments/llm_v2/tasks/protein/doud.yaml
+      sha256: 93977acd82b07f8ad6e0acf54a372e35aa9b69241e75ee78368a940c482eaec7
+    - path: configs/experiments/llm_v2/tasks/protein/gb1.yaml
+      sha256: c3543f3aba651e380df556e494154a31690a6c94fc7e81a297a5dd5fc5a9b2a4
+    - path: configs/experiments/llm_v2/tasks/protein/giacomelli.yaml
+      sha256: 807ef352273fff2e8512c443c9999e4bcad8c4c7db6110be8c17fffaf1de3f8b
+    - path: configs/experiments/llm_v2/tasks/protein/haddox.yaml
+      sha256: a00432ffd26c2c41028dd6533532ed0ad6459520fa84ac3f90b55a6fb1e52c1d
+    - path: configs/experiments/llm_v2/tasks/protein/hydro.yaml
+      sha256: ddd1f626f11f456e8d91b701535306b145d647faeaf099a1848e231b804c94c6
+    - path: configs/experiments/llm_v2/tasks/protein/jones.yaml
+      sha256: 713fdde16a10abb967cfad3915689c92caa94fbf9605c077ce674e82e056a1fe
+    - path: configs/experiments/llm_v2/tasks/protein/lee.yaml
+      sha256: afa1bf155bf1c64c9300b9f73525ac74726ff7f8ceb6cb212afee7f0394a938e
+    - path: configs/experiments/llm_v2/tasks/protein/phoq.yaml
+      sha256: 70e704f162f1c4545f37c11a3ad8887d476f47e1b3625c450109e604e66e7f0b
+    - path: configs/experiments/llm_v2/tasks/protein/trpb_4site.yaml
+      sha256: 42a06db0e7591c0b489221ca968685dad9af6743fe63988989398cb69dfe2b69
+    - path: configs/experiments/llm_v2/tasks/protein/zikv_E.yaml
+      sha256: 3f18b7ed099b3bdbfe72ced4690c2fe239ef00d7656d266b806af5b830531981
+    - path: configs/experiments/llm_v2/tasks/rna/andreasson_ribozyme.yaml
+      sha256: 629257e219cd9498a6d1cb6e087044c49d6b7bfe42ae3d2fedd0470d95f62e9c
+    - path: configs/experiments/llm_v2/tasks/rna/cpeb3_ribozyme.yaml
+      sha256: 394a1e1ea7deda2185337b8d7f5d5ef26786fb6759836ef930238dc703ccaa85
+    - path: configs/experiments/llm_v2/tasks/rna/domingo_trna.yaml
+      sha256: e928daaad217b09867ed0de4f115be2a2ddd5ed5dd46ba9718d5d42967eec5ba
+    - path: configs/experiments/llm_v2/tasks/rna/hairpin_ribozyme.yaml
+      sha256: 0244f98e99331b806ead4d689b8bf1d9161e52a072eb2c373d67153be41208ca
+    - path: configs/experiments/llm_v2/tasks/rna/hammerhead_ribozyme.yaml
+      sha256: d6b7fe200d537be81744b1aae66e0ce762dfcb551b5ae9fc23c3b9b06bf7e3b7
+    - path: configs/experiments/llm_v2/tasks/rna/hdv_ribozyme.yaml
+      sha256: 185f1063cf3424265efb17b9235d30ca217b9d86f98755a0be391980c822345d
+    - path: configs/experiments/llm_v2/tasks/rna/ke_mrna.yaml
+      sha256: 4386a1442cf89d0cf7e693fff88a0926cee96647d965fd71a4a55dd673bcd907
+    - path: configs/experiments/llm_v2/tasks/rna/mcrae_5tu_ribozyme.yaml
+      sha256: 05d0b73c1b6f6947955d686bb509d8b27eb155f9a8c03607d1a85576b5d1a331
+    - path: configs/experiments/llm_v2/tasks/rna/mcrae_t1_ribozyme.yaml
+      sha256: 9942d4351f87965384b996fb28896b975623d23721801ceec750f3f0f1a16f10
+    - path: configs/experiments/llm_v2/tasks/rna/nelfe_aptamer.yaml
+      sha256: 331957815ad8104b0a3bd8b35bbe2f6de0416c1e505fc1f216f206d69ca67747
+    - path: configs/experiments/llm_v2/tasks/rna/osa_twister_ribozyme.yaml
+      sha256: cf8ab469f05001f5807bce3e539311ccc7b405aaf6dec601f0ecf237c3ce0e31
+    - path: configs/experiments/llm_v2/tasks/rna/peri_ribozyme.yaml
+      sha256: c77fd77e450dba24921e2fd967dc113bc676c7f11b03cea4dbcd8f79c5224ba1
+    - path: configs/experiments/llm_v2/tasks/rna/pistol_aptazyme.yaml
+      sha256: 04dea5d6bcc2b8527a91be219a44cedb789e955852323169ff49ffb56d6afa74
+    - path: configs/experiments/llm_v2/tasks/rna/soo_ribozyme.yaml
+      sha256: 328d4e617e3c9b0cc7b85f119c0fd73e3bbcaf6f39c1c71c217c3140eeeec6eb
+    - path: configs/experiments/llm_v2/tasks/rna/sup4_trna_tyr.yaml
+      sha256: a80ebe18c06d079122785d40546703d5843ea610c1863f33aa5e664ec4b52617
+    - path: configs/experiments/llm_v2/tasks/rna/trna_arg.yaml
+      sha256: 94132b2a027578bb782ee521bd1348b29499389bc5a1916a5773d9b5fda5d570
+    - path: configs/experiments/llm_v2/tasks/rna/twister_ribozyme.yaml
+      sha256: 2b7a1a9644058c380fab470c751669ae66eca97b5a460047a0318eafda9490ba
+    - path: configs/experiments/llm_v2/tasks/rna/zhang_line1_full_ribozyme.yaml
+      sha256: 3f50e5dc852c0216983b3409a093cf9ff1e040f9008ad40538759913f8bd0924
+    - path: configs/experiments/llm_v2/tasks/rna/zhang_line1_mini_ribozyme.yaml
+      sha256: 4cfd1ca45b32da878bd8f95010d4aa83f94c298cd1b752243bb38d011a4734b7
+    - path: configs/experiments/llm_v2/tasks/rna/zhang_or4k15_ribozyme.yaml
+      sha256: 3564551ef70d59ba4ae54aee99ab70ab291457f75d753bd8325d8394054f7b36
+    - path: configs/paper/cohort.yaml
+      sha256: e12fadf834387afb082d0207e50a802c4455cff66594fd060b18d83a55cad689
+    - path: configs/paper/method_contract.yaml
+      sha256: 65eeb5f67c9a76d8de02bd6add23a2a3e775c1333861ed2b47df80ba836ee815
+    - path: configs/paper/methods/gp_logei.yaml
+      sha256: 3c1754715040d85dc76291de2f2a0e810db5a54547f775552ace961895a3e8a6
+    - path: configs/paper/methods/linear_greedy.yaml
+      sha256: 6f7d57080516c8a0d51460661d90da8cb268786a1e600fd7bb8c0d8587994dad
+    - path: configs/paper/methods/mlp_ensemble.yaml
+      sha256: ba8dfc33f70e123c21107790bce1facb78c2f4433deac095f22983cfe82c2c51
+    - path: configs/paper/methods/mlp_greedy.yaml
+      sha256: 60c66d216aa15337f5fdfb7a71b95e72a8c0f02148d0b6861334ceb00e9c1640
+    - path: configs/paper/methods/random.yaml
+      sha256: 0eb7f010de40e60adaec6ad2ab0218884e69cd4ad8e78800b401a68ff09639f9
+    - path: configs/paper/methods/rf_greedy.yaml
+      sha256: 739fa9894bcf6d011e1157ed9283e0245412202108088da3be70a36871b0e0f5
+    - path: configs/paper/methods/rf_logei.yaml
+      sha256: 2803f7c379df22eac30fc0ec4a5571a1205a119ede90b79dd051945ce32ac279
+    - path: configs/paper/methods/vbll.yaml
+      sha256: 24a2a92584a209de5a467afd674e4c14a64bf5f58fe73f64e1ea6eb399e19bbe
+    - path: configs/paper/methods/zero_shot.yaml
+      sha256: 640d2e7ac3a25626dc0ccc31864523f6a248ddf570682949ab934ac08133c160
+    - path: configs/paper/parquet_production.yaml
+      sha256: a7895cd0efdeb614d92320c223c4e6ff535e45bccf25cc5387da363e16cd757a
+    - path: configs/paper/tasks/chemistry/d3r_dopamine.yaml
+      sha256: 54a38503741d200ddcd11333281229ff7041d2b073a24f1f08db13751bbb9b81
+    - path: configs/paper/tasks/chemistry/delta_opioid.yaml
+      sha256: 259cca1b6669956ea01630ad462241908e5d5b8be0f1b4fe124825427f4d4a50
+    - path: configs/paper/tasks/chemistry/enamine10k.yaml
+      sha256: 5b5fb640031291a90ad0237d3ad51115faa9eaf845dd8b5a349f972443134a36
+    - path: configs/paper/tasks/chemistry/f2_thrombin.yaml
+      sha256: 0b57d057daf17c2991acd42612e897e6d8ed075d44601469b65a82bf76e2564a
+    - path: configs/paper/tasks/chemistry/fx_factor_x.yaml
+      sha256: cb1336865eaea839b0cc733adbcd36febc13d91a6f12f308cb52eb7713b01c1d
+    - path: configs/paper/tasks/chemistry/hrh3_histamine.yaml
+      sha256: 494a1c7674e8e55c9d206bf963b1c38557ce9fcec2cd8fb845243ec607355665
+    - path: configs/paper/tasks/chemistry/kappa_opioid.yaml
+      sha256: 56cff5cb7fe161377b0337db57e800de2560c0daf5906310b5c692687f4741ba
+    - path: configs/paper/tasks/chemistry/laser_multi10k.yaml
+      sha256: d86a229984dbd6a61cc05a28604ef5814fd2aae4cf5fa82488f8ce6b237dafb4
+    - path: configs/paper/tasks/chemistry/mor_mu_opioid.yaml
+      sha256: 4c5a3c3145d2732ac32e8a7d718c8db66960f347763c2ba0578be05dfab6de56
+    - path: configs/paper/tasks/chemistry/photovoltaics_pce10k.yaml
+      sha256: d39913883e2258378b4fead746e82f85cd6e05d390f7c045992cebc5a4a5b3d7
+    - path: configs/paper/tasks/chemistry/pparg.yaml
+      sha256: 4d9d0ce5d506b15a5256a14dbfaafbd673f31949951f645aaee9eee81592def1
+    - path: configs/paper/tasks/chemistry/serotonin_5ht1a.yaml
+      sha256: 16da70c5ac02649db988d1f1f6bea6d0a3b4449e67d3956162f20ead59486b67
+    - path: configs/paper/tasks/dna/barbadilla_hepg2.yaml
+      sha256: 8608206542815fe7f857311b29570ade33e06a257e96f145589515e45aa82460
+    - path: configs/paper/tasks/dna/barbadilla_hepg2_nutlin3a_lfc.yaml
+      sha256: 1c4662df99ade304f4e04ff920cd50a349d7951f10c605ab917a99799b225c17
+    - path: configs/paper/tasks/dna/barbadilla_k562.yaml
+      sha256: 4abf49006e4b0bb2ec7a7d202b70a50f1648d91b495f71eae880bf386cba84c5
+    - path: configs/paper/tasks/dna/barbadilla_k562_heatshock_lfc.yaml
+      sha256: 204a5d04fdd6fa1b8e530521f10a381a5daae8de719065a118b95da2d42d7eab
+    - path: configs/paper/tasks/dna/barbadilla_k562_pma_lfc.yaml
+      sha256: 790b912422b93682f957049683bf1d91f7cb103ff561db1167aca22f427ce82f
+    - path: configs/paper/tasks/dna/deepstarr_dev.yaml
+      sha256: f7ce8db17e0639713613bae428a6cd770cebb76cdea51b923191e97e3ab750de
+    - path: configs/paper/tasks/dna/deepstarr_hk.yaml
+      sha256: 8738b3359e668ad6b7d803b6512f326e97468576cff1040c9dfb10d19df09918
+    - path: configs/paper/tasks/dna/dream.yaml
+      sha256: fd05c7a86f8f869e6f9ffd17430d74df77b1834853cd75f3ff62232a94a490aa
+    - path: configs/paper/tasks/dna/gosai_hepg2.yaml
+      sha256: 24f063d56f0fcfbacfc33d16a233c1a483339766fd057a71f973af2909d026d8
+    - path: configs/paper/tasks/dna/gosai_k562.yaml
+      sha256: 7672d949918c4cd56fbf59fe7026e10424a6494d54161207ff67924db8f35796
+    - path: configs/paper/tasks/dna/gosai_sknsh.yaml
+      sha256: e628ea15bb0daa488c46e7134ca76a88021795c36f3c40ab1f1f86b2963de8f6
+    - path: configs/paper/tasks/protein/aav.yaml
+      sha256: 386e5f6c27080c3b085f317b33d9e041a6343fbee8cef178f7a035d99836ed4d
+    - path: configs/paper/tasks/protein/alpha_amylase.yaml
+      sha256: 2313028ed1ac1f55b57eb56c0a3bbf9eaf4e5ba7ebc9d3b0d434566375ad4d51
+    - path: configs/paper/tasks/protein/brenan.yaml
+      sha256: 1d7194370aa097bb21c9f6b4a90068a625bb225502a9b882d7e8737ae24d215b
+    - path: configs/paper/tasks/protein/cas12f.yaml
+      sha256: 83ba6ad349271cd752c5e3b1ec1a34da051fcffa558b651cc1c0748bb5b09d88
+    - path: configs/paper/tasks/protein/doud.yaml
+      sha256: 4830daf95bd0c688b5470c9c700ca9faf6229a84754e84f98edae7d8f4001f38
+    - path: configs/paper/tasks/protein/gb1.yaml
+      sha256: 550dbe43725f8bed308f1d81569779eaf61e79641532c387149d6e2558f1cc00
+    - path: configs/paper/tasks/protein/giacomelli.yaml
+      sha256: 30404f4bb4126c9bece38bd64439ee0c93135351aec6bce3d0a374a404134ccb
+    - path: configs/paper/tasks/protein/haddox.yaml
+      sha256: 7f7310926d681d83dd276a406b0b0b2b6f442cccf2197de728608959ae538668
+    - path: configs/paper/tasks/protein/hydro.yaml
+      sha256: 5ca7bde8209f87c6a519f0dd07ca5b30245a12662d76cb9cf56617ddda3afb6b
+    - path: configs/paper/tasks/protein/ired.yaml
+      sha256: 2f204241e655a6a6ccb2f20257f2c9dc24e2092650d0d96f2e4c21433f939913
+    - path: configs/paper/tasks/protein/jones.yaml
+      sha256: 5015fd44853cd9b85dcd9b7559f3f6fa0acdad84abc58468df787543e5882377
+    - path: configs/paper/tasks/protein/lee.yaml
+      sha256: 0fab230e2c943d68b8db9aabbb1aa7f18fd40b110aae987a64ef324bd0d8dce9
+    - path: configs/paper/tasks/protein/meltome_human.yaml
+      sha256: 547f3fa566c4087b5c59b4ad411c852b74f7c5165da307f5cd40176dbe68c5f9
+    - path: configs/paper/tasks/protein/meltome_mixed.yaml
+      sha256: 865149c9ac78f51afcccc3cdcb42bfeb3a6a6100b030cbbafd66fa0033478e85
+    - path: configs/paper/tasks/protein/phoq.yaml
+      sha256: 543c5fbc3f9b94f9d4d65a286559c4b11fb8d2058a9823114ebd472372ad11eb
+    - path: configs/paper/tasks/protein/stiffler.yaml
+      sha256: 4de245468eab3865e75bcf7a221de564ad0cbbcbcd625b770e0153acb59ec3a3
+    - path: configs/paper/tasks/protein/trpb_4site.yaml
+      sha256: 698af942b375b686314ccc00cd2e274a24bed209a1065e8e368670bd45871f84
+    - path: configs/paper/tasks/protein/zikv_E.yaml
+      sha256: 47981a73f83d2ff3c908f1a0e9f204e04254b372c958d1e694712af3275bd067
+    - path: configs/paper/tasks/rna/andreasson_ribozyme.yaml
+      sha256: ecacafcc87cbfcf53749b2e5550f96ce88a68072b01d885ad134a6fabbb0bdea
+    - path: configs/paper/tasks/rna/cpeb3_ribozyme.yaml
+      sha256: ea4fa30ea8eab18a4a44cf0a3f3bbc3ade42edad4bc591e3ceba8c037b2698a9
+    - path: configs/paper/tasks/rna/domingo_trna.yaml
+      sha256: d4f207286b4b40a669ad491f41c65949f6ebfd6a1746a171732077a81b923be0
+    - path: configs/paper/tasks/rna/hairpin_ribozyme.yaml
+      sha256: 0bba34fb9b0b3590e28b076891abb16390d22fb8d44747ad83764f21e37f5938
+    - path: configs/paper/tasks/rna/hammerhead_ribozyme.yaml
+      sha256: 1ff51e1675556c55cc51580e2540a70539772e322656ee930586e33fea910a24
+    - path: configs/paper/tasks/rna/hdv_ribozyme.yaml
+      sha256: ce69a0d2c7136d7cb4b0a418328bb74e45e579ac6eea4d1b88a7f50ee8d952ed
+    - path: configs/paper/tasks/rna/ke_mrna.yaml
+      sha256: c8beeca44bd8cf041a47b4a4db3a3e4de91a3a7e10cf0496bd39cb846bc4a275
+    - path: configs/paper/tasks/rna/mcrae_5tu_ribozyme.yaml
+      sha256: 0da9096758d8c8482d59bc70022de94cea12257af2e7cd8643c0182cf44b7d6a
+    - path: configs/paper/tasks/rna/mcrae_t1_ribozyme.yaml
+      sha256: d93cba41ed76ce6d16297bdb568426e6927e4c6de46214fb2249f5b5185d38c7
+    - path: configs/paper/tasks/rna/nelfe_aptamer.yaml
+      sha256: 2af68cc278de9c7e36addd8124b58f008fcb502a5202bff378dcee73ea3431e1
+    - path: configs/paper/tasks/rna/osa_twister_ribozyme.yaml
+      sha256: fc3b38f8736f135f005318ae8957f255cb50b7ea0dffab4d81bab8b9d514d973
+    - path: configs/paper/tasks/rna/peri_ribozyme.yaml
+      sha256: dd3eb674fb6ba7ae18776251de715c25b03fbe4b60ab0993cf7dde89472bd00a
+    - path: configs/paper/tasks/rna/pistol_aptazyme.yaml
+      sha256: 57c37f66e2f0b497ea00375e9b5e554e7ba80621ce3a6253fd5a200048f6e441
+    - path: configs/paper/tasks/rna/soo_ribozyme.yaml
+      sha256: d2be553fa1446e1ce1579d797275f502692c05c192591cf2bf79ec53293d7a7f
+    - path: configs/paper/tasks/rna/sup4_trna_tyr.yaml
+      sha256: 0d7c5a80f9f30bf209624fbba3fb01e2e3a15396d970d0911041449a5549badf
+    - path: configs/paper/tasks/rna/trna_arg.yaml
+      sha256: b42629179931986bd776bdd2fe226e0876e524c823f730c3d14fc19f50dfcab9
+    - path: configs/paper/tasks/rna/twister_ribozyme.yaml
+      sha256: ed2a7614c8b0df56191c3b5124b5d67f620af5769d408abbf3f285ea8bfd96ef
+    - path: configs/paper/tasks/rna/zhang_line1_full_ribozyme.yaml
+      sha256: ac1dd83bd99defc9abcf17e1b4a9a8ac5cf95226565c349f78862900f9e3fc32
+    - path: configs/paper/tasks/rna/zhang_line1_mini_ribozyme.yaml
+      sha256: 6921c19b5945d55af33a8f5b30994e57f8793f0a4eb950cffb72fa4030ccef22
+    - path: configs/paper/tasks/rna/zhang_or4k15_ribozyme.yaml
+      sha256: 7667ac3b3c0e715513b7e9fe6d3fe248dee5ffa568fc2099f0d478d5eb8b4e05
+    - path: configs/production/saprot_structures.yaml
+      sha256: ec82e9beed17390e93f1fba6f2dcd6e2e755fb980015f5d04591eba6fa21aa88
+    - path: datasets/subsamples/andreasson_ribozyme_4433.npy
+      sha256: 6d2aa843aee6b5fefcc316da14378c576cd1c8ca5c7ce740427360e603344dd4
+    - path: datasets/subsamples/cpeb3_ribozyme_4296.npy
+      sha256: 3bae35a6f3460c841b6d811fb4538465edab0eedf941f3411c5405e8370bf81d
+    - path: datasets/subsamples/dream_3111.npy
+      sha256: 801dc28ca4c342c6df5fe59588de0efaa9239aae9c8143f4e2318768a9c8b0e0
+    - path: datasets/subsamples/enamine10k_5825.npy
+      sha256: ee9438540830435119bd6ec3d78f312ac128a7dff6e25ac87235f9ec002d1834
+    - path: datasets/subsamples/gosai_hepg2_1815.npy
+      sha256: b8e5ebe2858b7cb649a59d954bc89d19fdc3a3ea2f39eea3b30d4c441dfb68f8
+    - path: datasets/subsamples/gosai_k562_1815.npy
+      sha256: 20de3494aee5503b2710cd744600d78d2f4825d869c27d07da8d3cb24619c16a
+    - path: datasets/subsamples/gosai_sknsh_1815.npy
+      sha256: 926eca116e3cbf150b3fd78d211034f395f647ea10711313bfc01e769a41dcc3
+    - path: datasets/subsamples/hairpin_ribozyme_4863.npy
+      sha256: a08c31862e18245c3e4e2ec48a90390072916d9fdca4f25e49a1ceb9f9d1c046
+    - path: datasets/subsamples/hammerhead_ribozyme_6845.npy
+      sha256: 74462147aa7a06a51cea36f769f736aa79993c7fd5cfb7d379a60b4c6001afcd
+    - path: datasets/subsamples/hdv_ribozyme_3873.npy
+      sha256: e9fc1e1753d0a3965dcb5b74fc6011a22dbaa2166578c43ca916b219abf2d76f
+    - path: datasets/subsamples/hydro_4925.npy
+      sha256: b503f1e96cba10d661a57479f000ac21b5683d8b315ea7e3f43b919560f699eb
+    - path: datasets/subsamples/laser_multi10k_2537.npy
+      sha256: 048a2d6dfe6fac4c7e411a24237680f56cbbcc146a56b9645e6779fac858fc6c
+    - path: datasets/subsamples/mcrae_5tu_ribozyme_2274.npy
+      sha256: 67eff123e0bdf2885aa82b14f319ccbe3f807e28bc0a5278c9a428c4eec09897
+    - path: datasets/subsamples/mcrae_t1_ribozyme_2579.npy
+      sha256: 58b61bbe6468b94d5df9802b02128894f45e2599aa0c4c5b2813e48da64a54db
+    - path: datasets/subsamples/mor_mu_opioid_2892.npy
+      sha256: cd1e2ae0c9011a58e03cdb20b78bf18bc72afec6b7a993c23fa951cefa58ca95
+    - path: datasets/subsamples/osa_twister_ribozyme_5969.npy
+      sha256: 5b383027de12b97d604f35a6e49028862d49b0cc5a320257677a593ac1330ae9
+    - path: datasets/subsamples/peri_ribozyme_1637.npy
+      sha256: 0768d785c3d72d8249e4fe4afb957241b9cde4cb61a61a89c50d3123abb9a9a2
+    - path: datasets/subsamples/photovoltaics_pce10k_4692.npy
+      sha256: 870613028ae11b3eaaac806ef7a21ba57b2f4bfb72bd54868c36645d6c10fd15
+    - path: datasets/subsamples/pistol_aptazyme_2120.npy
+      sha256: 07ad9bce878181a4a648db827ee49b6baba9400c7af096f5f832f562bf55e269
+    - path: datasets/subsamples/soo_ribozyme_9827.npy
+      sha256: 0d4101e6e1c24005edac062f5cc4586a1b490f785fa804046b185a24a4a10635
+    - path: datasets/subsamples/sup4_trna_tyr_3136.npy
+      sha256: 55b8634c626163aca881619cc5abb45ea7ec68c9f2b1e840ed922de49caa173f
+    - path: datasets/subsamples/trna_arg_4260.npy
+      sha256: 5f080528e2e227aed366c7ae687050a1608a341b3cc4d555933f4993bdf2edc5
+    - path: datasets/subsamples/trpb_4site_8000.npy
+      sha256: c8befd61cc7ee23edd239e7454b0b7bb96f34742fb03107d4e13541947eb3298
+    - path: datasets/subsamples/twister_ribozyme_6832.npy
+      sha256: a5f0973563431eca6b3661cd99057c3afd5b57e96bc6666e8d6a387f19a7ef5c
+    - path: datasets/subsamples/zhang_line1_full_ribozyme_2339.npy
+      sha256: 521ca888d20998bb9fbb2c2c0e749327580029ca2adca0fc39d7b7979294f4f5
+    - path: datasets/subsamples/zhang_line1_mini_ribozyme_7054.npy
+      sha256: 9d41fd38acccac2273c033a8f2ffc072499e1c8927aa1f9ab00bf0b695b6710d
+    - path: datasets/subsamples/zhang_or4k15_ribozyme_2538.npy
+      sha256: d82fdc942f9f2dc4d7c5b765b52b7b03c5dde45871533df46ed30b1d5fa565e3
+    - path: manifests/feature_assets.csv
+      sha256: d61335747de11f2ed4e4ff7733677c51633cc4df986f5d773e0391e04f3a6631
+    - path: manifests/saprot_structure_assets.csv
+      sha256: fbeeb2a8068cc3dcc06e6f679441da781efbf164c5010571008bbf5ab7405db1
+    - path: scripts/prefetch_paper_models.py
+      sha256: 53c06c48db0f6ac0f37ce875cb67b521a79e51366cf768ca98a6904b217c4fd6
+    - path: scripts/produce_paper_parquets.py
+      sha256: be1f2d7f6060af427c2e3e73e1580ba10ba60713ce87c8f5064dce7a1f9c02bf
+    - path: src/sciopt/parquet_backends.py
+      sha256: 60270295baa4feb791dd5d706e8c5e02ff28abb5ddb06a0320e73e29ed3b303d
+    - path: src/sciopt/parquet_production.py
+      sha256: 243e59b087659819055231fde47e5f147bd556446bbf90aae683d884f5cb29c5
+  sgpo_comparison:
+    sha256: d6f03cf3f315956e674688dd21a1978980a6bdd959a857543248018c4cf377e7
+    file_count: 94
+    files:
+    - path: artifacts/sgpo_comparison/manifest.json
+      sha256: 6063e65f92b22059f6b4e2b1a2c22b01433ccf94eefded06ea6d93fe1eb63f8c
+    - path: configs/paper/sgpo_comparison/gb1_4site/mlp_greedy.yaml
+      sha256: 342f8485b29dfe2998c96869a1c0e8019e156d32039fcd2ba0a8187bbd7ff424
+    - path: configs/paper/sgpo_comparison/gb1_4site/random.yaml
+      sha256: f6dec47b665b42d1f458a8f9769dfc9d8b3dd3e8c73f6e99ee2bb4b10598891f
+    - path: configs/paper/sgpo_comparison/gb1_4site/vbll_thompson.yaml
+      sha256: 8fc2c28c84ee47446eb08d410549a7ff945effa917fcfa1a34b6d1fe72184ad8
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_0.csv
+      sha256: 135dd51c449b7a7451627f91217ee2aa94f9b5e714992425646a3e3abdfbcfa7
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_0.fasta
+      sha256: addf2fe4f6a8b08fb18e872d9df5835a590dfed5e0d0adf405f64574e6a1a29e
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_1.csv
+      sha256: 0f97fce41d3c19ae625432bcd4f41dd3a6cc86603b6ebccd26db33e5389ee906
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_1.fasta
+      sha256: ea4fdf59eb592bbb7cf15b31d6776cc5593e913aa94a2dc3bd63c73fb8cd0b0b
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_2.csv
+      sha256: 74ea1da798c64c5e5f188cd2416fe337c59aebeb665f6cdf4b184fc4c57dddb5
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_2.fasta
+      sha256: 14a7bb21d50e0340deec19194e9718681456f39256f9229476cd6f23ebc2b374
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_3.csv
+      sha256: 2f4fe874e5c0f67a75428716749dd5791d9af44af18471235c9ef7b0b0df6444
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_3.fasta
+      sha256: 2435f747852c76c74529c15088054ad4fc0c01a3448567293add41e8ac6bae48
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_4.csv
+      sha256: e84846e5c27b2ed8a0e1af2781c65425b1be4e293be0d09c6f1c33f6032c00b5
+    - path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_4.fasta
+      sha256: a5c63028ad59470e59bd8950d3ec70ec79d7e5208b1e5df9a384835c59c257ec
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_0.csv
+      sha256: 4e2d3bc9ec8655af0b24666146318a42923e62b4d45bf3bad665049528bda049
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_0.fasta
+      sha256: dfce4928b246cb7c1dd502d51e21d2d42cddd5fdc59721b577867273181fc44d
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_1.csv
+      sha256: d285245bab72806b0acbac03c14df91cd892d53bfcebccbfdad2726f1ae2b5cb
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_1.fasta
+      sha256: 2a794de62e8a84548ecea66a847b3a0be6c6cb09a98c8010e162e01d6943b960
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_2.csv
+      sha256: 8a91ee3681f9aee364f2afd1223af9e5b9f64952ff18435d1a3b9b28970a2469
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_2.fasta
+      sha256: a75194602251e6ae5ca737c78ae683ad81414aa31b0c7ace9344ae2284286ead
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_3.csv
+      sha256: 9a192c63227368ba41378c3a1066d0a79063d145f1d695cf37ba963af26718c2
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_3.fasta
+      sha256: ad2677e4c9bddadea5a52c0cb045e94c6bb6bedf8ac946b8388b47ea92e660c6
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_4.csv
+      sha256: da06fd49664a932da21a829e539b4b08b0887e7e0a6facefb90bca7a0de0edfb
+    - path: configs/paper/sgpo_comparison/initialization/phoq/seed_4.fasta
+      sha256: 89c5d489070a9d3203f62325e99172ce7b6e7bb32e3016ddd2cd84f981f5b19a
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_0.csv
+      sha256: f1b2d7d926c588807e155c9e4ee60230716f01fb6572dcad3c15ff3527f6f9de
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_0.fasta
+      sha256: 43986203e4b3f54ffada2dc48bd010b9e71997076bf707e2f6af86b2c68a5aa8
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_1.csv
+      sha256: 861990600e51befc3031d343b2c182434865d8955dd9200a43d7cacd9f0799e1
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_1.fasta
+      sha256: d2cf7daccac36cfb032648b2c594c7f86c7a61c729918affeff854c8ab344655
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_2.csv
+      sha256: 75e536fac330e581a0d8678c4ceb9dbcaee9f0652a9279e9f25a907f1672eef9
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_2.fasta
+      sha256: 7112ab833c40033215f5e1c2e872ef6d7001acfe0fd3ce41ed999be8f56df28a
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_3.csv
+      sha256: 4bd86497e5b82e6d2cbd8cca9c49b0fc1251c4983746cb849e778b66c6797c2e
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_3.fasta
+      sha256: bb8ec795cf7b2db256e2a60ea81a32cb8270c92aafd7bed6d20a4713fb456ec2
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_4.csv
+      sha256: c993a26b30aaae5c321ebb7247fcaadce7e7a248240f0fe397369798b6512a2f
+    - path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_4.fasta
+      sha256: 1fb231e22cc45e60c97fa4713f7da7753ec39a9ecb7cf5de2ccf51c2812e9570
+    - path: configs/paper/sgpo_comparison/phoq/mlp_greedy.yaml
+      sha256: aaf69fce12014bd83501e1f57d57c271912c922c2225e7c017259fabb1eebef8
+    - path: configs/paper/sgpo_comparison/phoq/random.yaml
+      sha256: 1db9f7af4b306c96af8ae1d2b6e9b4a88655a453ac32807978cd346a15a6caa5
+    - path: configs/paper/sgpo_comparison/phoq/vbll_thompson.yaml
+      sha256: 140676a50aa4414410ae663fee74baf285b064538504c9d3c0dbba116d7c0c59
+    - path: configs/paper/sgpo_comparison/trpb_4site/mlp_greedy.yaml
+      sha256: 209c2a9664a7889c49444366bcd417337dd96e18de63be32415cf94f95e50e9b
+    - path: configs/paper/sgpo_comparison/trpb_4site/random.yaml
+      sha256: 488cac2ed5ad56a22fad7d9f4a1559c5769a5622dd13ba53cf897bd97cfd42ed
+    - path: configs/paper/sgpo_comparison/trpb_4site/vbll_thompson.yaml
+      sha256: f325e6943f4a17c3c478718aaccc4c6fee03da3d9141ddbbf09315c2d062ad41
+    - path: manifests/assets.yaml
+      sha256: afd0093f7a18e6cf7a3b7140c90e7fcd0a3c46897a9711bda8c3fcdf1025fcb0
+    - path: src/sciopt/_vendor/sgpo/LICENSE
+      sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    - path: src/sciopt/_vendor/sgpo/NOTICE.md
+      sha256: 72bee5c11cefc6fdca4acf7b80cb14f3d77ddb3eeca8512950299f08c0f8f442
+    - path: src/sciopt/_vendor/sgpo/UPSTREAM_COMMIT
+      sha256: b96a567e46cd1e59f922c948d803c6ec75607ee001ba2f4df82f9252e22f0792
+    - path: src/sciopt/_vendor/sgpo/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/configs/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/configs/algorithm/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/configs/algorithm/daps_discrete.yaml
+      sha256: 6e0500d3bcfd6e4413c42432ee23dfd222ff85262806f2a35893ffb830db373c
+    - path: src/sciopt/_vendor/sgpo/configs/data/GB1_quad.yaml
+      sha256: 7cce50024a31d81c85996599f76266bae98561d8329c01544621b99770abb5a4
+    - path: src/sciopt/_vendor/sgpo/configs/data/PhoQ.yaml
+      sha256: 51b1313a12073b3c4378eb4d5c5db29aff93ca90a95972ebe44eb4121f78f555
+    - path: src/sciopt/_vendor/sgpo/configs/data/TrpB4.yaml
+      sha256: 21b5d6ff8f0284aa159e505fe75fe572a38105f90cc6f066ffe323e830d81c91
+    - path: src/sciopt/_vendor/sgpo/configs/data/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/configs/iterativeBO_config.yaml
+      sha256: 2b453721dd2181a60333db5ef4ee09cd18dcac8e52f4bea31cb6f01fa83367ec
+    - path: src/sciopt/_vendor/sgpo/configs/model/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/configs/model/mdlm.yaml
+      sha256: 898f648adc316c57e22d0b4508ef2ff74da7def2586e9e11628ffaf670b1c9dc
+    - path: src/sciopt/_vendor/sgpo/configs/problem/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/configs/problem/protein_classifier_discrete.yaml
+      sha256: e3b36124a71ed9e3927904123b3749563829d1c347d0f94f806b602976578b60
+    - path: src/sciopt/_vendor/sgpo/dataset/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/dataset/base.py
+      sha256: be3d9ecf043b2e0fd1c91fceda288d3e66ce9f74f2494cc7c6220ea9d8c87a16
+    - path: src/sciopt/_vendor/sgpo/dataset/protein.py
+      sha256: 2b06c0b8a417cb637436d3845d9d4799f145012eda4e74cd8d56b16a68769f7b
+    - path: src/sciopt/_vendor/sgpo/iterativeBO.py
+      sha256: 59b7e7fae4a7f390862709dbab9d43a4155d42a8fa61de5c6d251707b186b989
+    - path: src/sciopt/_vendor/sgpo/models/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/models/base.py
+      sha256: 516cfe9e8d9ad5684f97c99db1f5322f6e1000b7bbfa8ed3392a79ae3fb8f6d7
+    - path: src/sciopt/_vendor/sgpo/models/mdlm.py
+      sha256: ef6e4c90db15236ec4cc110d6b6d644a6b17b126dfd4549303c51411c3b02436
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/collaters.py
+      sha256: 3d3850a09203de3d9484624fcdda2be9218ae473fa38eeb424eb12ca845a9d28
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm/models/__init__.py
+      sha256: 07a4a40e2ed1aedd047c3abe4bd45c808e351134ac9722b1f8a1011328b33613
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm/models/dit.py
+      sha256: 3d05b3aa834680f0b07f3b8768b438d35243ab0da0b0714ca43acdc70f2f4b7a
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm/models/ema.py
+      sha256: bd28481d9828825d79847b98f2a3ffc7a9b7b5f30932e788f899a1dd86370c38
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm/noise_schedule.py
+      sha256: 53e2d6ec5b22f5202873448a40cbe2c698a83aa7bd411e738e7f8fbfc0e64f37
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm/utils.py
+      sha256: bd514e4e46f89e0815d351bcc5bf4ed753166d6da991b2413974ec7a35c2fd21
+    - path: src/sciopt/_vendor/sgpo/models/pretraining/model/mdlm_diffusion.py
+      sha256: 38f35ef9c4aff3915bf3395be4018fe97798a66adfd429b6247f7e69e00e1c5c
+    - path: src/sciopt/_vendor/sgpo/oracle/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/oracle/inference_oracle.py
+      sha256: 74aeb25036ff318c0d2d176fd5ebe162dbac7adbb0886d34af89c930e2a5cbd9
+    - path: src/sciopt/_vendor/sgpo/oracle/train_oracle.py
+      sha256: b0dcc97b8af33f3dc57b089fc953434570d26f1e936cf75719a0557ab689b4b0
+    - path: src/sciopt/_vendor/sgpo/problem/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/problem/base.py
+      sha256: 5a3f0f3d8156826ead677b59b5ef2808c0348e5791d48f798b31772f1b506448
+    - path: src/sciopt/_vendor/sgpo/problem/protein.py
+      sha256: 897094671c493615407a812a2215770e05965d2179f94a8db8bf08d0db65c0b4
+    - path: src/sciopt/_vendor/sgpo/sampling/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/sampling/base.py
+      sha256: 2ef7b0e7b4464ca5963ce4ab732724a6b1ec01b57afb6bc48a12fac6614b4cfd
+    - path: src/sciopt/_vendor/sgpo/sampling/daps.py
+      sha256: 93257520d1333be922c533037da13c621a07b49cf58a2b95ceea357fb500dd7c
+    - path: src/sciopt/_vendor/sgpo/sampling/sampling_utils.py
+      sha256: 93434bbfed60cd643d66a1a359dd7cf3b5c8388ec4eb684d8165ab757000e76a
+    - path: src/sciopt/_vendor/sgpo/sitecustomize.py
+      sha256: fa6a204e08551e89a7103bb0bcfb76f148950e3b85cef9e06e521340da83a5b7
+    - path: src/sciopt/_vendor/sgpo/training/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/training/train_GP_classifier.py
+      sha256: 44756b6efa6d1e88ae1a2a6a1eef99ed3b9176e3d8b7343eb3334626bd1f8579
+    - path: src/sciopt/_vendor/sgpo/training/train_classifier.py
+      sha256: 55aa86e524196c7651499cb52a36e05c241093696f2a71cb386409c2b18d0a5c
+    - path: src/sciopt/_vendor/sgpo/util/__init__.py
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: src/sciopt/_vendor/sgpo/util/seed.py
+      sha256: ba92333931fe2096cf3469d28f51d63dc098a841221b259c644d5a438e76603c
+    - path: src/sciopt/reproduce/sgpo_compat.py
+      sha256: 3d9fa8744ff4055ccea661f69cf8f8773cff8f1a4aa2218c620ab6f9f6615dfb
+    - path: src/sciopt/reproduce/sgpo_flash_attn.py
+      sha256: 7a9e5eb8fa8f1c76b33483eb295820e787c62392818489272d0bedcff8d033e1
+    - path: src/sciopt/reproduce/sgpo_runner.py
+      sha256: e94c9fea933eeb10ed80814bf08e1dfbc76211875ed333df312274b50dc35a4e
+    - path: src/sciopt/reproduce/sgpo_tasks.py
+      sha256: 7750d36f5ca23f62fb99208b8ab00c5a7897d5079bc74a624262d92ec85dca88
+  rebuttal_representation_bo:
+    sha256: 7d6e4609c144604d9f82e0cbb9e0051b72147e487deb9748f06e7e004941c92f
+    file_count: 64
+    files:
+    - path: configs/experiments/representation_bo/ae_pool/brenan__vbll.yaml
+      sha256: 95228c422a789bedca7640ad882063d06bd58aedb30e0851cc624ef25cc8111b
+    - path: configs/experiments/representation_bo/ae_pool/d3r_dopamine__vbll.yaml
+      sha256: 9a0ef4f465fe3a665d170b00a842f656e887bc256a31b47451c5756e1b835874
+    - path: configs/experiments/representation_bo/ae_pool/deepstarr_dev__vbll.yaml
+      sha256: 4f973a9c5c1c3ca2c0453c6aca7c864d1cb85bcac9f098d56ed1da747f11d941
+    - path: configs/experiments/representation_bo/ae_pool/deepstarr_hk__vbll.yaml
+      sha256: 1c7b1c88adaec715d6c3496426e8bc98d5bb1c817b5b8a9d56da4b738b96b462
+    - path: configs/experiments/representation_bo/ae_pool/delta_opioid__vbll.yaml
+      sha256: cb22bc0195d967c76e423ec87f3c7e43595582e3e922733157c3baba672dc712
+    - path: configs/experiments/representation_bo/ae_pool/domingo_trna__vbll.yaml
+      sha256: 362f2556258605d341a334a0e0c3ae6e080a75f54b82abddb01533c6d6d75228
+    - path: configs/experiments/representation_bo/ae_pool/dream__vbll.yaml
+      sha256: a0cf0cf2963883ce642c36e0b90de92f01dd5bf575c4c89c1753907e94c0d18d
+    - path: configs/experiments/representation_bo/ae_pool/fx_factor_x__vbll.yaml
+      sha256: 8a88854dbc5436a59bd66d0139b3be6a67403272735a431a5c1ea586b288ff1a
+    - path: configs/experiments/representation_bo/ae_pool/gb1__vbll.yaml
+      sha256: 10b702db801cd82d9a34d4bcf5434ed12095f548fefb53053a9bf983184df31a
+    - path: configs/experiments/representation_bo/ae_pool/giacomelli__vbll.yaml
+      sha256: b900cef547e5c562548c63724b542ca69d7a96cb7949a8ba6c0c58f27fd4a2f7
+    - path: configs/experiments/representation_bo/ae_pool/gosai_k562__vbll.yaml
+      sha256: 8937db33959f8c0f1a1bff5cbcb010fde4106ff1ef87a17da78ecf20f4141b84
+    - path: configs/experiments/representation_bo/ae_pool/gosai_sknsh__vbll.yaml
+      sha256: 8f7e75cfb0fb02df03bbd0a02bfb9e8eb0f708109fa1484467ba5c7db965594c
+    - path: configs/experiments/representation_bo/ae_pool/haddox__vbll.yaml
+      sha256: 57875caebb69dbfa9abb2d9919e8f362c42f51a2a3d32feb8fad78d509faafc0
+    - path: configs/experiments/representation_bo/ae_pool/hairpin_ribozyme__vbll.yaml
+      sha256: 931959f14bbb75eb416dd38224f3bd01a0e56290170ab0081a094aa97f46d0f9
+    - path: configs/experiments/representation_bo/ae_pool/ke_mrna__vbll.yaml
+      sha256: b513477029fbfb62019ad3518a3ae1d4523fd493f749c09de813557403e533d0
+    - path: configs/experiments/representation_bo/ae_pool/pparg__vbll.yaml
+      sha256: 4579a8dc3428a4d42d96bdb87188d9357202a8d8532ce2f1a326fdfe0aedeb28
+    - path: configs/experiments/representation_bo/ae_pool/serotonin_5ht1a__vbll.yaml
+      sha256: bd08268abcf8702128fb5f718b87df753c976c5dda479681dffd431d9434b4e5
+    - path: configs/experiments/representation_bo/ae_pool/stiffler__vbll.yaml
+      sha256: 947bf5d95720ea6b8cf81f2d7edcc3331dd20d4818aa1e61f6e221cc4f698dce
+    - path: configs/experiments/representation_bo/ae_pool/sup4_trna_tyr__vbll.yaml
+      sha256: 6ac0996a31a7830f0b10d7d3aee3cdc84d9d5c039a289b7315ed896169fde93a
+    - path: configs/experiments/representation_bo/ae_pool/twister_ribozyme__vbll.yaml
+      sha256: 48541d28a22b39673e71224c337fd62938b7104e1436b8ee62d114e873dcc77c
+    - path: configs/experiments/representation_bo/dae_pool/brenan__vbll.yaml
+      sha256: c67014d275f2873f36ed82c292af512a117e268b678754c90660b91abaf319b2
+    - path: configs/experiments/representation_bo/dae_pool/d3r_dopamine__vbll.yaml
+      sha256: 6eb3c168e97d9873059c0ace35eaccbccef1424360f281824879503a29d7ebeb
+    - path: configs/experiments/representation_bo/dae_pool/deepstarr_dev__vbll.yaml
+      sha256: 2a7c6e84a392bda75e9a37761922cbca43f68274cdf72bd7ae49e51b6b3d6a5f
+    - path: configs/experiments/representation_bo/dae_pool/deepstarr_hk__vbll.yaml
+      sha256: 2eb908eef4dad78a131c8457073d3855c6f4f884cb8f83b1eb5030b71773d46e
+    - path: configs/experiments/representation_bo/dae_pool/delta_opioid__vbll.yaml
+      sha256: eb3a10992bec314a0d192eeff94ec805596be0dae691601c1d1afb2776a24cba
+    - path: configs/experiments/representation_bo/dae_pool/domingo_trna__vbll.yaml
+      sha256: 271ae602960681decf88c95dbc9618a8fc0e26d563739ac6bbf498bfde23a5aa
+    - path: configs/experiments/representation_bo/dae_pool/dream__vbll.yaml
+      sha256: e06e0fee49451c3600ef8739adfc4afe00cddab33a782cc2516884b84a482329
+    - path: configs/experiments/representation_bo/dae_pool/fx_factor_x__vbll.yaml
+      sha256: c48298080d249e09d7d0b048f3e74e3e9a931474f756577d4375f48be1b34ffb
+    - path: configs/experiments/representation_bo/dae_pool/gb1__vbll.yaml
+      sha256: 1682d243baf07d5a69b2012bf59015b0ee1d6e2dd68d5d47c0359b3bdb49f64a
+    - path: configs/experiments/representation_bo/dae_pool/giacomelli__vbll.yaml
+      sha256: 2a9db80f2d05c306527d05584d18a7b1485bc23bb30a9b1aab7ca79d34bedd06
+    - path: configs/experiments/representation_bo/dae_pool/gosai_k562__vbll.yaml
+      sha256: 94b32fc9a1db7f33cabad81695c6b48186b50374aae43975dedab82701950fbd
+    - path: configs/experiments/representation_bo/dae_pool/gosai_sknsh__vbll.yaml
+      sha256: 41b2a73cfcd9a98e13aeaaa9cd784e57032c777a9c3de0ef4b564611fe7e03a3
+    - path: configs/experiments/representation_bo/dae_pool/haddox__vbll.yaml
+      sha256: 85f51e0350442aeed480da760ea7470919f7ebc7a887d65ebeeb78d113addcf2
+    - path: configs/experiments/representation_bo/dae_pool/hairpin_ribozyme__vbll.yaml
+      sha256: d568c27900edb69113773c0754911f1a63482ee947bbc0c59cd6a5d69e7283b5
+    - path: configs/experiments/representation_bo/dae_pool/ke_mrna__vbll.yaml
+      sha256: 450b18ef0b9c2e8d4b372799d4135c406481185231a5ac5773841fbc2d858daf
+    - path: configs/experiments/representation_bo/dae_pool/pparg__vbll.yaml
+      sha256: 2ad356bfb838818aec00966c805a29031c5fb1bc7e6bd26baa08a7850feb42b9
+    - path: configs/experiments/representation_bo/dae_pool/serotonin_5ht1a__vbll.yaml
+      sha256: efb30183ab1c6826aa65c15a3653e27fa096036b153225f07f1e7ae1ea22581e
+    - path: configs/experiments/representation_bo/dae_pool/stiffler__vbll.yaml
+      sha256: 8d7752a2bcae0f0c76477c426902d72bdfed5553fff403a2d840624a47f46f4f
+    - path: configs/experiments/representation_bo/dae_pool/sup4_trna_tyr__vbll.yaml
+      sha256: b657e1479044ab9b8f21c7cc65a03bbe929f6e282adc4cb4ed5401dd22a58686
+    - path: configs/experiments/representation_bo/dae_pool/twister_ribozyme__vbll.yaml
+      sha256: 56ca132dda0ab7f99a3694f22d6731c040d6e3a8399e49d69acc705fb9449ef6
+    - path: configs/experiments/representation_bo/llm_t5base/brenan__vbll.yaml
+      sha256: a8f2cd3c2a2a597cda789d8829a0a3d377b8237e632157fee9d53e9076698492
+    - path: configs/experiments/representation_bo/llm_t5base/d3r_dopamine__vbll.yaml
+      sha256: 65eed4e18f72ea0cdd945e96e43ab0ff77c013ea6917a899360f9626bea9ee6c
+    - path: configs/experiments/representation_bo/llm_t5base/deepstarr_dev__vbll.yaml
+      sha256: cb7e0a816ae78c4bd8499cfa8b7f4a6cd93133f9a665b756a38d469dce7f0a5e
+    - path: configs/experiments/representation_bo/llm_t5base/deepstarr_hk__vbll.yaml
+      sha256: 66ffc8d40c1b0d591cd7fa1c6a7eeea16187432272efab24140ebceae8b92b4d
+    - path: configs/experiments/representation_bo/llm_t5base/delta_opioid__vbll.yaml
+      sha256: f885fd7afb29cbd0c7ee41b0527c6c6da2c9f7c28af04ed57979d5566b64fb3d
+    - path: configs/experiments/representation_bo/llm_t5base/domingo_trna__vbll.yaml
+      sha256: de22ac1a6cd07943a6c30d67b9442025eec1a9b9cf0eb9bdcd7bfb7fec4a00fe
+    - path: configs/experiments/representation_bo/llm_t5base/dream__vbll.yaml
+      sha256: b3495ec7c5b0d35df550bf90f2c9c241c740154f5745cf9fbfd8d594df4f8079
+    - path: configs/experiments/representation_bo/llm_t5base/fx_factor_x__vbll.yaml
+      sha256: 4238607f1b0cc0589beb47202e907ba89d2eaba2108deee428d7f71ee40894f7
+    - path: configs/experiments/representation_bo/llm_t5base/gb1__vbll.yaml
+      sha256: 0b5a925bb78e165ceef2b281ac3c7578f864a0751c62095e5e4c0aacab121a81
+    - path: configs/experiments/representation_bo/llm_t5base/giacomelli__vbll.yaml
+      sha256: abbb933866d9a74670b3d4a1e410fac559b74c471f93a78b545b21084c90d132
+    - path: configs/experiments/representation_bo/llm_t5base/gosai_k562__vbll.yaml
+      sha256: 2cc1384000ea66eae06c7b672dce070d578812f964856f2e02493dc34fcf13d5
+    - path: configs/experiments/representation_bo/llm_t5base/gosai_sknsh__vbll.yaml
+      sha256: 944dbb136eaf30c22ebbdcdf9ed5df10cf0cd376c4a8143176077267d5231f83
+    - path: configs/experiments/representation_bo/llm_t5base/haddox__vbll.yaml
+      sha256: 79aa04d4be4b7a515a2798a09a7544f0bcc0182aa7aafbdcb5af83ec440c322c
+    - path: configs/experiments/representation_bo/llm_t5base/hairpin_ribozyme__vbll.yaml
+      sha256: b83cac4d692aeefe4169d151966e9170f16fb57c8b8374e7357e61404183fc4a
+    - path: configs/experiments/representation_bo/llm_t5base/ke_mrna__vbll.yaml
+      sha256: a24332aff43f09de615cdffcfa826a0b7f02e47de93fd8531992483f9eae331b
+    - path: configs/experiments/representation_bo/llm_t5base/pparg__vbll.yaml
+      sha256: 15a592e3602a5219510584941e246c9248dec3512619fc629e5a82814a33676e
+    - path: configs/experiments/representation_bo/llm_t5base/serotonin_5ht1a__vbll.yaml
+      sha256: 22906a7578b71e9f398431b93f04fd879a69599b22bbf7037a3deb240223d26b
+    - path: configs/experiments/representation_bo/llm_t5base/stiffler__vbll.yaml
+      sha256: 9359be1d4da347305147f6bfa79feb7900800da2efe124922a5ac7800d474f72
+    - path: configs/experiments/representation_bo/llm_t5base/sup4_trna_tyr__vbll.yaml
+      sha256: ea8de95ccff40cbf8376488b3952c7bfa9f94e83459aa944eb2b53a7f8cdc5b3
+    - path: configs/experiments/representation_bo/llm_t5base/twister_ribozyme__vbll.yaml
+      sha256: d9b157857263d3788897b1314ee00f001d1d33a1d351919190d7bc673439d4f3
+    - path: configs/production/representation_controls.yaml
+      sha256: fb633ceaebaaa4ebfed7d0c06e8ec5a30e96e1f42768630eccfb9b48be651a65
+    - path: manifests/representation_assets.csv
+      sha256: 312f661f197e6571adca2a5d48b70d9f565e4300541fb769fd033902d4bf2b4c
+    - path: scripts/prefetch_paper_models.py
+      sha256: 53c06c48db0f6ac0f37ce875cb67b521a79e51366cf768ca98a6904b217c4fd6
+    - path: scripts/produce_representation_controls.py
+      sha256: 4908da7f34e599b7f788b6b2f0a6d84c829b0226076636d352801c394ac46f07
+  rebuttal_analyses:
+    sha256: 7f2733fc2f3d502ed256aa31f6d8ee57d23d5f1d5d340e4c55b4ef731d9662dd
+    file_count: 6
+    files:
+    - path: analysis/rebuild_evidence.py
+      sha256: a35b1692b36679dd9e845a76ab6da7130522ae935975f11f645bed71fd01c2aa
+    - path: analysis/verify_release.py
+      sha256: 85d9a3e390147e57aff2958926ca169bc8902a9f8bd3b8b5d66f3b3eccfed704
+    - path: manifests/claims.yaml
+      sha256: 57d7152d8f4445416dfefc26045cec3477ec0442ec21b6e0eeb4ec1d1130304d
+    - path: manifests/figures.yaml
+      sha256: 2d5bdef702fb6bdf2dc3c817993381a028340ceda2b3504769aa613d31003267
+    - path: src/sciopt/reproduce/figures.py
+      sha256: 2f3774ad38fce0fbdc7208aca0d9f8b562a9df3f7920b51725acd8160f87f218
+    - path: src/sciopt/reproduce/verify.py
+      sha256: 754c9dd753d4e0a4bcd6464a750275fc515d7a3ab3b318263102510824739a59

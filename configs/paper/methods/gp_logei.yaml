@@ -1,0 +1,38 @@
+feature_column: emb
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: kriging
+    batch_size: 1
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+acquisition:
+  class_path: botorch.acquisition.analytic.LogExpectedImprovement
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.gp.GP
+  init_args:
+    likelihood:
+      class_path: gpytorch.likelihoods.GaussianLikelihood
+      init_args:
+        noise_prior: null
+        noise_constraint: null
+        batch_shape:
+          class_path: torch.Size
+    covar_module:
+      class_path: gpytorch.kernels.ScaleKernel
+      init_args:
+        base_kernel:
+          class_path: gpytorch.kernels.MaternKernel
+          init_args:
+            nu: 2.5
+    mean_module:
+      class_path: gpytorch.means.ConstantMean
+    standardize: true
+    normalize: true
+    initial_noise_val: 1.0
+    noise_constraint: 0.001
+    initial_outputscale_val: 1.0
+    initial_lengthscale_val: 1.0
+    gp_lr: 0.2

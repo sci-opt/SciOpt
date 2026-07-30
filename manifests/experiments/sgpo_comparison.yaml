@@ -1,0 +1,48 @@
+schema_version: "1.0"
+id: sgpo_comparison
+kind: experiment
+family: sgpo
+description: Three landscapes, four methods, five paired frozen initializations.
+command: >-
+  sciopt-reproduce run --manifest sgpo_comparison --profile full --backend local
+configuration:
+  receipt: manifests/configuration_hashes.yaml#experiments.sgpo_comparison
+  native_configs: configs/paper/sgpo_comparison
+  sgpo_vendor: src/sciopt/_vendor/sgpo
+  upstream_commit_file: src/sciopt/_vendor/sgpo/UPSTREAM_COMMIT
+  third_party_notice: src/sciopt/_vendor/sgpo/NOTICE.md
+  initialization: configs/paper/sgpo_comparison/initialization
+  protocol:
+    initial_observations: 100
+    rounds_after_initialization: 9
+    requested_per_round: 100
+    objective_direction: canonical_maximize
+    seed_policy: Upstream initialization seeds 0..4 are normalized to release seeds 1..5.
+  seed_mapping:
+    release_seeds: [1, 2, 3, 4, 5]
+    default_execution_offset: -1
+    method_offsets: {}
+  overrides: []
+assets:
+  - sgpo_measured_pools
+  - sgpo_mdlm_checkpoints
+  - sgpo_esmc_embeddings
+matrix:
+  tasks: [gb1_4site, phoq, trpb_4site]
+  methods: [random, mlp_greedy, vbll_thompson, sgpo]
+  seeds: [1, 2, 3, 4, 5]
+  batch_sizes: [100]
+expected_cell_count: 60
+resources:
+  smoke: {runtime_minutes: 1, cpu: 2, memory_gb: 4, gpu: 0, model: mocked}
+  full: {runtime_gpu_hours: 110, cpu: 8, memory_gb: 64, gpu: 1, disk_gb: 15}
+output:
+  location: runs/sgpo_comparison
+  primary_result: results/primary/sgpo.parquet
+  schema: manifests/schemas/trajectory-v1.yaml
+  resume_key: [task, method, seed]
+status: externally_blocked_for_rerun
+blockers:
+  - MDLM checkpoint URLs and model-weight terms are not publicly resolved.
+  - The checksum-pinned ESM-C tables total about 980 MB and remain user-staged rather than bundled.
+offline_result_status: offline_verified

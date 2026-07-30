@@ -1,0 +1,96 @@
+{
+  "figures": [
+    {
+      "derived": [],
+      "id": "paper_figure_1",
+      "outputs": [
+        {
+          "path": "figures/paper/figure1_schematic.png",
+          "sha256": "4a35ac91306de9d45dcaa24a66b2b08a2a4fc1dd850300e4084bc667839c9db7"
+        },
+        {
+          "path": "figures/paper/figure1_schematic.pdf",
+          "sha256": "2753dfdeaa230c397ef0edd9aee30330fcde7f9df7ddcb0e72bb4e793b416d2b"
+        }
+      ]
+    },
+    {
+      "derived": [
+        {
+          "path": "results/derived/fmbo_sequential_by_modality.csv",
+          "sha256": "84fbadbad93b53436e2355c02922ef24fc5c8f21d1357050a64bdb3a688ee5fa"
+        }
+      ],
+      "id": "paper_figure_2",
+      "outputs": [
+        {
+          "path": "figures/paper/figure2_sequential_pareto.png",
+          "sha256": "49fab29c3e94d09499332d95250ec3b907d073b3c94bba3ee40ffb3e61e0db24"
+        },
+        {
+          "path": "figures/paper/figure2_sequential_pareto.pdf",
+          "sha256": "87ec6862acbb4865c3f79b81c3ea10cdd5510029f7fe4769f76ab273c53a2962"
+        }
+      ]
+    },
+    {
+      "derived": [
+        {
+          "path": "results/derived/fmbo_batch_scaling.csv",
+          "sha256": "8d41a924bf2346764aa551f9b91f84d90e10e5f3462dbbfd5d470c5f6334e486"
+        }
+      ],
+      "id": "paper_figure_3",
+      "outputs": [
+        {
+          "path": "figures/paper/figure3_batch_scaling.png",
+          "sha256": "5037668fa0914b0b45d820fac2550ad54b4026a2ac871757bd526e1ee19a307f"
+        },
+        {
+          "path": "figures/paper/figure3_batch_scaling.pdf",
+          "sha256": "d60284b210c7eae90a0e45ded574cbbf633d67aecf6de141ae89401d4583de5d"
+        }
+      ]
+    },
+    {
+      "derived": [
+        {
+          "path": "results/derived/llm_v2_matched_summary.csv",
+          "sha256": "6a9c82185ab07eec9f490eebe7c04fc91f80f256f66f8613c2e3173f85fc6144"
+        }
+      ],
+      "id": "paper_figure_4",
+      "outputs": [
+        {
+          "path": "figures/paper/figure4_llm_v2.png",
+          "sha256": "92dd52175909b61e452ecd423b5aaf7e556bed595b767a8c23166080e0c992f9"
+        },
+        {
+          "path": "figures/paper/figure4_llm_v2.pdf",
+          "sha256": "f1378dab7b284aa95a6c0b5320101b506a663c8a4106ee3ed376287cae10b61c"
+        }
+      ]
+    },
+    {
+      "derived": [
+        {
+          "path": "results/derived/sgpo_figure_data.csv",
+          "sha256": "bd70e5ad2828f36b1f7daaec02881a0eab3d306ec32e973ffbcc8c6e969c1ee7"
+        }
+      ],
+      "id": "paper_figure_5",
+      "outputs": [
+        {
+          "path": "figures/paper/figure5_sgpo.png",
+          "sha256": "11c151bd683ab35b5256f4cf2158a6ea539d544f6946460c65bf2cd43a509fc2"
+        },
+        {
+          "path": "figures/paper/figure5_sgpo.pdf",
+          "sha256": "94cc1399c4d16ed8adf3307e86c10caca136eb72fbf8674e81b9e4490d471ef0"
+        }
+      ]
+    }
+  ],
+  "generator": "sciopt.reproduce.figures",
+  "schema_version": "1.0"
+}

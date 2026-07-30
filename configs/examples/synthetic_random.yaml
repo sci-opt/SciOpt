@@ -1,0 +1,25 @@
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: examples/synthetic_pool.csv
+    input_column: candidate
+    target_column: objective
+    maximize: true
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: identity
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 8
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: random
+    batch_size: 1
+run:
+  n_iters: 5
+  seed: 42

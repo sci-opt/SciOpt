@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: llm_v2_matched_fmbo
+kind: experiment
+family: fmbo
+description: Three learned FMBO methods evaluated on the 49 LLM-v2 candidate pools under the same initialization policy and aligned seed labels.
+command: >-
+  sciopt-reproduce run --manifest llm_v2_matched_fmbo
+  --profile full --backend local
+configuration:
+  receipt: manifests/configuration_hashes.yaml#experiments.llm_v2_matched_fmbo
+  cohort: configs/experiments/llm_v2/tasks
+  method_contract: configs/paper/method_contract.yaml
+  rounds: 100
+  initial_observations: 96
+  objective_direction: canonical_maximize
+  supporting_method: random
+  initialization_alignment:
+    policy: Uniform seeded selection of 96 candidates after excluding the upper half of each run pool.
+    seed_labels: [1, 2, 3, 4, 5]
+    candidate_identity: Not asserted; candidate identifiers are intentionally absent from the sanitized trajectories.
+  pool_matching:
+    exact_subsample: Copy each LLM-v2 task's frozen subsample_path when present.
+    gb1: Disable embedding-space deduplication so the full-pool LLM and FMBO arms see identical rows.
+    remaining_full_pool: Use the declared full-pool policy; nine tasks retain the disclosed embedding-dedup differences in the shipped evidence.
+  seed_mapping:
+    release_seeds: [1, 2, 3, 4, 5]
+    default_execution_offset: 0
+    method_offsets: {}
+  overrides: []
+assets: [paper_task_pool, primary_foundation_model_embeddings]
+matrix:
+  tasks: {from_configs: configs/experiments/llm_v2/tasks/*/*.yaml}
+  methods: [mlp_greedy, vbll, gp_logei]
+  seeds: [1, 2, 3, 4, 5]
+  batch_sizes: [1]
+expected_cell_count: 735
+supporting_cells: 245
+resources:
+  smoke: {runtime_minutes: 1, cpu: 2, memory_gb: 4, gpu: 0, disk_gb: 1}
+  full: {runtime_gpu_hours: 180, cpu: 8, memory_gb: 64, gpu: 1, disk_gb: 80}
+output:
+  location: runs/llm_v2_matched_fmbo
+  primary_result: results/primary/llm_v2_matched_fmbo.parquet
+  schema: manifests/schemas/trajectory-v1.yaml
+  resume_key: [task, method, seed]
+status: offline_verified

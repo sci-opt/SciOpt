@@ -1,0 +1,2 @@
+task,n_seeds,nbsf_mean,nbsf_median,top5_mean,top5_median,global_optimum_hits,global_optimum_hit_rate
+gb1,5,0.375094158235067,0.323059743258923,13.8,11,0,0

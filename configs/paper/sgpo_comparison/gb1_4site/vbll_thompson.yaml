@@ -1,0 +1,74 @@
+paper:
+  task: gb1_4site
+  method: vbll_thompson
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/protein/gb1_4site/gb1_4site.parquet
+    input_column: Seq_56aa
+    target_column: Fitness
+    candidate_id_column: Combo
+    maximize: true
+    exclude_above: false
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.featurization.base.Featurizer
+      init_args:
+        representation: cached_parquet_embeddings
+        parquet_path: embeddings/esmc_600m__gb1_4site.parquet
+        parquet_sequence_column: sequence
+        parquet_embedding_column: emb
+    initializer:
+      class_path: sciopt.initialization.initializers.ManifestInitializer
+      init_args:
+        manifest_path: configs/paper/sgpo_comparison/initialization/gb1_4site/seed_{seed}.csv
+        data_path: datasets/benchmarks/protein/gb1_4site/gb1_4site.parquet
+        candidate_column: Combo
+        manifest_column: candidate_id
+        n_initial: 100
+run:
+  n_iters: 9
+  seed: -1
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: thompson_sampling
+    batch_size: 100
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+    ts_diversity_method: projection_residual
+    ts_residual_delta: 0.001
+    ts_max_resamples: 5
+    ts_residual_eps: 1.0e-08
+acquisition:
+  class_path: sciopt.bo.acquisition.ThompsonSampling
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.vbll.VBLL
+  init_args:
+    num_layers: 1
+    hidden_features: 128
+    activation: elu
+    parameterization: dense
+    prior_scale: 1.0
+    wishart_scale: 10
+    dof: 10.0
+    regularization_scaling: linear
+    vbll_layer_type: regression
+    standardize: true
+    normalize: false
+    num_epochs: 3000
+    patience: 100
+    convergence_criterion: patience
+    batch_size: 64
+    gradient_accumulation_steps: 1
+    lr: 0.001
+    wd: 0.001
+    clip_val: 1.0
+    scheduler: cosine
+    warmup_epochs: 5
+    loss_smoothing: 0.5
+    enable_recursive_updates: false
+    event_trigger_threshold: 0.0
+    reinitialize_each_iteration: true

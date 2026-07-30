@@ -1,0 +1,104 @@
+version: 1
+cohort_manifest: configs/paper/cohort.yaml
+output_schema:
+  row_id: int64
+  sequence: string
+  target: float32
+  pll: float32
+  ppl: float32
+  emb: fixed_size_list<float16>
+compression: zstd
+
+# Operational settings used to create the cached features consumed by SciOpt.
+# Scientific identity (model ID, immutable revision, dimension, and output
+# path) remains authoritative in cohort.yaml and is cross-checked at runtime.
+models:
+  esmc_600m:
+    set: primary
+    modality: protein
+    backend: esmc
+    batch_size: 32
+    max_length: 1024
+    pll_method: unmasked_wild_type_log_likelihood
+    pll_normalization: per_non_special_token
+    dependency_extra: embeddings-protein
+
+  chemfm_1b:
+    set: primary
+    modality: chemistry
+    backend: hf_causal_lm
+    batch_size: 16
+    max_length: 256
+    trust_remote_code: true
+    pll_method: autoregressive_next_token
+    pll_normalization: per_non_special_next_token
+    dependency_extra: embeddings-chemistry
+
+  rnafm:
+    set: primary
+    modality: rna
+    backend: hf_masked_lm
+    batch_size: 64
+    max_length: 1024
+    pll_method: unmasked_wild_type_log_likelihood
+    pll_normalization: per_non_special_token
+    dependency_extra: embeddings-rna
+
+  ntv3_650m:
+    set: primary
+    modality: dna
+    backend: ntv3_kstripe
+    batch_size: 64
+    max_length: 1024
+    pad_to_multiple_of: 128
+    mask_stripes: 7
+    trust_remote_code: true
+    remote_code_model_id: InstaDeepAI/ntv3_base_model
+    remote_code_revision: 7ccbcb20346da9eaa6bb3a0b3bc04fc3a17e17a2
+    load_dtype: float32
+    pll_method: kstripe_masked_pll_K7
+    pll_normalization: per_masked_position
+    dependency_extra: embeddings-dna
+
+  saprot_650m:
+    set: alternative
+    modality: protein
+    backend: saprot
+    batch_size: 16
+    max_length: 1024
+    structure_path: embeddings/structures/{task}/all_3di.parquet
+    pll_method: amino_acid_marginalized_over_3di
+    pll_normalization: per_non_special_token
+    dependency_extra: embeddings-protein
+
+  smited_289m:
+    set: alternative
+    modality: chemistry
+    backend: smited
+    batch_size: 32
+    max_length: 202
+    pll_method: reconstruction_cross_entropy
+    pll_normalization: per_non_special_token
+    dependency_extra: embeddings-chemistry
+
+  rinalmo_giga:
+    set: alternative
+    modality: rna
+    backend: hf_masked_lm
+    batch_size: 32
+    max_length: 1024
+    pll_method: unmasked_wild_type_log_likelihood
+    pll_normalization: per_non_special_token
+    dependency_extra: embeddings-rna
+
+  evo2_1b_base:
+    set: alternative
+    modality: dna
+    backend: evo2
+    batch_size: 8
+    max_length: 1024
+    intermediate_layer: blocks.22.mlp.l3
+    final_layer: norm
+    pll_method: autoregressive_next_token
+    pll_normalization: per_non_special_next_token
+    dependency_extra: embeddings-dna

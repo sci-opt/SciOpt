@@ -1,0 +1,4 @@
+method,method_display,n_tasks,task_cells_with_5_seeds,task_cells_with_4_seeds,min_iterations,max_iterations,records,repeated_records,coverage_status
+gp,GP,61,28,33,5,5,1530,170,published_incomplete_seed_dumps_disclosed
+vbll,VBLL,61,48,13,5,5,1460,0,published_incomplete_seed_dumps_disclosed
+mlp_ensemble,MLP Ensemble,61,9,52,5,5,1280,15,published_incomplete_seed_dumps_disclosed

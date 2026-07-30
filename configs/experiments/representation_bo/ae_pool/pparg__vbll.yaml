@@ -1,0 +1,72 @@
+# ==============================================================================
+# VBLL Optimized + Thompson Sampling (bn128 hp-stack + dense + 1/N reg) on pparg
+# ==============================================================================
+# FM: ChemFM/ChemFM-1B (parquet prefix chemfm_1b)
+# Surrogate: VBLL num_layers=1 + hidden=128 bottleneck over 2048-d FM embeddings,
+# dense posterior, 1/N reg, wishart_scale=10, dof=10. Optim stack (lr=1e-3,
+# batch=64, convergence=patience). Acquisition: Thompson Sampling.
+# Init: 96 points below median; BO: 100 iters × batch_size=1; direction: MAXIMIZE
+# GPU (generic accelerator).
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/chemistry/molecules/pparg/pparg_10k.csv
+    input_column: smiles
+    target_column: y
+    maximize: true
+    exclude_above: true
+    exclude_quantile: 0.5
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: cached_parquet_embeddings
+        parquet_path: embeddings/enriched/chemistry/ae_pool__pparg.parquet
+        parquet_sequence_column: sequence
+        parquet_embedding_column: emb
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 96
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: thompson_sampling
+    batch_size: 1
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+acquisition:
+  class_path: sciopt.bo.acquisition.ThompsonSampling
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.vbll.VBLL
+  init_args:
+    num_layers: 1
+    hidden_features: 128
+    activation: elu
+    parameterization: dense
+    prior_scale: 1.0
+    wishart_scale: 10
+    dof: 10.0
+    regularization_scaling: linear
+    vbll_layer_type: regression
+    standardize: true
+    normalize: false
+    num_epochs: 3000
+    patience: 100
+    convergence_criterion: patience
+    batch_size: 64
+    gradient_accumulation_steps: 1
+    lr: 0.001
+    wd: 0.001
+    clip_val: 1.0
+    scheduler: cosine
+    warmup_epochs: 5
+    loss_smoothing: 0.5
+    enable_recursive_updates: false
+    event_trigger_threshold: 0.0
+run:
+  n_iters: 100
+  seed: -1

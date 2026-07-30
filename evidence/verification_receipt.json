@@ -1,0 +1,36 @@
+{
+  "claim_class": "simulation_or_benchmark",
+  "verifier_class": "independent_numerical_rerun",
+  "decision": "accept",
+  "analysis_unit": "task after averaging exactly five seeds",
+  "assumptions_tested": [
+    "61 tasks and four core methods are present",
+    "each task and method has seeds 1 through 5",
+    "whole two-component task vectors are sign-flipped",
+    "modality sign tests are exhaustive",
+    "aggregate sign tests use the fixed 200000-draw sample",
+    "Holm family boundaries match the evidence plan",
+    "Hotelling T-squared is invariant to extreme endpoint rescaling",
+    "equal weighting of 54 exact candidate-pool clusters is reproduced",
+    "mean-aligned marginal sign-flip sensitivity is reproduced"
+  ],
+  "failure_cases_checked": [
+    "singular covariance handled by pseudoinverse",
+    "missing endpoint or seed fails cohort construction",
+    "method pairing occurs only after task alignment",
+    "shared candidate pools are collapsed before cluster sensitivity inference"
+  ],
+  "tolerance_absolute": 2e-10,
+  "hotelling_and_sign_p_rows_checked": 33,
+  "holm_values_checked": 183,
+  "code": "analysis/rebuild_evidence.py and src/sciopt/reproduce/verify.py",
+  "inputs": [
+    "evidence/tables/headline_endpoints.csv",
+    "evidence/tables/headline_aggregate.csv",
+    "evidence/tables/headline_modality.csv",
+    "evidence/tables/within_neural.csv",
+    "evidence/tables/task_pool_metadata.csv",
+    "evidence/tables/headline_pool_cluster_sensitivity.csv",
+    "evidence/tables/headline_mean_signflip_sensitivity.csv"
+  ]
+}

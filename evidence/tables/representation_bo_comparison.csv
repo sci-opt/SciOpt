@@ -1,0 +1,5 @@
+metric,alternative,n_tasks,seed_coverage,fm_mean,alternative_mean,difference_fm_minus_alternative,ci_low,ci_high,fm_wins,p_raw,p_holm,holm_family
+top5_count,ae_pool,20,5/5,24.25,15.51,8.74,3.02,15.63,16,0.00365447998046875,0.0182723999023438,"2 metrics x 3 controls: ae_pool, dae_pool, llm_t5base"
+top5_count,dae_pool,20,5/5,24.25,13.05,11.2,5.49,17.62,16,0.0012398205261794,0.00743892315707637,"2 metrics x 3 controls: ae_pool, dae_pool, llm_t5base"
+nbsf,ae_pool,20,5/5,0.859169572795366,0.783087619647225,0.0760819531481407,0.012699046044898,0.154023327325654,12,0.105398178100586,0.210796356201172,"2 metrics x 3 controls: ae_pool, dae_pool, llm_t5base"
+nbsf,dae_pool,20,5/5,0.859169572795366,0.759128024023607,0.100041548771758,0.0298457728507642,0.189991821680589,12,0.0531692504882812,0.208806174806764,"2 metrics x 3 controls: ae_pool, dae_pool, llm_t5base"

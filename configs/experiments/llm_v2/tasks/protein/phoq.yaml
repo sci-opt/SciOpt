@@ -1,0 +1,70 @@
+# ==============================================================================
+# LLM In-Context BO (Qwen/Qwen3.6-35B-A3B-FP8) on phoq
+# ==============================================================================
+# Pure in-context candidate selection — no surrogate, no acquisition function.
+# Backend: vLLM with FP8 KV cache + prefix caching; see configs/production/qwen_vllm.yaml.
+# Pool: None-candidate fixed subsample (datasets/subsamples/phoq_None.npy); variants rendered as mutation tuples vs WT (mutation_encoding=true).
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/protein/phoq/phoq_10k.csv
+    input_column: sequence
+    target_column: Fitness
+    maximize: true
+    exclude_above: true
+    exclude_quantile: 0.5
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: identity
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 96
+bo:
+  class_path: sciopt.bo.llm_optimizer.LLMOptimizer
+  init_args:
+    llm_model_name: Qwen/Qwen3.6-35B-A3B-FP8
+    llm_model_revision: 95a723d08a9490559dae23d0cff1d9466213d989
+    backend: vllm
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.90
+    enable_prefix_caching: true
+    trust_remote_code: true
+    max_model_len: 262144
+    max_tokens: 32768
+    kv_cache_dtype: fp8
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 1.5
+    batch_size: 1
+    n_iters: 100
+    round_0_top_k: 96
+    prompt_config:
+      expert_role: protein biochemist
+      sequence_type: amino acid sequence
+      metric_name: PhoQ Fitness
+      seq_col_name: Sequence
+      task_description: Histidine kinase PhoQ 4-site combinatorial library. Fitness
+        measures PhoP-mediated growth signal under selection.
+      representation_guide: 'Sequences use amino acid single-letter code. Key properties:
+        hydrophobic (A, V, L, I, M, F, W, P), polar (S, T, Y, N, Q), charged (D, E,
+        K, R, H), special (C disulfide, G flexible, P rigid).'
+    mutation_encoding: true
+    library_metadata:
+      variable_positions:
+      - 50
+      - 51
+      - 54
+      - 55
+      wt_at_positions:
+      - A
+      - V
+      - S
+      - T
+run:
+  n_iters: 100
+  seed: -1

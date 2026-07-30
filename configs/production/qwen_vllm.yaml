@@ -1,0 +1,89 @@
+schema_version: "1.0"
+id: qwen_vllm_production
+purpose: Exact isolated runtime for the clean Qwen LLM-v2 experiment.
+
+model:
+  id: Qwen/Qwen3.6-35B-A3B-FP8
+  revision: 95a723d08a9490559dae23d0cff1d9466213d989
+  transformers_version: 4.57.6
+
+toolchain:
+  python: 3.12.11
+  cuda_toolkit_distribution: 12.9.1
+  cuda_compiler_release: "12.9"
+  gcc: 13.2.0
+  cmake: 3.31.6
+  pytorch: 2.11.0
+  torchvision: 0.26.0
+  torchaudio: 2.11.0
+  pytorch_cuda_index: https://download.pytorch.org/whl/cu129
+  vllm:
+    repository: https://github.com/vllm-project/vllm.git
+    commit: e9f331d72e90f34614363101528afe6c6fcdf7c5
+    install: source
+    build_isolation: false
+    dependency_source:
+      runtime: requirements/cuda.txt
+      build: requirements/build/cuda.txt
+  sciopt_runtime_packages:
+    botorch: 0.15.1
+    gpytorch: "1.14"
+    linear-operator: "0.6"
+    scikit-learn: 1.7.2
+    pandas: 2.3.3
+    pyarrow: 25.0.0
+    pyyaml: 6.0.3
+    numpy: 1.26.4
+
+runtime_environment:
+  VLLM_USE_V1: "1"
+  TOKENIZERS_PARALLELISM: "false"
+
+engine:
+  backend: vllm
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.90
+  max_model_len: 262144
+  kv_cache_dtype: fp8
+  enable_prefix_caching: true
+  trust_remote_code: true
+
+sampling:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 1.5
+  max_tokens:
+    default: 32768
+    task_overrides:
+      gosai_hepg2: 24576
+      gosai_k562: 24576
+      gosai_sknsh: 24576
+
+execution:
+  process_layout: one model process per task
+  seeds_per_process: [1, 2, 3, 4, 5]
+  reset_between_seeds:
+    - optimizer observation and candidate state
+    - deterministic random-number generators
+    - mutation-rendering and context-overflow state
+    - trace destination
+    - vLLM prefix cache
+  authoritative_results: local files
+  external_tracker_required: false
+  credential_values_allowed_in_config: false
+  raw_payloads_allowed_in_release_results: false
+
+hardware:
+  gpu_count_used_by_engine: 1
+  gpu_memory_gb_minimum: 80
+  note: The exact engine uses tensor parallelism 1; larger allocations do not change that contract.
+
+build:
+  command: >-
+    bash scripts/build_qwen_vllm_env.sh
+    --prefix .qwen-vllm
+    --source-dir .qwen-vllm-source
+  core_lock_integration: isolated
+  reason: The CUDA source build is intentionally separate from the CPU verification environment.
+  source_import: Run from the release root with PYTHONPATH=src; the isolated environment does not rewrite project metadata or the CPU lock.

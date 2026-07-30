@@ -1,0 +1,60 @@
+# ==============================================================================
+# LLM In-Context BO (Qwen/Qwen3.6-35B-A3B-FP8) on laser_multi10k
+# ==============================================================================
+# Pure in-context candidate selection — no surrogate, no acquisition function.
+# Backend: vLLM with FP8 KV cache + prefix caching; see configs/production/qwen_vllm.yaml.
+# Pool: 2537-candidate fixed subsample (datasets/subsamples/laser_multi10k_2537.npy).
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/chemistry/molecules/laser_multi10k/laser_multi10k_10k.csv
+    input_column: SMILES
+    target_column: Fluorescence Oscillator Strength
+    maximize: true
+    exclude_above: true
+    exclude_quantile: 0.5
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: identity
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 96
+    subsample_path: datasets/subsamples/laser_multi10k_2537.npy
+bo:
+  class_path: sciopt.bo.llm_optimizer.LLMOptimizer
+  init_args:
+    llm_model_name: Qwen/Qwen3.6-35B-A3B-FP8
+    llm_model_revision: 95a723d08a9490559dae23d0cff1d9466213d989
+    backend: vllm
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.90
+    enable_prefix_caching: true
+    trust_remote_code: true
+    max_model_len: 262144
+    max_tokens: 32768
+    kv_cache_dtype: fp8
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 1.5
+    batch_size: 1
+    n_iters: 100
+    round_0_top_k: 96
+    prompt_config:
+      expert_role: materials scientist
+      sequence_type: molecule
+      metric_name: Fluorescence Oscillator Strength
+      seq_col_name: SMILES
+      task_description: Laser dye molecules optimized for fluorescence. Fitness measures
+        oscillator strength. Conjugation length, donor-acceptor character, and rigidity
+        of the chromophore affect fluorescence.
+      representation_guide: Molecules are represented as SMILES strings. Aromatic
+        rings use lowercase (c1ccccc1), branches in parentheses, double bonds with
+        =. Functional groups, ring systems, and electronic effects drive properties.
+run:
+  n_iters: 100
+  seed: -1

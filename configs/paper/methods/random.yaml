@@ -1,0 +1,8 @@
+feature_column: identity
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: random
+    batch_size: 1
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null

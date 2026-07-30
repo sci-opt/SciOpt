@@ -1,0 +1,104 @@
+{
+  "generator": "analysis/rebuild_evidence.py",
+  "human_promotion": "not_performed",
+  "outputs": [
+    {
+      "path": "evidence/tables/alt_backbone_aggregate_pareto.csv",
+      "sha256": "f10e397ae82bc3436a3371160c3c848eb1378c9b444aeebb0298d3e0961d77ac"
+    },
+    {
+      "path": "evidence/tables/alt_backbone_metric_ranks.csv",
+      "sha256": "d2d0ff4c4336a9d50f0244b75b50f9eaa3ff80da33e661d4523c639c68f08608"
+    },
+    {
+      "path": "evidence/tables/calibration_elite_coverage.csv",
+      "sha256": "b80454a3214f39401f7fa427fd8be66364a38ca8efd676691d898ba58fbfe125"
+    },
+    {
+      "path": "evidence/tables/calibration_elite_direction.csv",
+      "sha256": "c078c0c9b19463915213fd7fd799b30b8942eb43c83fe190560f7c9a20ccc8f0"
+    },
+    {
+      "path": "evidence/tables/calibration_elite_summary.csv",
+      "sha256": "f2d53203cc866fcf623df6e39cc7aaba88863d48b15ee48f7c4641e1ee03d558"
+    },
+    {
+      "path": "evidence/tables/headline_aggregate.csv",
+      "sha256": "8dfa98a1dc4630a945b1b14b7cf8753c607b2923b8c8f209445ccae82f00f40b"
+    },
+    {
+      "path": "evidence/tables/headline_endpoints.csv",
+      "sha256": "5d58cb838338244e69e051223073d8f62cf10ebf4b99ee5d821f57572361b7bf"
+    },
+    {
+      "path": "evidence/tables/headline_hierarchical_ci_sensitivity.csv",
+      "sha256": "651596a6416929d2f35bf739500dfe936742fd3dc0b2ae13dbbfe651cecaa9f8"
+    },
+    {
+      "path": "evidence/tables/headline_mean_signflip_sensitivity.csv",
+      "sha256": "e3a8d77e62d6cfa07da6d8d395a236e36a6f2c6a65affb77efd7a6f06b8794e6"
+    },
+    {
+      "path": "evidence/tables/headline_modality.csv",
+      "sha256": "a49945de4c09594ed1b91120d21e2fc2b557631a8445f397005ecb997222c6fc"
+    },
+    {
+      "path": "evidence/tables/headline_pool_cluster_sensitivity.csv",
+      "sha256": "5f8b51593aa671f936ec2facc3c9a5fb0d3786a5aa2782e96f43b0e469c7d4d3"
+    },
+    {
+      "path": "evidence/tables/llm_audit.csv",
+      "sha256": "50ad9f37bf1c194c799a0c93fa5cd888566dc7f7207bade5432621e329c46022"
+    },
+    {
+      "path": "evidence/tables/llm_gb1_summary.csv",
+      "sha256": "312fd3abc4571e1c737a95b3b193993ff8d52644966f844a883c0bb2a0afd6c0"
+    },
+    {
+      "path": "evidence/tables/llm_matched_comparison.csv",
+      "sha256": "e79f5f94695e0a0ec163ddb9334cc5b99062f4fa0a8417df675b73da7095f989"
+    },
+    {
+      "path": "evidence/tables/llm_pool_matching.csv",
+      "sha256": "72118c84f990e6ad417dbf62f1259ab6317b8be5fcc0fe3a497438e137713659"
+    },
+    {
+      "path": "evidence/tables/q3_neural_family_significance.csv",
+      "sha256": "4d62d0b25c755a9641a932ab4fa25300a0203c43c6f03d3bfc19953c31cbb5e3"
+    },
+    {
+      "path": "evidence/tables/q3_neural_vs_individual_significance.csv",
+      "sha256": "3e0a3649b997faeadcd42806695d5a3af36608cf1fefa649b0485b712c216022"
+    },
+    {
+      "path": "evidence/tables/recovery_by_scope_method.csv",
+      "sha256": "87c3ebc42a665907f12c2cbaba5f2dd8cc4873e668492c300ad7b746975505f9"
+    },
+    {
+      "path": "evidence/tables/recovery_pool_relationships.csv",
+      "sha256": "38111e8d2d7eae5d11c22c45be65fa3fe4bf9938d8c299a88e4c06e733d789ae"
+    },
+    {
+      "path": "evidence/tables/recovery_rank_stability.csv",
+      "sha256": "cd2c4ab239468e08e16f5cdf86826c74ae869c3c02d71b7d402d4980675fea24"
+    },
+    {
+      "path": "evidence/tables/representation_bo_comparison.csv",
+      "sha256": "b247abeaebb0d9e7b075e3f0291e8576e03663e4fbf9e6359930b1f515ae732e"
+    },
+    {
+      "path": "evidence/tables/sgpo_summary.csv",
+      "sha256": "d123ddcf53d7a8b46e1b3433547f6447ab75872f454a644b23e16dedcaaf2423"
+    },
+    {
+      "path": "evidence/tables/task_pool_metadata.csv",
+      "sha256": "fc0a41619fa7c29a3380d3f3a4633b9cc2d2d749c348bd695768de277d4c9be8"
+    },
+    {
+      "path": "evidence/tables/within_neural.csv",
+      "sha256": "89284d716eecba6bf4d8368f42853a879084feb1a807277067ad3f07a293b006"
+    }
+  ],
+  "quick": false,
+  "schema_version": "1.0"
+}

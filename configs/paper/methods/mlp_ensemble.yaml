@@ -1,0 +1,27 @@
+feature_column: emb
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: thompson_sampling
+    batch_size: 1
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+acquisition:
+  class_path: sciopt.bo.acquisition.ThompsonSampling
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.ensemble.Ensemble
+  init_args:
+    n_members: 5
+    hidden_features: 128
+    num_layers: 1
+    activation: elu
+    standardize: true
+    normalize: false
+    num_epochs: 3000
+    patience: 100
+    batch_size: 32
+    lr: 0.0003
+    wd: 0.001
+    clip_val: 1.0

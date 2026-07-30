@@ -1,0 +1,2 @@
+cohort,n_runs,n_rounds,random_fallback_rounds,random_fallback_rate,identifier_status,mean_selected_id_fitness_rho,status
+clean_llm_icbo_v2,245,24500,12,0.0004897959183673,seeded permutation of identifier labels,,usable

@@ -1,0 +1,56 @@
+schema_version: "1.0"
+id: fmbo_alternative_backbone
+kind: experiment
+family: fmbo
+description: Primary-versus-alternative foundation-model endpoint comparison.
+command: >-
+  sciopt-reproduce run --manifest fmbo_alternative_backbone
+  --profile full --backend local
+configuration:
+  receipt: manifests/configuration_hashes.yaml#experiments.fmbo_alternative_backbone
+  cohort: configs/paper/cohort.yaml
+  method_contract: configs/paper/method_contract.yaml
+  backbones: configs/paper/cohort.yaml#foundation_models.alternative
+  rounds: 100
+  initial_observations: 96
+  objective_direction: canonical_maximize
+  seed_mapping:
+    release_seeds: [1, 2, 3, 4, 5]
+    default_execution_offset: 0
+    method_offsets: {mlp_ensemble: -1}
+  overrides:
+    - Random is representation independent and reuses the primary trajectory.
+matrix:
+  tasks: {from_cohort: paper61}
+  methods:
+    - random
+    - zero_shot
+    - rf_greedy
+    - linear_greedy
+    - mlp_greedy
+    - rf_logei
+    - gp_logei
+    - mlp_ensemble
+    - vbll
+  seeds: [1, 2, 3, 4, 5]
+  batch_sizes: [1]
+expected_cell_count: 2745
+resources:
+  smoke: {runtime_minutes: 1, cpu: 2, memory_gb: 4, gpu: 0, disk_gb: 1}
+  full: {runtime_gpu_hours: 900, cpu: 8, memory_gb: 64, gpu: 1, disk_gb: 250}
+assets: [paper_task_pool, alternative_foundation_model_embeddings]
+output:
+  location: runs/fmbo_alternative_backbone
+  primary_result: results/primary/fmbo_alternative_backbone.parquet
+  schema: manifests/schemas/trajectory-v1.yaml
+  resume_key: [task, method, seed]
+status: frozen_published_incomplete
+known_gap:
+  completed_cells: 2743
+  missing_cells: 2
+  affected_method: mlp_ensemble
+  cell_ledger: manifests/gaps/fmbo_alternative_backbone_missing_cells.csv
+  cells:
+    - {task: cpeb3_ribozyme, seed: 5}
+    - {task: zhang_line1_full_ribozyme, seed: 5}
+  consequence: Both runs stopped early and are excluded from endpoint inference.

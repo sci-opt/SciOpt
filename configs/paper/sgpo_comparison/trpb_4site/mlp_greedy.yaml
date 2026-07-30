@@ -1,0 +1,55 @@
+paper:
+  task: trpb_4site
+  method: mlp_greedy
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/protein/trpb_4site/trpb_4site_sgpo_comparison.parquet
+    input_column: Seq_100aa
+    target_column: Fitness
+    candidate_id_column: Combo
+    maximize: true
+    exclude_above: false
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.featurization.base.Featurizer
+      init_args:
+        representation: cached_parquet_embeddings
+        parquet_path: embeddings/esmc_600m__trpb_4site.parquet
+        parquet_sequence_column: sequence
+        parquet_embedding_column: emb
+    initializer:
+      class_path: sciopt.initialization.initializers.ManifestInitializer
+      init_args:
+        manifest_path: configs/paper/sgpo_comparison/initialization/trpb_4site/seed_{seed}.csv
+        data_path: datasets/benchmarks/protein/trpb_4site/trpb_4site_sgpo_comparison.parquet
+        candidate_column: Combo
+        manifest_column: candidate_id
+        n_initial: 100
+run:
+  n_iters: 9
+  seed: -1
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: kriging
+    batch_size: 100
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+acquisition:
+  class_path: sciopt.bo.acquisition.ArgMax
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.deterministic.DeterministicHead
+  init_args:
+    hidden_features: 128
+    num_layers: 1
+    activation: elu
+    standardize: true
+    num_epochs: 3000
+    patience: 100
+    batch_size: 32
+    lr: 0.0003
+    wd: 0.001
+    clip_val: 1.0

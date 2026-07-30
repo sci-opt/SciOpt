@@ -1,0 +1,12 @@
+name: GB1_quad
+data_path: data/GB1_quad/fitness.csv
+pretrain_data_prefix: data/GB1/ #reuse GB1 MSA provenance (the MDLM checkpoint is GB1)
+full_seq: MQYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTE
+seq_len: 56
+residues: [39, 40, 41, 54]  # Wu 2016 quad positions (1-indexed)
+seed: 42
+#alphabet: 'ACDEFGHIKLMNPQRSTVWYBZXJOU'
+#alphabet_size: 26
+alphabet: 'ACDEFGHIKLMNPQRSTVWYBZXJOU-*#@!'
+alphabet_size: 31 #don't hardcode this in the future
+oracle_model_path: oracle/checkpoints/GB1

@@ -1,0 +1,69 @@
+schema_version: "1.0"
+id: saprot_structure_inputs
+description: Frozen row-aligned structural-alphabet inputs for the alternative protein backbone.
+
+consumer:
+  model_id: westlake-repl/SaProt_650M_AF2
+  model_revision: d9b9ad00ef61c0990e611b2b43f2231c7de24b38
+  backend: src/sciopt/parquet_backends.py#_saprot
+  runtime_config: configs/paper/parquet_production.yaml#models.saprot_650m
+  input_template: embeddings/structures/{task}/all_3di.parquet
+  output_manifest: manifests/feature_assets.csv
+
+canonical_input:
+  receipt_manifest: manifests/saprot_structure_assets.csv
+  format: parquet
+  columns:
+    row_id: int64
+    sa_seq: string
+  row_order: exact_task_pool_order
+  row_id_contract: contiguous_zero_based
+  missing_structure: empty_string
+  status: checksum_pinned_staging_input
+
+structural_alphabet_recipe:
+  coordinate_parser: BioPython PDB parser
+  encoder: Mini3Di Encoder
+  amino_acid_normalization:
+    uppercase: true
+    noncanonical_residue: X
+  confidence:
+    field: per_residue_pLDDT
+    minimum: 70
+    below_minimum_3di_symbol: "#"
+  tokenization: Concatenate each amino-acid symbol with its aligned 3Di symbol.
+  alignment: Thread each candidate amino-acid sequence over its frozen structural-alphabet template.
+
+task_strategies:
+  single_reference_threading:
+    tasks:
+      - alpha_amylase
+      - brenan
+      - cas12f
+      - doud
+      - gb1
+      - giacomelli
+      - haddox
+      - jones
+      - lee
+      - phoq
+      - stiffler
+      - trpb_4site
+      - zikv_E
+    rule: One frozen reference structural alphabet is threaded by task-pool row.
+  length_cluster_reference:
+    tasks: [aav, hydro, ired]
+    rule: Use the frozen structural-alphabet template assigned to each recorded length cluster.
+  per_ortholog_structure:
+    tasks: [meltome_human, meltome_mixed]
+    rule: Use the frozen structure assigned to each ortholog before row alignment.
+
+exact_rerun_boundary:
+  authoritative_input: The checksum-pinned row-aligned Parquet table.
+  live_structure_lookup_allowed: false
+  sequence_only_substitution_allowed: false
+  rationale: Live structure records and prediction services are not immutable inputs.
+
+verification:
+  command: sciopt-assets verify --asset saprot-3di:aav
+  all_assets_command: sciopt-assets verify --asset all

@@ -1,0 +1,95 @@
+schema_version: "1.0"
+schema: manifests/schemas/trajectory-v1.yaml
+sanitization:
+  allowed_content: Per-run/per-step metrics, experiment identifiers, budgets, and hashes.
+  excluded_content:
+    - sequences and molecular structures
+    - prompts and model responses
+    - candidate identifiers and unselected labels
+    - provider request identifiers
+    - tracker projects, entities, run names, and local source paths
+shards:
+  - id: fmbo_sequential
+    experiment_manifest: manifests/experiments/fmbo_sequential.yaml
+    path: results/primary/fmbo_sequential.parquet
+    sha256: 5242289d7f934ad0d93daeedda835f9fe96795df083703f05b68143baa704147
+    rows: 277194
+    expected_cells: 2745
+    completed_cells: 2745
+    full_budget_cells: 2741
+    status: offline_verified_with_four_short_runs
+  - id: fmbo_batch
+    experiment_manifest: manifests/experiments/fmbo_batch.yaml
+    path: results/primary/fmbo_batch.parquet
+    sha256: 6e97478951f4760c40a2aeb1acba51259df9dc812a65bb03468b2d8df7b1c052
+    rows: 181282
+    expected_cells: 13725
+    completed_cells: 13545
+    full_budget_cells: 13457
+    status: offline_verified_published_subset
+  - id: fmbo_alternative_backbone
+    experiment_manifest: manifests/experiments/fmbo_alternative_backbone.yaml
+    path: results/primary/fmbo_alternative_backbone.parquet
+    sha256: b4d9a827b418db8b66591cd7544f74e2500ba6bccfea50f0d5ae82e38048f39c
+    rows: 2743
+    expected_cells: 2745
+    completed_cells: 2743
+    full_budget_cells: 2740
+    status: offline_verified_published_subset
+  - id: llm_v2
+    experiment_manifest: manifests/experiments/llm_v2.yaml
+    path: results/primary/llm_v2.parquet
+    sha256: 6f5bcdc8e8eba9dfa792e3d3648440696136d1a12d7ee16b4b6b5519f729b49e
+    rows: 24745
+    expected_cells: 245
+    completed_cells: 245
+    full_budget_cells: 245
+    status: offline_verified
+  - id: llm_v2_matched_fmbo
+    experiment_manifest: manifests/experiments/llm_v2_matched_fmbo.yaml
+    path: results/primary/llm_v2_matched_fmbo.parquet
+    sha256: f2d5515721a1fb61389c2f16a6e0f805b48ca201137d07c20692668b84a7eea8
+    rows: 98980
+    expected_cells: 735
+    supporting_cells: 245
+    completed_cells: 980
+    full_budget_cells: 980
+    status: offline_verified
+  - id: sgpo_comparison
+    experiment_manifest: manifests/experiments/sgpo_comparison.yaml
+    path: results/primary/sgpo.parquet
+    sha256: 04352ff24a87f5a946a67de910fccd66e8dc7e51e9ebf30ecd78c1fb1784b183
+    rows: 600
+    expected_cells: 60
+    completed_cells: 60
+    full_budget_cells: 60
+    status: offline_verified
+  - id: rebuttal_representation_bo
+    experiment_manifest: manifests/experiments/rebuttal_representation_bo.yaml
+    path: results/primary/representation_bo.parquet
+    sha256: 74a7bc63e2eae304288cf21ac81129fbbfe2786541ed2478eb35574e5c1bf447
+    rows: 30286
+    expected_cells: 300
+    completed_cells: 300
+    full_budget_cells: 300
+    status: offline_verified
+auxiliary_results:
+  - id: rebuttal_calibration_cells
+    experiment_manifest: manifests/experiments/rebuttal_analyses.yaml
+    schema: manifests/schemas/calibration-cells-v1.yaml
+    path: results/primary/rebuttal_calibration_cells.parquet
+    sha256: 66e31786f6d4ae0ed44c4185ec1c16777c5c433c06d2c1a682c9d04e9c4e61f8
+    rows: 4270
+    tasks: 61
+    methods: [gp, vbll, mlp_ensemble]
+    task_method_cells: 183
+    repeated_records: 185
+    content_boundary: Per-seed/per-iteration aggregate uncertainty diagnostics only; no predictions, labels, sequences, candidate identifiers, or source paths.
+    status: sanitized_primary_diagnostic
+  - id: llm_v2_trace_audit
+    experiment_manifest: manifests/experiments/llm_v2.yaml
+    path: results/primary/llm_v2_trace_audit.csv
+    sha256: 0ff1834d64b8357ac9e23fa136e65a9b168834178986971f03558fe7089e31e9
+    rows: 1
+    content_boundary: Aggregate run/round/parser-fallback counts only; no prompts, responses, labels, selected IDs, or provider identifiers.
+    status: sanitized_statistical_receipt

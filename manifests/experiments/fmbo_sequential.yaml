@@ -1,0 +1,52 @@
+schema_version: "1.0"
+id: fmbo_sequential
+kind: experiment
+family: fmbo
+description: Exact 61-task sequential comparison of the nine reported methods.
+command: >-
+  sciopt-reproduce run --manifest fmbo_sequential --profile full
+  --backend local
+configuration:
+  receipt: manifests/configuration_hashes.yaml#experiments.fmbo_sequential
+  cohort: configs/paper/cohort.yaml
+  task_configs: configs/paper/tasks
+  method_configs: configs/paper/methods
+  method_contract: configs/paper/method_contract.yaml
+  protocol:
+    initial_observations: 96
+    rounds: 100
+    batch_size: 1
+    objective_direction: canonical_maximize
+    seed_policy: Exact reruns use seeds 0..4 for MLP Ensemble and 1..5 for every other method; result tables normalize all seed labels to 1..5.
+  seed_mapping:
+    release_seeds: [1, 2, 3, 4, 5]
+    default_execution_offset: 0
+    method_offsets: {mlp_ensemble: -1}
+  overrides: []
+assets:
+  - paper_task_pool
+  - primary_foundation_model_embeddings
+matrix:
+  tasks: {from_cohort: paper61}
+  methods:
+    - random
+    - zero_shot
+    - rf_greedy
+    - linear_greedy
+    - mlp_greedy
+    - rf_logei
+    - gp_logei
+    - mlp_ensemble
+    - vbll
+  seeds: [1, 2, 3, 4, 5]
+  batch_sizes: [1]
+expected_cell_count: 2745
+resources:
+  smoke: {runtime_minutes: 1, cpu: 2, memory_gb: 4, gpu: 0, disk_gb: 1}
+  full: {runtime_gpu_hours: 800, cpu: 8, memory_gb: 64, gpu: 1, disk_gb: 250}
+output:
+  location: runs/fmbo_sequential
+  primary_result: results/primary/fmbo_sequential.parquet
+  schema: manifests/schemas/trajectory-v1.yaml
+  resume_key: [task, method, seed]
+status: offline_verified

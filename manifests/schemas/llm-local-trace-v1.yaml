@@ -1,0 +1,15 @@
+schema_version: "1.0"
+distribution: local_only
+description: Full prompt/response ledger used for parsing audits and resume.
+required_fields:
+  - round
+  - system_prompt
+  - user_prompt
+  - response
+  - parse_status
+  - selected_id
+  - prompt_version
+storage:
+  directory_environment_variable: SCIOPT_RUN_DIR
+  run_identifier_environment_variable: SCIOPT_RUN_ID
+release_policy: Never include this schema in public result shards or archives.

@@ -1,0 +1,5 @@
+role,analysis_unit,n_units,n_tasks,n_pool_clusters,relationship,spearman_rho,p_raw,p_holm
+primary,distinct candidate pool after averaging methods and shared-pool tasks,54,61,54,pool_size_vs_top5_count,-0.0422520130583234,0.76161700357261,0.76161700357261
+primary,distinct candidate pool after averaging methods and shared-pool tasks,54,61,54,pool_size_vs_top5_recovery,-0.502524361233402,0.000107857576172068,0.000215715152344137
+task_weighted_sensitivity,task after averaging three neural methods,61,61,54,pool_size_vs_top5_count,-0.139167719393768,0.284770572197621,0.284770572197621
+task_weighted_sensitivity,task after averaging three neural methods,61,61,54,pool_size_vs_top5_recovery,-0.531817221533039,1.03097605411624e-05,2.06195210823248e-05

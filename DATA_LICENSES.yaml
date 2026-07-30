@@ -1,0 +1,10 @@
+schema_version: "3.0"
+authoritative_manifest: manifests/assets.yaml
+reviewed_source_manifest: manifests/dataset_sources.yaml
+generated_by: scripts/build_asset_ledger.py
+policy:
+  archive_rule: Only task assets whose raw_data and processed_data status is verified-redistributable may enter a release archive.
+  separation: Software, raw data, processed data, model weights, and derived-result rights are reviewed independently.
+  task_pool_status: All 61 processed task pools pass the archive rule.
+  external_assets: Large source distributions, model weights, checkpoints, and embeddings retain hashes and staging instructions but are not release task pools.
+note: Counts and task-level decisions are computed from the authoritative manifest; they are not duplicated here.

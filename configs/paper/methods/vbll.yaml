@@ -1,0 +1,39 @@
+feature_column: emb
+bo:
+  class_path: sciopt.bo.optimizer.BotorchOptimizer
+  init_args:
+    batch_strategy: thompson_sampling
+    batch_size: 1
+    acq_eval_batch_size: 2048
+    candidate_pool_size: null
+acquisition:
+  class_path: sciopt.bo.acquisition.ThompsonSampling
+  init_args:
+    maximize: true
+surrogate_model:
+  class_path: sciopt.surrogate_models.vbll.VBLL
+  init_args:
+    num_layers: 1
+    hidden_features: 128
+    activation: elu
+    parameterization: dense
+    prior_scale: 1.0
+    wishart_scale: 10
+    dof: 10.0
+    regularization_scaling: linear
+    vbll_layer_type: regression
+    standardize: true
+    normalize: false
+    num_epochs: 3000
+    patience: 100
+    convergence_criterion: patience
+    batch_size: 64
+    gradient_accumulation_steps: 1
+    lr: 0.001
+    wd: 0.001
+    clip_val: 1.0
+    scheduler: cosine
+    warmup_epochs: 5
+    loss_smoothing: 0.5
+    enable_recursive_updates: false
+    event_trigger_threshold: 0.0

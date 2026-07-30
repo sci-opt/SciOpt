@@ -1,0 +1,13 @@
+task,method,n_seeds,final_round,unique_candidates,measured_unique_candidates,nbsf,top5_count
+gb1_4site,mlp_greedy,5,9,1000,1000,1,707.6
+gb1_4site,random,5,9,1000,1000,0.55569901652159,46.2
+gb1_4site,sgpo,5,9,371.2,367.6,0.63910543960997,129.4
+gb1_4site,vbll_thompson,5,9,1000,1000,1,630.8
+phoq,mlp_greedy,5,9,1000,1000,0.81346078690351,540
+phoq,random,5,9,1000,1000,0.276522002028979,46.6
+phoq,sgpo,5,9,862.6,817.8,0.32638721705654,302.4
+phoq,vbll_thompson,5,9,1000,1000,0.517285264804695,600.4
+trpb_4site,mlp_greedy,5,9,1000,1000,0.83286986104283,575.6
+trpb_4site,random,5,9,1000,1000,0.810939384726949,49.4
+trpb_4site,sgpo,5,9,864.6,864.2,0.893238853894492,543.6
+trpb_4site,vbll_thompson,5,9,1000,1000,0.852336370068821,506.4

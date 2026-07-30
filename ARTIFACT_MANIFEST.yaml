@@ -1,0 +1,21 @@
+version: 2
+description: Compatibility pointer for the complete reproduction artifact.
+authoritative_manifest: manifests/release.yaml
+manifest_roles:
+  release: manifests/release.yaml
+  assets_and_licenses:
+    reviewed_sources_and_papers: manifests/dataset_sources.yaml
+    generated_asset_receipts:
+      - manifests/assets.yaml
+      - manifests/feature_assets.csv
+      - manifests/representation_assets.csv
+      - manifests/saprot_structure_assets.csv
+  experiments: manifests/experiments
+  results: manifests/results.yaml
+  figures_and_claims:
+    - manifests/figures.yaml
+    - manifests/claims.yaml
+    - manifests/evidence.yaml
+production_runtimes:
+  qwen_vllm: configs/production/qwen_vllm.yaml
+note: Counts and inclusion decisions are computed from authoritative ledgers, never duplicated here.

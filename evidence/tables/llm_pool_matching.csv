@@ -1,0 +1,50 @@
+task,pool_source,pool_match
+alpha_amylase,full-pool (verified identical),exact
+andreasson_ribozyme,subsample,exact
+brenan,full-pool (verified identical),exact
+cas12f,full-pool (verified identical),exact
+cpeb3_ribozyme,subsample,exact
+d3r_dopamine,full-pool (FM drops 5 of 3555 rows),within_1.24_percent
+delta_opioid,full-pool (FM drops 31 of 2502 rows),within_1.24_percent
+domingo_trna,full-pool (verified identical),exact
+doud,full-pool (verified identical),exact
+dream,subsample,exact
+enamine10k,subsample,exact
+f2_thrombin,full-pool (FM drops 20 of 2654 rows),within_1.24_percent
+fx_factor_x,full-pool (FM drops 6 of 2997 rows),within_1.24_percent
+gb1,subsample,exact
+giacomelli,full-pool (verified identical),exact
+gosai_hepg2,subsample,exact
+gosai_k562,subsample,exact
+gosai_sknsh,subsample,exact
+haddox,full-pool (verified identical),exact
+hairpin_ribozyme,subsample,exact
+hammerhead_ribozyme,subsample,exact
+hdv_ribozyme,subsample,exact
+hrh3_histamine,full-pool (FM drops 2 of 2766 rows),within_1.24_percent
+hydro,subsample,exact
+jones,full-pool (verified identical),exact
+kappa_opioid,full-pool (FM drops 20 of 2507 rows),within_1.24_percent
+ke_mrna,full-pool (FM drops 26 of 5463 rows),within_1.24_percent
+laser_multi10k,subsample,exact
+lee,full-pool (verified identical),exact
+mcrae_5tu_ribozyme,subsample,exact
+mcrae_t1_ribozyme,subsample,exact
+mor_mu_opioid,subsample,exact
+nelfe_aptamer,full-pool (verified identical),exact
+osa_twister_ribozyme,subsample,exact
+peri_ribozyme,subsample,exact
+phoq,full-pool (verified identical),exact
+photovoltaics_pce10k,subsample,exact
+pistol_aptazyme,subsample,exact
+pparg,full-pool (FM drops 6 of 2253 rows),within_1.24_percent
+serotonin_5ht1a,full-pool (FM drops 7 of 3221 rows),within_1.24_percent
+soo_ribozyme,subsample,exact
+sup4_trna_tyr,subsample,exact
+trna_arg,subsample,exact
+trpb_4site,subsample,exact
+twister_ribozyme,subsample,exact
+zhang_line1_full_ribozyme,subsample,exact
+zhang_line1_mini_ribozyme,subsample,exact
+zhang_or4k15_ribozyme,subsample,exact
+zikv_E,full-pool (verified identical),exact

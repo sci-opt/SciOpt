@@ -1,0 +1,200 @@
+schema_version: "1.0"
+id: fmbo_reported_method_contract
+scope: Exact reported FMBO configurations for the 61-task paper cohort.
+authority: This contract defines the release method IDs, acquisition rules,
+  configurations, and seed normalization used for exact reruns.
+paper_crosswalk:
+  roster_and_acquisition: "Table tab:methods (Surrogate heads compared in the main results)"
+  acquisition_semantics: "Ingredients / Acquisition functions"
+  method_details: "Appendix app:baselines"
+  shared_protocol: "Experimental Setup and Appendix app:training"
+  method_hyperparameters: "Table tab:method-hparams"
+shared_protocol:
+  task_count: 61
+  initial_observations: 96
+  initializer: true_random
+  exclude_above_quantile: 0.5
+  objective_direction: canonical_maximize
+  sequential_rounds: 100
+  batch_rounds:
+    1: 100
+    24: 32
+    48: 16
+    96: 8
+    192: 4
+    384: 2
+  seeds: [1, 2, 3, 4, 5]
+  execution_seed_offsets:
+    default: 0
+    mlp_ensemble: -1
+methods:
+  - id: random
+    display_name: Random
+    category: non_adaptive_baseline
+    acquisition: uniform_without_replacement
+    config: configs/paper/methods/random.yaml
+    config_sha256: 0eb7f010de40e60adaec6ad2ab0218884e69cd4ad8e78800b401a68ff09639f9
+    assertions:
+      feature_column: identity
+      bo.class_path: sciopt.bo.optimizer.BotorchOptimizer
+      bo.init_args.batch_strategy: random
+      bo.init_args.batch_size: 1
+    absent_paths: [acquisition, surrogate_model]
+
+  - id: zero_shot
+    display_name: Zero-Shot
+    category: non_adaptive_baseline
+    acquisition: likelihood_argmax
+    config: configs/paper/methods/zero_shot.yaml
+    config_sha256: 640d2e7ac3a25626dc0ccc31864523f6a248ddf570682949ab934ac08133c160
+    assertions:
+      feature_column: pll
+      acquisition.class_path: sciopt.bo.acquisition.ArgMax
+      acquisition.init_args.maximize: true
+      surrogate_model.class_path: sciopt.surrogate_models.cached_score.CachedScoreSurrogate
+
+  - id: rf_greedy
+    display_name: Random Forest Greedy
+    category: greedy
+    acquisition: argmax
+    config: configs/paper/methods/rf_greedy.yaml
+    config_sha256: 739fa9894bcf6d011e1157ed9283e0245412202108088da3be70a36871b0e0f5
+    assertions:
+      feature_column: emb
+      acquisition.class_path: sciopt.bo.acquisition.ArgMax
+      surrogate_model.class_path: sciopt.surrogate_models.rf.RFSurrogate
+      surrogate_model.init_args.n_estimators: 100
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.random_state: 42
+
+  - id: linear_greedy
+    display_name: Linear Greedy
+    category: greedy
+    acquisition: argmax
+    config: configs/paper/methods/linear_greedy.yaml
+    config_sha256: 6f7d57080516c8a0d51460661d90da8cb268786a1e600fd7bb8c0d8587994dad
+    assertions:
+      feature_column: emb
+      acquisition.class_path: sciopt.bo.acquisition.ArgMax
+      surrogate_model.class_path: sciopt.surrogate_models.deterministic.DeterministicHead
+      surrogate_model.init_args.num_layers: 0
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.num_epochs: 3000
+      surrogate_model.init_args.patience: 100
+      surrogate_model.init_args.batch_size: 32
+      surrogate_model.init_args.lr: 0.0003
+      surrogate_model.init_args.wd: 0.001
+      surrogate_model.init_args.clip_val: 1.0
+  - id: mlp_greedy
+    display_name: MLP Greedy
+    category: greedy
+    acquisition: argmax
+    config: configs/paper/methods/mlp_greedy.yaml
+    config_sha256: 60c66d216aa15337f5fdfb7a71b95e72a8c0f02148d0b6861334ceb00e9c1640
+    assertions:
+      feature_column: emb
+      acquisition.class_path: sciopt.bo.acquisition.ArgMax
+      surrogate_model.class_path: sciopt.surrogate_models.deterministic.DeterministicHead
+      surrogate_model.init_args.hidden_features: 128
+      surrogate_model.init_args.num_layers: 1
+      surrogate_model.init_args.activation: elu
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.num_epochs: 3000
+      surrogate_model.init_args.patience: 100
+      surrogate_model.init_args.batch_size: 32
+      surrogate_model.init_args.lr: 0.0003
+      surrogate_model.init_args.wd: 0.001
+      surrogate_model.init_args.clip_val: 1.0
+
+  - id: rf_logei
+    display_name: Random Forest LogEI
+    category: explorative
+    acquisition: log_expected_improvement
+    config: configs/paper/methods/rf_logei.yaml
+    config_sha256: 2803f7c379df22eac30fc0ec4a5571a1205a119ede90b79dd051945ce32ac279
+    assertions:
+      feature_column: emb
+      bo.init_args.batch_strategy: kriging
+      acquisition.class_path: botorch.acquisition.analytic.LogExpectedImprovement
+      surrogate_model.class_path: sciopt.surrogate_models.rf.RFSurrogate
+      surrogate_model.init_args.n_estimators: 100
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.random_state: 42
+
+  - id: gp_logei
+    display_name: Exact GP LogEI
+    category: explorative
+    acquisition: log_expected_improvement
+    config: configs/paper/methods/gp_logei.yaml
+    config_sha256: 3c1754715040d85dc76291de2f2a0e810db5a54547f775552ace961895a3e8a6
+    assertions:
+      feature_column: emb
+      bo.init_args.batch_strategy: kriging
+      acquisition.class_path: botorch.acquisition.analytic.LogExpectedImprovement
+      surrogate_model.class_path: sciopt.surrogate_models.gp.GP
+      surrogate_model.init_args.covar_module.class_path: gpytorch.kernels.ScaleKernel
+      surrogate_model.init_args.covar_module.init_args.base_kernel.class_path: gpytorch.kernels.MaternKernel
+      surrogate_model.init_args.covar_module.init_args.base_kernel.init_args.nu: 2.5
+      surrogate_model.init_args.mean_module.class_path: gpytorch.means.ConstantMean
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.normalize: true
+      surrogate_model.init_args.initial_noise_val: 1.0
+      surrogate_model.init_args.noise_constraint: 0.001
+      surrogate_model.init_args.initial_outputscale_val: 1.0
+      surrogate_model.init_args.initial_lengthscale_val: 1.0
+      surrogate_model.init_args.gp_lr: 0.2
+
+  - id: mlp_ensemble
+    display_name: MLP Ensemble
+    category: explorative
+    acquisition: thompson_sampling
+    config: configs/paper/methods/mlp_ensemble.yaml
+    config_sha256: ba8dfc33f70e123c21107790bce1facb78c2f4433deac095f22983cfe82c2c51
+    assertions:
+      feature_column: emb
+      bo.init_args.batch_strategy: thompson_sampling
+      acquisition.class_path: sciopt.bo.acquisition.ThompsonSampling
+      acquisition.init_args.maximize: true
+      surrogate_model.class_path: sciopt.surrogate_models.ensemble.Ensemble
+      surrogate_model.init_args.n_members: 5
+      surrogate_model.init_args.hidden_features: 128
+      surrogate_model.init_args.num_layers: 1
+      surrogate_model.init_args.activation: elu
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.normalize: false
+      surrogate_model.init_args.num_epochs: 3000
+      surrogate_model.init_args.patience: 100
+      surrogate_model.init_args.batch_size: 32
+      surrogate_model.init_args.lr: 0.0003
+      surrogate_model.init_args.wd: 0.001
+      surrogate_model.init_args.clip_val: 1.0
+  - id: vbll
+    display_name: VBLL Thompson
+    category: explorative
+    acquisition: thompson_sampling
+    config: configs/paper/methods/vbll.yaml
+    config_sha256: 24a2a92584a209de5a467afd674e4c14a64bf5f58fe73f64e1ea6eb399e19bbe
+    assertions:
+      feature_column: emb
+      bo.init_args.batch_strategy: thompson_sampling
+      acquisition.class_path: sciopt.bo.acquisition.ThompsonSampling
+      surrogate_model.class_path: sciopt.surrogate_models.vbll.VBLL
+      surrogate_model.init_args.num_layers: 1
+      surrogate_model.init_args.hidden_features: 128
+      surrogate_model.init_args.activation: elu
+      surrogate_model.init_args.parameterization: dense
+      surrogate_model.init_args.prior_scale: 1.0
+      surrogate_model.init_args.wishart_scale: 10
+      surrogate_model.init_args.dof: 10.0
+      surrogate_model.init_args.regularization_scaling: linear
+      surrogate_model.init_args.standardize: true
+      surrogate_model.init_args.normalize: false
+      surrogate_model.init_args.num_epochs: 3000
+      surrogate_model.init_args.patience: 100
+      surrogate_model.init_args.convergence_criterion: patience
+      surrogate_model.init_args.batch_size: 64
+      surrogate_model.init_args.lr: 0.001
+      surrogate_model.init_args.wd: 0.001
+      surrogate_model.init_args.clip_val: 1.0
+      surrogate_model.init_args.scheduler: cosine
+      surrogate_model.init_args.warmup_epochs: 5

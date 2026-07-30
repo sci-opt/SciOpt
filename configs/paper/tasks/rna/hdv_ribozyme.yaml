@@ -1,0 +1,25 @@
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/rna/hdv_ribozyme/hdv_ribozyme_10k.csv
+    input_column: sequence
+    target_column: DMS_score
+    maximize: true
+    exclude_above: true
+    exclude_quantile: 0.5
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: cached_parquet_embeddings
+        parquet_path: embeddings/enriched/rna/rnafm__hdv_ribozyme.parquet
+        parquet_sequence_column: sequence
+        parquet_embedding_column: emb
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 96
+run:
+  n_iters: 100
+  seed: -1

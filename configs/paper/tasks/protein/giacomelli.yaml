@@ -1,0 +1,25 @@
+data:
+  class_path: sciopt.data.module.BaseDataModule
+  init_args:
+    data_path: datasets/benchmarks/protein/giacomelli/giacomelli_10k.csv
+    input_column: mutated_sequence
+    target_column: DMS_score
+    maximize: true
+    exclude_above: true
+    exclude_quantile: 0.5
+    normalize_input: original
+    featurizer:
+      class_path: sciopt.data.module.Featurizer
+      init_args:
+        representation: cached_parquet_embeddings
+        parquet_path: embeddings/enriched/protein/esmc_600m__giacomelli.parquet
+        parquet_sequence_column: sequence
+        parquet_embedding_column: emb
+    initializer:
+      class_path: sciopt.initialization.initializers.BOInitializer
+      init_args:
+        method: true_random
+        n_initial: 96
+run:
+  n_iters: 100
+  seed: -1

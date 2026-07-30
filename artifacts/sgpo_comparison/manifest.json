@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "bundle": "paper",
+  "release_status": "blocked_pending_checkpoint_source_and_weight_terms",
+  "artifacts": [
+    {
+      "id": "sgpo-pool-gb1-4site",
+      "kind": "measured-pool",
+      "distribution": "bundled",
+      "path": "datasets/benchmarks/protein/gb1_4site/gb1_4site.parquet",
+      "sha256": "178ac9b5b14b66aa4c3e924749dbcd621929296d23a9e2a818ff1adc8b2cd0e8",
+      "size": 2526563,
+      "rows": 149361,
+      "source_id": "flip2_zenodo_18433203",
+      "source_task": "gb1",
+      "license_status": "verified-redistributable",
+      "redistribution_decision": "include-in-release-archive"
+    },
+    {
+      "id": "sgpo-pool-phoq",
+      "kind": "measured-pool",
+      "distribution": "bundled",
+      "path": "datasets/benchmarks/protein/phoq/phoq_sgpo_comparison.parquet",
+      "sha256": "836e2a2e8cc3a2824639643bbc4ce2403a0c210175b026b190e2814a12b89265",
+      "size": 2638932,
+      "rows": 140517,
+      "source_id": "phoq_zenodo_5585394",
+      "source_task": "phoq",
+      "license_status": "verified-redistributable",
+      "redistribution_decision": "include-in-release-archive"
+    },
+    {
+      "id": "sgpo-pool-trpb-4site",
+      "kind": "measured-pool",
+      "distribution": "bundled",
+      "path": "datasets/benchmarks/protein/trpb_4site/trpb_4site_sgpo_comparison.parquet",
+      "sha256": "2750a08f7ebd55548282fd4581e12509abf0b818c977ccb3c9178a8a7b391791",
+      "size": 3828007,
+      "rows": 159129,
+      "source_id": "flip2_zenodo_18433203",
+      "source_task": "trpb_4site",
+      "license_status": "verified-redistributable",
+      "redistribution_decision": "include-in-release-archive"
+    },
+    {
+      "id": "mdlm-gb1",
+      "kind": "model-checkpoint",
+      "distribution": "external",
+      "path": "checkpoints/mdlm/GB1/best_model.ckpt",
+      "sha256": "9a43e505385647a5466655a0a7c146373d38b07f5d6bdd2ca389d5dd8e81e416",
+      "size": 457406314,
+      "url": null
+    },
+    {
+      "id": "mdlm-phoq",
+      "kind": "model-checkpoint",
+      "distribution": "external",
+      "path": "checkpoints/mdlm/PhoQ/best_model.ckpt",
+      "sha256": "be003a2292a38a0fa60130e269e2f8f872fc218f17a36b65a42d5e629e4e15dd",
+      "size": 457406775,
+      "url": null
+    },
+    {
+      "id": "mdlm-trpb",
+      "kind": "model-checkpoint",
+      "distribution": "external",
+      "path": "checkpoints/mdlm/TrpB/best_model.ckpt",
+      "sha256": "5276c55403cab7263ecceb3e99c28f11ab40092079b11992b32c0e99053b6cb3",
+      "size": 457406378,
+      "url": null
+    },
+    {
+      "id": "esmc-gb1-4site",
+      "kind": "derived-embedding",
+      "distribution": "external",
+      "path": "embeddings/esmc_600m__gb1_4site.parquet",
+      "sha256": "e69b6a5b91cbad8491aa44598e72511e9c0ae2d4babaabdc9433ad1d70d0c20b",
+      "size": 325381592,
+      "url": null,
+      "model_id": "biohub/esmc-600m-2024-12",
+      "model_revision": "e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c",
+      "source_pool": "sgpo-pool-gb1-4site",
+      "rows": 149361
+    },
+    {
+      "id": "esmc-phoq",
+      "kind": "derived-embedding",
+      "distribution": "external",
+      "path": "embeddings/esmc_600m__phoq.parquet",
+      "sha256": "8bd4eb77475e54956cf171f8855389ed7939e39078662002e22bf424f1bf2a15",
+      "size": 306508599,
+      "url": null,
+      "model_id": "biohub/esmc-600m-2024-12",
+      "model_revision": "e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c",
+      "source_pool": "sgpo-pool-phoq",
+      "rows": 140517
+    },
+    {
+      "id": "esmc-trpb-4site",
+      "kind": "derived-embedding",
+      "distribution": "external",
+      "path": "embeddings/esmc_600m__trpb_4site.parquet",
+      "sha256": "932b7d8d4d1f9fc04650f7f74fe1d85362f2778c54da01ebdd62b29198e5353d",
+      "size": 347298941,
+      "url": null,
+      "model_id": "biohub/esmc-600m-2024-12",
+      "model_revision": "e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c",
+      "source_pool": "sgpo-pool-trpb-4site",
+      "rows": 159129
+    }
+  ]
+}

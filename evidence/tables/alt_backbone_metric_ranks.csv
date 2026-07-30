@@ -1,0 +1,3 @@
+metric,primary_order,alternative_order,rank_spearman,p_raw,p_holm
+NBSF,VBLL > GP > MLP Ensemble > MLP Greedy > RF LogEI > Linear Greedy > RF Greedy > Zero-Shot > Random,MLP Ensemble > VBLL > Linear Greedy > MLP Greedy > GP > RF LogEI > RF Greedy > Random > Zero-Shot,0.783333333333333,0.0125198730194499,0.0125198730194499
+Top-5% count,MLP Ensemble > MLP Greedy > VBLL > Linear Greedy > GP > RF LogEI > RF Greedy > Zero-Shot > Random,MLP Greedy > MLP Ensemble > VBLL > Linear Greedy > RF LogEI > GP > RF Greedy > Zero-Shot > Random,0.966666666666667,2.15503127483578e-05,4.31006254967155e-05

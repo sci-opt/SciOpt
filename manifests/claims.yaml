@@ -1,0 +1,212 @@
+schema_version: "1.0"
+promotion_policy: Human promotion is required; automated verification never changes claim status to accepted.
+claims:
+  - id: headline_joint_gp
+    exact_claim: All three neural methods differ jointly from GP over 61 tasks.
+    locator: Clean rebuttal, aggregate sequential comparison
+    population: 61 frozen tasks with exactly five seeds per method
+    comparison: VBLL, MLP Ensemble, and MLP Greedy versus GP
+    metric: Joint vector of normalized best-so-far and Top-5% discovery count
+    primary_inputs: [results/primary/fmbo_sequential.parquet]
+    derived_evidence:
+      - evidence/tables/headline_endpoints.csv
+      - evidence/tables/headline_aggregate.csv
+      - evidence/verification_receipt.json
+    statistical_test: Whole-vector task-level sign flips with Hotelling T-squared; Holm family
+    figure_or_table: [paper_figure_2, evidence/tables/headline_aggregate.csv]
+    caveats:
+      - The omnibus test does not establish superiority on both endpoints.
+      - Endpoint attribution is sensitivity dependent.
+    status: verified_pending_human_promotion
+  - id: aggregate_coverage
+    exact_claim: In the prespecified Wilcoxon family, only MLP Ensemble and MLP Greedy retain aggregate marginal evidence for a Top-5% count location shift after Holm correction.
+    locator: Clean rebuttal, aggregate marginal tests
+    population: 61 task-level five-seed means
+    comparison: Three neural methods versus GP
+    metric: Top-5% discovery count
+    primary_inputs: [results/primary/fmbo_sequential.parquet]
+    derived_evidence:
+      - evidence/tables/headline_aggregate.csv
+      - evidence/tables/headline_pool_cluster_sensitivity.csv
+      - evidence/tables/headline_mean_signflip_sensitivity.csv
+      - evidence/tables/headline_hierarchical_ci_sensitivity.csv
+    statistical_test: Paired Wilcoxon with six-test Holm correction and sensitivity checks
+    figure_or_table: [paper_figure_2, paper_figure_3, evidence/tables/headline_aggregate.csv]
+    caveats:
+      - VBLL's raw coverage p-value does not survive the six-test family.
+      - Equal-pool weighting retains only MLP Greedy.
+    status: verified_pending_human_promotion
+  - id: modality_sensitivity
+    exact_claim: No modality result survives the global sensitivity correction.
+    locator: Clean rebuttal, modality analysis
+    population: 18 protein, 12 chemistry, 20 RNA, and 11 DNA tasks
+    comparison: Neural methods versus GP within modality
+    metric: Joint and marginal normalized best-so-far and Top-5% count
+    primary_inputs: [results/primary/fmbo_sequential.parquet]
+    derived_evidence:
+      - evidence/tables/headline_modality.csv
+      - evidence/verification_receipt.json
+    statistical_test: Exhaustive whole-vector sign flips and global Holm sensitivity family
+    figure_or_table: [paper_figure_2, evidence/tables/headline_modality.csv]
+    caveats:
+      - Two protein joint tests survive a local family but not the global family.
+    status: verified_pending_human_promotion
+  - id: within_neural_joint
+    exact_claim: No within-neural joint comparison survives Holm correction.
+    locator: Clean rebuttal, within-neural comparisons
+    population: Task-level five-seed means by aggregate and modality scope
+    comparison: VBLL, MLP Ensemble, and MLP Greedy pairwise
+    metric: Joint normalized best-so-far and Top-5% count vector
+    primary_inputs: [results/primary/fmbo_sequential.parquet]
+    derived_evidence:
+      - evidence/tables/within_neural.csv
+      - evidence/verification_receipt.json
+    statistical_test: Whole-vector sign flips with Holm correction
+    figure_or_table: [paper_figure_2, evidence/tables/within_neural.csv]
+    caveats:
+      - Raw unadjusted protein comparisons are not adjusted evidence.
+    status: verified_pending_human_promotion
+  - id: corrected_llm
+    exact_claim: On the 49-task randomized-order rerun, MLP Greedy, VBLL, and GP each have positive normalized best-so-far and Top-5% differences from LLM-v2, with Holm-adjusted evidence in the six marginal tests and three joint tests.
+    locator: Paper Figure 4 clean replacement and clean rebuttal
+    population: 49 capacity-eligible tasks with five runs per method
+    comparison: MLP Greedy, VBLL, and GP versus corrected LLM-v2
+    metric: Normalized best-so-far and Top-5% discovery count
+    primary_inputs:
+      - results/primary/llm_v2.parquet
+      - results/primary/llm_v2_matched_fmbo.parquet
+    derived_evidence:
+      - evidence/tables/llm_matched_comparison.csv
+      - evidence/tables/llm_audit.csv
+      - evidence/tables/llm_pool_matching.csv
+      - evidence/tables/llm_gb1_summary.csv
+    statistical_test: Paired task bootstrap, marginal tests, whole-vector sign flips, and Holm correction
+    figure_or_table: [paper_figure_4, evidence/tables/llm_matched_comparison.csv]
+    caveats:
+      - The result covers one model and one prompt protocol.
+      - Twelve tasks are excluded by the pre-outcome rendered-context floor.
+      - Pool parity differs by at most 1.24% on nine tasks.
+      - All arms use the same initialization policy and aligned seed labels, but the sanitized trajectories do not retain candidate identities, so exact candidate-level start equality is not claimed.
+    status: verified_pending_human_promotion
+  - id: normalized_recovery
+    exact_claim: In the submitted eight-method recovery table, count and tie-aware normalized recovery preserve the ordering except for an adjacent GP and Linear swap in aggregate and protein.
+    locator: Clean rebuttal, ranking and recovery analysis
+    population: 61 selected tasks and 54 distinct candidate pools
+    comparison: The eight methods displayed in the submitted response; RF LogEI is not part of this recovery table
+    metric: Top-5% count and tie-aware normalized recovery
+    primary_inputs:
+      - results/primary/fmbo_sequential.parquet
+      - configs/paper/cohort.yaml
+      - manifests/assets.yaml
+    derived_evidence:
+      - evidence/tables/task_pool_metadata.csv
+      - evidence/tables/recovery_by_scope_method.csv
+      - evidence/tables/recovery_pool_relationships.csv
+      - evidence/tables/recovery_rank_stability.csv
+    statistical_test: Descriptive task-level ranking and Spearman diagnostics
+    figure_or_table: [paper_figure_2, evidence/tables/recovery_by_scope_method.csv]
+    caveats:
+      - Twenty-one tasks have a tie-adjusted denominator different from nominal 5%.
+      - Count and recovery must be shown together.
+      - The benchmark still has nine reported methods; the submitted recovery table displays RF Greedy as RF and omits RF LogEI.
+    status: verified_pending_human_promotion
+  - id: batch_feedback
+    exact_claim: At fixed budget, smaller batches reach high normalized best-so-far sooner and recover more elite candidates.
+    locator: Paper Figure 3; Reviewer 4qCZ W1; Reviewer YbYw consolidated findings
+    population: The 61-task batch experiment over the nine reported methods
+    comparison: Batch sizes 24, 48, 96, 192, and 384 under matched starts and budgets
+    metric: Normalized best-so-far and Top-5% discovery count trajectories
+    primary_inputs: [results/primary/fmbo_batch.parquet]
+    derived_evidence: [results/derived/fmbo_batch_scaling.csv]
+    statistical_test: Descriptive task- and seed-aggregated trajectory comparison
+    figure_or_table: [paper_figure_3]
+    caveats:
+      - The frozen export contains 13,545 of 13,725 specified cells.
+      - All 180 missing cells are MLP Ensemble Thompson-sampling cells and are enumerated in manifests/gaps/fmbo_batch_missing_cells.csv.
+    status: verified_pending_human_promotion
+  - id: alternative_backbone
+    exact_claim: Alternative backbones preserve a neural top three on Top-5% count but change its internal order; normalized best-so-far is less separated.
+    locator: Clean rebuttal and alternative-backbone appendix
+    population: 61 tasks and nine fixed methods
+    comparison: The exact nine-method roster under primary versus alternative foundation models
+    metric: Aggregate normalized best-so-far and Top-5% count
+    primary_inputs:
+      - results/primary/fmbo_sequential.parquet
+      - results/primary/fmbo_alternative_backbone.parquet
+    derived_evidence:
+      - evidence/tables/alt_backbone_aggregate_pareto.csv
+      - evidence/tables/alt_backbone_metric_ranks.csv
+      - evidence/tables/q3_neural_family_significance.csv
+      - evidence/tables/q3_neural_vs_individual_significance.csv
+    statistical_test: Descriptive fixed-method ranking, with neural-family inferential tables as supporting analysis
+    figure_or_table: [evidence/tables/alt_backbone_aggregate_pareto.csv]
+    caveats:
+      - Two alternative MLP Ensemble cells have four completed seeds.
+      - Random reuses the representation-independent primary trajectory.
+      - Frontier membership and internal neural ordering are not backbone invariant.
+    status: verified_pending_human_promotion
+  - id: representation_bo
+    exact_claim: Inside the controlled 20-task BO experiment, the scientific foundation-model representation recovers more elite candidates than the one-hot and denoising autoencoders after Holm correction.
+    locator: Clean rebuttal, representation BO
+    population: 20 tasks, five per modality, with five seeds
+    comparison: Scientific FM versus the displayed ae_pool one-hot autoencoder and dae_pool denoising Transformer controls
+    metric: Normalized best-so-far and Top-5% discovery count
+    primary_inputs:
+      - results/primary/fmbo_sequential.parquet
+      - results/primary/representation_bo.parquet
+    derived_evidence:
+      - evidence/tables/representation_bo_comparison.csv
+    statistical_test: Paired task comparisons with Holm correction
+    figure_or_table: [evidence/tables/representation_bo_comparison.csv]
+    caveats:
+      - The displayed table reports two controls; llm_t5base cells are retained only because all three controls define the six-test Holm family used for the submitted adjusted p-values.
+    status: verified_pending_human_promotion
+  - id: elite_calibration
+    exact_claim: Across the 61-task cohort, calibration is substantially worse on true top-5% candidates, and all three uncertainty-aware models systematically underpredict elite outcomes relative to their stated uncertainty.
+    locator: Clean rebuttal, Reviewer YbYw, Section 3, "Calibration deteriorates on true elites"
+    population: 61 tasks with prediction-dump diagnostics at iterations 19, 39, 59, 79, and 99
+    comparison: Whole remaining pool versus the fixed true top-5% slice for GP, VBLL, and MLP Ensemble
+    metric: Ten-interval regression expected calibration error
+    primary_inputs:
+      - results/primary/rebuttal_calibration_cells.parquet
+    derived_evidence:
+      - evidence/tables/calibration_elite_summary.csv
+      - evidence/tables/calibration_elite_coverage.csv
+      - evidence/tables/calibration_elite_direction.csv
+    statistical_test: Task-level descriptive means and medians; paired Wilcoxon elite-minus-pool ECE tests with Holm correction
+    figure_or_table: [evidence/tables/calibration_elite_summary.csv]
+    caveats:
+      - True-elite ECE conditions on the outcome and is selection-biased; it is a diagnostic slice, not an absolute calibration estimate.
+      - The frozen dump harvest has four unique seeds in 98 of 183 task-method cells and five in 85; repeated harvested records are retained and disclosed to reproduce the submitted table exactly.
+      - Per-candidate predictions and labels are excluded from the release; only sanitized aggregate cells are shipped.
+    status: verified_pending_human_promotion
+  - id: objective_provenance
+    exact_claim: Of the 61 benchmark objectives, 58 are measured and three are computed; the computed objectives are docking for enamine10k, oscillator strength for laser_multi10k, and simulated efficiency for photovoltaics_pce10k.
+    locator: Reviewer 4qCZ W2; Reviewer YbYw consolidated findings
+    population: The frozen 61-task paper cohort
+    comparison: Measured versus computed objective provenance
+    metric: Task count by objective provenance
+    primary_inputs:
+      - configs/paper/cohort.yaml
+      - manifests/assets.yaml
+    derived_evidence: []
+    statistical_test: Deterministic cohort classification and count
+    figure_or_table: [configs/paper/cohort.yaml]
+    caveats:
+      - MoleculeACE target/endpoint filtering reduces but does not eliminate cross-lab variation inherited from ChEMBL.
+    status: verified_pending_human_promotion
+  - id: sgpo_scope
+    exact_claim: SciOpt matches or exceeds SGPO on GB1 and PhoQ, while SGPO leads on TrpB during its active phase.
+    locator: Paper Figure 5 and clean rebuttal
+    population: Three densely measured four-site protein landscapes with five seeds
+    comparison: Random, MLP Greedy, VBLL Thompson, and SGPO
+    metric: Unique candidates, normalized best-so-far, and Top-5% count
+    primary_inputs: [results/primary/sgpo.parquet]
+    derived_evidence: [evidence/tables/sgpo_summary.csv]
+    statistical_test: Descriptive five-seed trajectory comparison
+    figure_or_table: [paper_figure_5, evidence/tables/sgpo_summary.csv]
+    caveats:
+      - This comparison covers only three landscapes.
+      - SGPO produces fewer unique endpoint candidates, especially on GB1.
+      - Generated proposals absent from a measured pool are retained in the local proposal ledger but excluded from measured-fitness metrics.
+    status: verified_pending_human_promotion

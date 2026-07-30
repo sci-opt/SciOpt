@@ -1,0 +1,40 @@
+schema_version: "1.0"
+id: rebuttal_representation_bo
+kind: experiment
+family: rebuttal
+description: Controlled 20-task VBLL representation BO comparison.
+command: >-
+  sciopt-reproduce run --manifest rebuttal_representation_bo
+  --profile full --backend local
+configuration:
+  receipt: manifests/configuration_hashes.yaml#experiments.rebuttal_representation_bo
+  task_configs: configs/experiments/representation_bo
+  representations: [ae_pool, dae_pool, llm_t5base]
+  displayed_controls: [ae_pool, dae_pool]
+  multiplicity_only_control: llm_t5base
+  heads: [vbll]
+  rounds: 100
+  initial_observations: 96
+  objective_direction: canonical_maximize
+  seed_mapping:
+    release_seeds: [1, 2, 3, 4, 5]
+    default_execution_offset: 0
+    method_offsets: {}
+  overrides: []
+assets: [representation_study_pools, frozen_representation_tables]
+matrix:
+  tasks: {from_result: results/primary/representation_bo.parquet}
+  methods: [vbll]
+  representations: [ae_pool, dae_pool, llm_t5base]
+  seeds: [1, 2, 3, 4, 5]
+  batch_sizes: [1]
+expected_cell_count: 300
+resources:
+  smoke: {runtime_minutes: 1, cpu: 2, memory_gb: 4, gpu: 0, disk_gb: 1}
+  full: {runtime_gpu_hours: 170, cpu: 8, memory_gb: 64, gpu: 1, disk_gb: 100}
+output:
+  location: runs/rebuttal_representation_bo
+  primary_result: results/primary/representation_bo.parquet
+  schema: manifests/schemas/trajectory-v1.yaml
+  resume_key: [task, representation, method, seed]
+status: offline_verified
